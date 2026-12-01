@@ -2,7 +2,7 @@
 title: "Quick notes apps for Mac: 12 picks compared"
 headline: "Which notes app for which job? 12 Mac apps compared"
 description: Compare RAMnotes, Apple Notes, Stickies, Obsidian, Notion, and seven more Mac notes apps by price, storage, sync, and what each one does best.
-updated: 2026-11-19
+updated: 2026-12-01
 ---
 
 Most notes apps would like to be the only one you ever need. In practice, many of us end up with two: a notebook for the things we want to keep, and a quick spot for the thought that only has to survive until lunch. Apple Notes is a lovely notebook if you use a Mac and an iPhone. For the quick spot, even the Stickies app that came with your Mac can do the job.
@@ -39,49 +39,49 @@ If you already know what you need the note to do, start here. Every card leads t
 
 Prices are in US dollars and change from time to time, so it's worth a quick look at the developer's site before you buy. The storage column describes where you normally work with a note, even if the app can export a copy.
 
-| App                             | Good for                              | Where notes live                            | Mac price                           |
-| ------------------------------- | ------------------------------------- | ------------------------------------------- | ----------------------------------- |
-| [RAMnotes](#ramnotes)           | Floating project notes                | Individual text files in folders you choose | Free on GitHub                      |
-| [Apple Notes](#apple-notes)     | A shared notebook on Apple devices    | Notes folders on your Mac or in iCloud      | Included with macOS                 |
-| [Stickies](#stickies)           | Reminders that stay on screen         | Sticky windows on one Mac                   | Included with macOS                 |
-| [Raycast Notes](#raycast-notes) | Quick Markdown in your launcher       | Inside Raycast                              | Free tier                           |
-| [Tot](#tot)                     | A handful of notes on Mac and iPhone  | Seven text spaces with iCloud sync          | $19.99 Mac purchase                 |
-| [Antinote](#antinote)           | Calculations and disposable notes     | Local database with optional iCloud sync    | $5 once                             |
-| [Drafts](#drafts)               | Sending captured text to other apps   | Drafts inbox and archive                    | Free tier, optional Pro             |
-| [Bear](#bear)                   | Writing and organizing drafts         | Tagged notes in Bear                        | Free tier, Pro for sync             |
-| [Obsidian](#obsidian)           | A linked personal library             | Local Markdown files                        | Free, optional paid Sync            |
-| [Notion](#notion)               | Team documents and wikis              | Pages in a shared workspace                 | Free and paid plans                 |
-| [Simplenote](#simplenote)       | Plain text across operating systems   | Notes synced through your account           | Free                                |
-| [FSNotes](#fsnotes)             | A searchable folder of Markdown files | Local files with optional folder sync       | Open source, paid App Store release |
+| App                             | Good for                              | Where notes live                             | Mac price                           |
+| ------------------------------- | ------------------------------------- | -------------------------------------------- | ----------------------------------- |
+| [RAMnotes](#ramnotes)           | Floating project notes                | Markdown or text files in folders you choose | Free on GitHub                      |
+| [Apple Notes](#apple-notes)     | A shared notebook on Apple devices    | Notes folders on your Mac or in iCloud       | Included with macOS                 |
+| [Stickies](#stickies)           | Reminders that stay on screen         | Sticky windows on one Mac                    | Included with macOS                 |
+| [Raycast Notes](#raycast-notes) | Quick Markdown in your launcher       | Inside Raycast                               | Free tier                           |
+| [Tot](#tot)                     | A handful of notes on Mac and iPhone  | Seven text spaces with iCloud sync           | $19.99 Mac purchase                 |
+| [Antinote](#antinote)           | Calculations and disposable notes     | Local database with optional iCloud sync     | $5 once                             |
+| [Drafts](#drafts)               | Sending captured text to other apps   | Drafts inbox and archive                     | Free tier, optional Pro             |
+| [Bear](#bear)                   | Writing and organizing drafts         | Tagged notes in Bear                         | Free tier, Pro for sync             |
+| [Obsidian](#obsidian)           | A linked personal library             | Local Markdown files                         | Free, optional paid Sync            |
+| [Notion](#notion)               | Team documents and wikis              | Pages in a shared workspace                  | Free and paid plans                 |
+| [Simplenote](#simplenote)       | Plain text across operating systems   | Notes synced through your account            | Free                                |
+| [FSNotes](#fsnotes)             | A searchable folder of Markdown files | Local files with optional folder sync        | Open source, paid App Store release |
 
 A quick note needs to be close at hand, so the second table looks at how you reach a note and what happens to the text afterward. "Not sure" means I couldn't confirm the detail from the developer.
 
-| App           | Shortcut from any app | Stays above other windows | Files you can open elsewhere | Account         |
-| ------------- | --------------------- | ------------------------- | ---------------------------- | --------------- |
-| RAMnotes      | Yes, <kbd>⌃\\</kbd>   | Yes, with Always on top   | Yes, `.txt`                  | Not needed      |
-| Apple Notes   | Quick Note, Globe-Q   | Not sure                  | No, export only              | Only for iCloud |
-| Stickies      | No                    | Yes, Float on Top         | No                           | Not needed      |
-| Raycast Notes | Yes                   | Yes                       | No, export only              | Only for sync   |
-| Tot           | Yes                   | Optional                  | No                           | Not needed      |
-| Antinote      | Yes, Option-A         | Yes, pin a note           | No, export only              | Not needed      |
-| Drafts        | Not sure              | Not sure                  | No, export only              | Not needed      |
-| Bear          | Not sure              | No                        | No, export only              | Not needed      |
-| Obsidian      | With a plugin         | With a plugin             | Yes, `.md`                   | Not needed      |
-| Notion        | Not sure              | No                        | No, export only              | Required        |
-| Simplenote    | No                    | No                        | No, export only              | Required        |
-| FSNotes       | Not sure              | Not sure                  | Yes, `.md` and `.txt`        | Not needed      |
+| App           | Shortcut from any app | Stays above other windows          | Files you can open elsewhere | Account         |
+| ------------- | --------------------- | ---------------------------------- | ---------------------------- | --------------- |
+| RAMnotes      | Yes, <kbd>⌃\\</kbd>   | Yes, with Keep note windows on top | Yes, `.md` and `.txt`        | Not needed      |
+| Apple Notes   | Quick Note, Globe-Q   | Not sure                           | No, export only              | Only for iCloud |
+| Stickies      | No                    | Yes, Float on Top                  | No                           | Not needed      |
+| Raycast Notes | Yes                   | Yes                                | No, export only              | Only for sync   |
+| Tot           | Yes                   | Optional                           | No                           | Not needed      |
+| Antinote      | Yes, Option-A         | Yes, pin a note                    | No, export only              | Not needed      |
+| Drafts        | Not sure              | Not sure                           | No, export only              | Not needed      |
+| Bear          | Not sure              | No                                 | No, export only              | Not needed      |
+| Obsidian      | With a plugin         | With a plugin                      | Yes, `.md`                   | Not needed      |
+| Notion        | Not sure              | No                                 | No, export only              | Required        |
+| Simplenote    | No                    | No                                 | No, export only              | Required        |
+| FSNotes       | Not sure              | Not sure                           | Yes, `.md` and `.txt`        | Not needed      |
 
 ## Built-in Mac apps and floating notes
 
 ### RAMnotes
 
-Press Control + Backslash in any app and your notes appear, with the note you used last ready for typing. Press the same shortcut again, or <kbd>Esc</kbd>, and they politely step out of the way. Each note can have its own tint and text size, so the green one for Project A and the big one for today's call are easy to tell apart. If you'd like your notes to stay above other windows, there's an Always on top setting for that.
+Press Control + Backslash in any app and your notes appear, with the note you used last ready for typing. Press the same shortcut again, or <kbd>Esc</kbd>, and they politely step out of the way. Each note can have its own tint and text size, so the green one for Project A and the big one for today's call are easy to tell apart. If you'd like your notes to stay above other windows, there's an Keep note windows on top setting for that.
 
-Every note is a plain `.txt` file. A list of release tasks can live in the project folder while your shopping list sits in iCloud Drive, and any text editor or script with access to the folder can read and change the same file. RAMnotes works offline, needs no account, and runs on Apple Silicon Macs with macOS 27 or later.
+New notes use Markdown by default. You can choose `.txt` in Settings and open existing files in either format. A list of release tasks can live in the project folder while your shopping list sits in iCloud Drive, and any text editor or script with access to the folder can read and change the same file. RAMnotes works offline, needs no account, and runs on Apple Silicon Macs with macOS 27 or later.
 
 <dl data-facts>
 <dt>Price</dt><dd>Free on GitHub, or on the App Store if you'd like to support development</dd>
-<dt>Notes live in</dt><dd><code>.txt</code> files in folders you choose</dd>
+<dt>Notes live in</dt><dd><code>.md</code> or <code>.txt</code> files in folders you choose</dd>
 <dt>Pick it if</dt><dd>you want a few notes one shortcut away, each one a file you own</dd>
 <dt>Learn more</dt><dd><a href="/">Features and downloads</a> · <a href="/articles/ram-and-notes">Why I built RAMnotes</a></dd>
 </dl>
@@ -246,7 +246,7 @@ Since I made RAMnotes, here is my honest list of both sides.
 - One shortcut shows your notes from any app, and the same shortcut hides them. You can also scroll over the menu bar.
 - The note you used last is ready for typing as soon as your notes appear.
 - Each note has its own tint and text size, so green can mean Project A and big can mean "today".
-- Each note is a `.txt` file in any folder you like, including iCloud Drive, Dropbox, or a project folder.
+- Each note is a `.md` or `.txt` file in any folder you like, including iCloud Drive, Dropbox, or a project folder.
 - Scripts and AI tools can read and edit a note in a project folder, and you'll see their changes the next time you open it.
 - It needs no account and no network access, and the whole app is smaller than 4 MB.
 
@@ -255,7 +255,7 @@ Since I made RAMnotes, here is my honest list of both sides.
 <p data-label>When another app will serve you better</p>
 
 - There's no iPhone or iPad app, though you can open the text files in the Files app.
-- Notes are plain text, so there are no images, checklists, or formatting. That's on purpose, but it's still a limit.
+- The editor shows Markdown punctuation as you type. For a formatted preview, inline images, or clickable checkboxes, open the file in a Markdown editor.
 - There are no tags or notebooks, so it isn't built to hold a thousand notes.
 - Sync comes from the cloud folder you choose, not from RAMnotes itself.
 - There's no sharing or collaboration.
@@ -279,14 +279,14 @@ You don't have to choose only one. A pair often works nicely, with one app for r
 <details data-faq>
 <summary>Which free Mac app can keep a note on top of other windows?</summary>
 
-Stickies comes with macOS. Open a note and choose Float on Top from the Window menu. RAMnotes is free too: turn on Always on top in its settings, and use the global shortcut to show or hide all your notes at once.
+Stickies comes with macOS. Open a note and choose Float on Top from the Window menu. RAMnotes is free too: turn on Keep note windows on top in its settings, and use the global shortcut to show or hide all your notes at once.
 
 </details>
 
 <details data-faq>
 <summary>Which Mac notes apps save plain files?</summary>
 
-RAMnotes saves each note as a `.txt` file in a folder you choose. Obsidian uses Markdown files in a vault, and FSNotes manages folders of plain-text and Markdown files. All three let you open the original text in another editor without exporting it first.
+RAMnotes saves each note as a `.md` or `.txt` file in a folder you choose. Obsidian uses Markdown files in a vault, and FSNotes manages folders of plain-text and Markdown files. All three let you open the original text in another editor without exporting it first.
 
 </details>
 
@@ -300,7 +300,7 @@ Probably not, and it doesn't try to be. Apple Notes is for notes you keep on all
 <details data-faq>
 <summary>Can I use RAMnotes with Obsidian?</summary>
 
-Yes. Keep a RAMnotes window open for meeting questions, then copy the answers worth keeping into a Markdown note in your Obsidian vault. If you automate that step, your script can read the RAMnotes text file directly.
+Yes. Save a Markdown note in your Obsidian vault and open it in RAMnotes. You can jot down questions in a floating window during a meeting, then open the same file in Obsidian to link the answers to your project notes.
 
 </details>
 

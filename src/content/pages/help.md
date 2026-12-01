@@ -1,10 +1,10 @@
 ---
 title: Help
 description: How to show, write, find, tint, and keep your notes in RAMnotes, and what to do when a note does not save.
-updated: 2026-11-05
+updated: 2026-12-01
 ---
 
-RAMnotes keeps short notes as plain `.txt` files in a folder you choose. Press one shortcut to show your notes. Press it again to hide them.
+RAMnotes keeps short notes as Markdown (`.md`) or text (`.txt`) files in a folder you choose. Press one shortcut to show your notes. Press it again to hide them.
 
 ## Get started
 
@@ -13,7 +13,7 @@ RAMnotes keeps short notes as plain `.txt` files in a folder you choose. Press o
 3. Type. RAMnotes saves your text automatically.
 4. Press <kbd>Esc</kbd> to hide your notes.
 
-RAMnotes saves each note as a UTF-8 `.txt` file. A blank note stays in the folder until you delete it.
+RAMnotes uses Markdown for new notes by default as of version 1.2.0. Both formats use UTF-8. A blank note stays in the folder until you delete it.
 
 RAMnotes has no Dock icon and no menu bar icon. To see all menus and commands, press <kbd>⇧⌘?</kbd> in any RAMnotes window.
 
@@ -25,22 +25,26 @@ When your notes appear, the note you used last has the focus. If no notes were o
 
 A second shortcut, <kbd>⌃⌘\\</kbd>, shows your notes and the note list together.
 
+Press <kbd>⌘L</kbd> inside RAMnotes to open or focus the note list. Press it again while the list has focus to hide the list.
+
+By default, your notes hide after you spend three minutes in another app. Change **Hide notes after inactivity** in **Settings → Windows**, or choose **Never** to keep them visible.
+
 You can also hide your notes with <kbd>Esc</kbd>. If a menu or a dialog is open, the first <kbd>Esc</kbd> closes it.
 
 ### Scroll over the menu bar
 
-You can show your notes with a scroll gesture. The menu bar is the thin strip at the top of the screen. Turn on the gesture in **Settings → Keyboard → Menu Bar Scroll Gesture**:
+You can show your notes with a scroll gesture. The menu bar is the thin strip at the top of the screen. Turn on the gesture in **Settings → Windows → Menu Bar Gestures**:
 
 - **Vertical menu-bar scroll shows notes.** Scroll up or down over the menu bar.
 - **Horizontal menu-bar scroll shows notes and the note list.** Scroll left or right over the menu bar.
 
-Scroll again to hide your notes. The gesture works with a trackpad or a mouse with precise scrolling. Both options are off by default. If the gesture does not work, read the status message below the options.
+Scroll again to hide your notes. The gesture works with a trackpad or a mouse with precise scrolling. Both options are off by default. Turn on vertical scrolling first to enable the horizontal option. If the gesture does not work, read the status message below the options.
 
 ## Write a note
 
-Notes are plain text. RAMnotes does not add bold, headings, or other formatting, and it does not show Markdown. macOS spelling, grammar, and Services work as in other Mac apps.
+RAMnotes shows the text you type. In a Markdown note, you’ll see the `#` in a heading and the asterisks around `**bold**`. Open the same file in a Markdown viewer to preview the formatting. macOS spelling, grammar, and Services work as in other Mac apps.
 
-Each note has its own text size. Press <kbd>⌘+</kbd> to make the text larger and <kbd>⌘−</kbd> to make it smaller. Press <kbd>⌘0</kbd> to reset it. The size changes only on this Mac. The `.txt` file stays the same.
+Each note has its own text size. Press <kbd>⌘+</kbd> to make the text larger and <kbd>⌘−</kbd> to make it smaller. Press <kbd>⌘0</kbd> to reset it. The size changes only on this Mac. The file stays the same.
 
 ### Links
 
@@ -71,9 +75,15 @@ A tint gives a note a light background color. Use tints to tell notes apart. For
 
 To set a tint, click the palette button in the note window. Or choose **View → Background Tint**. The choices are **No color**, **Gray**, **Blue**, **Green**, **Yellow**, **Red**, and **Purple**.
 
-In the note list, a small colored dot shows the tint of each note. RAMnotes keeps tints on this Mac. A tint does not change the `.txt` file, and it does not go with a copy of the file.
+In the note list, a small colored dot shows the tint of each note. RAMnotes keeps tints on this Mac. A tint does not change the file, and it does not go with a copy of the file.
 
 ## Where your notes live
+
+### Choose a file format
+
+Open **Settings → General → Default new file format**. Choose **Markdown** for `.md` or **Text** for `.txt`. The choice applies to the next note you create. You can open and edit either format at any time.
+
+If your default folder contains notes in the other format, RAMnotes offers to change their extensions too. Accept to rename those files in place, or decline to keep their current names. The text stays the same. Conversion skips subfolders and notes stored elsewhere. If a file with the new name already exists, RAMnotes leaves both files alone.
 
 ### The default folder
 
@@ -88,7 +98,7 @@ To use a different folder:
 
 The move option does not move notes that you added from other folders.
 
-RAMnotes reads `.txt` files directly in the folder. It does not look in subfolders.
+RAMnotes reads `.md` and `.txt` files directly in the folder. It does not look in subfolders.
 
 ### Sync with iCloud Drive or another cloud service
 
@@ -96,7 +106,7 @@ To back up and sync your notes, choose a default folder in iCloud Drive, Dropbox
 
 ### Add files from other folders
 
-A note can live in any folder, for example inside a project. To add `.txt` files that you already have, choose **File → Add Existing Files…**. RAMnotes keeps each file where it is.
+A note can live in any folder, for example inside a project. To add `.md` or `.txt` files that you already have, choose **File → Add Existing Files…**. RAMnotes keeps each file where it is.
 
 ### Move or rename a note
 
@@ -107,7 +117,7 @@ In the note list, click the folder name below a note. The **Note location** dial
 - Show the file in Finder.
 - Save a copy of the note.
 
-You can also move or rename a `.txt` file in Finder. RAMnotes updates the list when it finds the change.
+You can also move or rename a note file in Finder. RAMnotes updates the list when it finds the change.
 
 ### Use another Mac
 
@@ -138,21 +148,22 @@ If iCloud Drive or a disk is not available for a short time, wait until it comes
 
 Press <kbd>⌘,</kbd> to open Settings.
 
-- **General.** Choose the default notes folder. Turn on **Always on top** to keep note windows above other windows. Turn on **Launch at login**. Both are off by default.
+- **General.** Choose the folder and file format for new notes. Turn on **Launch at login** to start RAMnotes when you log in.
+- **Windows.** Choose when notes hide, set global shortcuts and menu bar gestures, or turn on **Keep note windows on top**.
 - **Appearance.** Choose the font family, weight, size, and line spacing. Choose a System, Light, or Dark color theme.
-- **Keyboard.** Turn on the menu bar scroll gesture. Change the global shortcuts and the RAMnotes shortcuts.
+- **Shortcuts.** Change keyboard shortcuts for commands inside RAMnotes.
 
 With **Launch at login** on, RAMnotes starts in the background and opens no windows. Use your shortcut to show the notes you left open.
 
 ## Keyboard shortcuts
 
-You can change the shortcuts marked "Yes" in **Settings → Keyboard**.
+Change the two global shortcuts in **Settings → Windows**. For other commands marked "Yes", open **Settings → Shortcuts**.
 
 | Action                               | Shortcut                         | Change |
 | ------------------------------------ | -------------------------------- | ------ |
 | Show or hide notes                   | <kbd>⌃\\</kbd>                   | Yes    |
 | Show or hide notes and the note list | <kbd>⌃⌘\\</kbd>                  | Yes    |
-| Show the note list                   | <kbd>⌘L</kbd>                    | Yes    |
+| Toggle the note list                 | <kbd>⌘L</kbd>                    | Yes    |
 | Next note                            | <kbd>⌘]</kbd>                    | Yes    |
 | Previous note                        | <kbd>⌘[</kbd>                    | Yes    |
 | Move the note to Trash               | <kbd>⌘⌫</kbd>                    | Yes    |

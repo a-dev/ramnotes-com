@@ -3,16 +3,16 @@ import type { Tone } from "../../shared/tones";
 export const notes = [
   {
     id: "plain-files",
-    text: "Every note is a plain .txt file. Save it to iCloud, Dropbox, or right inside a project folder, where your scripts or AI tools can read it, sort it, and clean it up.",
+    text: "Keep my-ideas.md in the project folder so the release script can read it. My shopping list can stay in iCloud Drive.",
     when: "Today at 9:41 AM",
     updated: 4,
     created: 2,
     tone: null,
-    path: "~/Documents/my-project/my-ideas.txt",
+    path: "~/Documents/my-project/my-ideas.md",
   },
   {
     id: "formatting",
-    text: "You might find it limiting that notes have no formatting tools. That's on purpose. If you want to format text, it means you are starting to process the information, and that's not what RAMnotes is for.",
+    text: "You might find it limiting that notes have no formatting tools. That's on purpose. If you want to format text, you are starting to process the information, and that's not what RAMnotes is for.",
     when: "Today at 8:07 AM",
     updated: 3,
     created: 4,

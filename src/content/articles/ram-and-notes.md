@@ -2,7 +2,7 @@
 title: Why I built RAMnotes, a quick notes app for Mac
 headline: RAM and notes, or why I built a short-term notes app for Mac
 description: Why I built RAMnotes, a small and fast Mac app for short-term notes.
-updated: 2026-11-19
+updated: 2026-12-01
 ---
 
 Everything started with a few ideas I wanted to save for later. And... classic! While I was deciding which app to use, I forgot what I wanted to remember. Those ideas are gone, but now we have RAMnotes, and I think that's an even better idea.
@@ -59,7 +59,9 @@ RAMnotes works the same way. You can use the default background or one of six co
 
 Every note also has its own font size. Make it larger or smaller with <kbd>⌘+</kbd> and <kbd>⌘−</kbd>. In the settings, you can also choose the default font size, the font itself, and the line spacing. These options are there for accessibility and for making your notes look the way you like. Changing the font size of a single note is another way to show what matters. Whisper or shout with a note, if you want to.
 
-You might find it limiting that notes have no formatting tools. That's on purpose. If you want to format text, you are starting to process the information, and that's not what RAMnotes is for. The app works with the simplest files there are, plain text (`.txt`), and that brings another benefit.
+You might find it limiting that notes have no formatting tools. That's on purpose. If you want to format text, you are starting to process the information, and that's not what RAMnotes is for. I chose `.md` as the default in 1.2.0 so other tools can use the same file. For example, I can open a project note in Obsidian without exporting it. I have no plans to add visual formatting to RAMnotes.
+
+If you prefer `.txt` for new notes, choose Text in Settings → General.
 
 ## Keep it. Use it.
 
@@ -77,7 +79,7 @@ RAMnotes makes this part easy:
 
 <ol data-steps>
 <li>Keep the note inside your project folder.</li>
-<li>Run a task, or schedule one, that reads the note (remember, it's just a <code>.txt</code> file) and adds the information to your knowledge base the way you want.</li>
+<li>Run a task, or schedule one, that reads the note and adds the information to your knowledge base the way you want.</li>
 <li>Let the AI change the note afterward. It can remove text, add a report, or anything else you ask for.</li>
 <li>Open RAMnotes next time, and the changes are already there.</li>
 </ol>
@@ -90,7 +92,7 @@ If you'd like to see how RAMnotes compares with other apps, I wrote [Which notes
 
 [^2]: This is the default shortcut, and you can change it in the settings. Why Control (⌃) and not Command (⌘)? A long time ago I changed my Caps Lock key to work as Control, and it's so useful! I don't understand why this isn't the default. Really, who needs Caps Lock these days? You can do it in System Settings. You're welcome.
 
-[^3]: The menu bar is the thin strip at the top of the screen with app menus and controls. The scroll gesture is off by default. Turn it on in Settings → Keyboard.
+[^3]: The menu bar is the thin strip at the top of the screen with app menus and controls. The scroll gesture is off by default. Turn it on in Settings → Windows.
 
 [^4]: I don't encourage you to keep passwords or keys in RAMnotes, even though I sometimes do it myself for a short time.
 
