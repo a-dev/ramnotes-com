@@ -1,4 +1,4 @@
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 
 import { load } from "cheerio";
 import TurndownService from "turndown";
@@ -44,10 +44,140 @@ converter.addRule("footnote", {
 });
 
 /**
- * Writes a Markdown copy of every page that links one with
- * `<link rel="alternate" type="text/markdown">`, plus `llms.txt` and the
- * `Link` headers between the two versions. It reads the built HTML, so the
- * Markdown always matches what the page shows.
+ * Converts the `<main>` of every page that links a Markdown version with
+ * `<link rel="alternate" type="text/markdown">`. Works on rendered HTML, so the
+ * Markdown always matches what the page shows. The build and the dev server
+ * both call this.
+ *
+ * @param {Iterable<string>} documents HTML of every page
+ * @param {{ name: string; description: string }} site
+ * @returns {{ files: Map<string, string>; headers: string[] }} Markdown by URL path, including `/llms.txt`
+ */
+function renderMarkdown(documents, site) {
+  const pages = new Map();
+  for (const html of documents) {
+    const $ = load(html);
+    const alternate = $('link[rel="alternate"][type="text/markdown"]').attr("href");
+    if (!alternate) continue;
+    const canonical = new URL($('link[rel="canonical"]').attr("href"));
+    pages.set(canonical.href, {
+      $,
+      canonical,
+      markdown: new URL(alternate, canonical),
+      title: $("head > title").text().replace(` · ${site.name}`, ""),
+      description: $('meta[name="description"]').attr("content") ?? "",
+    });
+  }
+
+  const files = new Map();
+  const headers = [];
+  for (const { $, canonical, markdown } of pages.values()) {
+    const main = $("main");
+
+    main.find("form").each((_, form) => {
+      const link = $("<a data-html-only>")
+        .attr("href", canonical.href)
+        .text(`Open the form at ${canonical.href}`);
+      $(form).replaceWith($("<p>").append(link));
+    });
+    main.find("[data-footnote-ref]").each((_, ref) => {
+      const label = $(ref).text().replace(/^\*/, "");
+      $(ref).closest("sup").replaceWith($("<span>ref</span>").attr("data-md-footnote-ref", label));
+    });
+    main.find("[data-footnotes] li[id^='user-content-fn-']").each((_, item) => {
+      $(item).attr("data-md-footnote", $(item).attr("id").replace("user-content-fn-", ""));
+      $(item).removeAttr("id");
+    });
+    main
+      .find(
+        "script, style, template, svg, form, button, nav, [popover], [data-footnote-backref], [data-markdown-skip], [hidden], [aria-hidden='true']",
+      )
+      .remove();
+    main
+      .find("[id]")
+      .not("[data-footnotes] [id], [data-footnotes]")
+      .each((_, element) => {
+        const anchor = $("<span>anchor</span>").attr("data-md-anchor", $(element).attr("id"));
+        $(element).before(anchor);
+      });
+    main.find("a[href], img[src]").each((_, element) => {
+      const attr = element.name === "a" ? "href" : "src";
+      const target = new URL($(element).attr(attr), canonical);
+      const lookup = new URL(target);
+      lookup.hash = "";
+      lookup.search = "";
+      if (attr === "href" && !$(element).is("[data-html-only]") && pages.has(lookup.href)) {
+        target.pathname = pages.get(lookup.href).markdown.pathname;
+      }
+      $(element).attr(attr, target.href);
+    });
+
+    const body = converter
+      .turndown(main.html() ?? "")
+      .replace(/\n[ \t]+(?=\n)/g, "\n")
+      .replace(/\n{3,}/g, "\n\n");
+    if (!/^# \S/m.test(body)) throw new Error(`Missing Markdown content for ${canonical.href}`);
+    files.set(markdown.pathname, body + "\n");
+
+    headers.push(
+      `${canonical.pathname}\n  Link: <${markdown.pathname}>; rel="alternate"; type="text/markdown"`,
+      `${markdown.pathname}\n  Link: <${canonical.href}>; rel="canonical", <${canonical.pathname}>; rel="alternate"; type="text/html"`,
+    );
+  }
+
+  const list = (items) =>
+    items
+      .toSorted((a, b) => a.canonical.pathname.localeCompare(b.canonical.pathname))
+      .map(({ title, description, markdown }) => `- [${title}](${markdown.href}): ${description}`);
+  const isArticle = ({ canonical }) => canonical.pathname.startsWith("/articles/");
+  const entries = [...pages.values()];
+  files.set(
+    "/llms.txt",
+    [
+      `# ${site.name}`,
+      "",
+      `> ${site.description}`,
+      "",
+      "## Pages",
+      "",
+      ...list(entries.filter((entry) => !isArticle(entry))),
+      "",
+      "## Articles",
+      "",
+      ...list(entries.filter(isArticle)),
+      "",
+    ].join("\n"),
+  );
+  return { files, headers };
+}
+
+/**
+ * Collects the HTML of every page reachable by links from the home page.
+ *
+ * @param {string} origin
+ */
+async function crawl(origin) {
+  const queue = ["/"];
+  const seen = new Set(queue);
+  const documents = [];
+  for (const path of queue) {
+    const response = await fetch(new URL(path, origin), { headers: { Accept: "text/html" } });
+    if (!response.ok || !response.headers.get("content-type")?.includes("text/html")) continue;
+    const html = await response.text();
+    documents.push(html);
+    load(html)("a[href]").each((_, element) => {
+      const url = new URL(element.attribs.href, origin);
+      if (url.origin !== origin || /\.\w+$/.test(url.pathname) || seen.has(url.pathname)) return;
+      seen.add(url.pathname);
+      queue.push(url.pathname);
+    });
+  }
+  return documents;
+}
+
+/**
+ * Writes the Markdown pages, `llms.txt`, and the HTML <-> Markdown `Link`
+ * headers at build time. The dev server renders the same files on request.
  *
  * @param {{ name: string; description: string }} site
  */
@@ -55,112 +185,36 @@ export default function markdownPages(site) {
   return {
     name: "markdown-pages",
     hooks: {
-      "astro:build:done": async ({ dir }) => {
-        const pages = new Map();
-        for (const file of await readdir(dir, { recursive: true })) {
-          if (!file.endsWith(".html")) continue;
-          const $ = load(await readFile(new URL(file, dir), "utf8"));
-          const alternate = $('link[rel="alternate"][type="text/markdown"]').attr("href");
-          if (!alternate) continue;
-          const canonical = new URL($('link[rel="canonical"]').attr("href"));
-          const title = $("head > title").text().replace(` · ${site.name}`, "");
-          pages.set(canonical.href, {
-            title,
-            $,
-            canonical,
-            markdown: new URL(alternate, canonical),
-            file: file.replace(/\.html$/, ".md"),
-            description: $('meta[name="description"]').attr("content") ?? "",
-          });
-        }
-
-        const headers = [];
-        const entries = [];
-        for (const page of pages.values()) {
-          const { $, canonical, markdown, file } = page;
-          const main = $("main");
-
-          main.find("form").each((_, form) => {
-            const link = $("<a data-html-only>")
-              .attr("href", canonical.href)
-              .text(`Open the form at ${canonical.href}`);
-            $(form).replaceWith($("<p>").append(link));
-          });
-          main.find("[data-footnote-ref]").each((_, ref) => {
-            const label = $(ref).text().replace(/^\*/, "");
-            $(ref)
-              .closest("sup")
-              .replaceWith($("<span>ref</span>").attr("data-md-footnote-ref", label));
-          });
-          main.find("[data-footnotes] li[id^='user-content-fn-']").each((_, item) => {
-            $(item).attr("data-md-footnote", $(item).attr("id").replace("user-content-fn-", ""));
-            $(item).removeAttr("id");
-          });
-          main
-            .find(
-              "script, style, template, svg, form, button, nav, [popover], [data-footnote-backref], [data-markdown-skip], [hidden], [aria-hidden='true']",
-            )
-            .remove();
-          main
-            .find("[id]")
-            .not("[data-footnotes] [id], [data-footnotes]")
-            .each((_, element) => {
-              const anchor = $("<span>anchor</span>").attr("data-md-anchor", $(element).attr("id"));
-              $(element).before(anchor);
-            });
-          main.find("a[href], img[src]").each((_, element) => {
-            const attr = element.name === "a" ? "href" : "src";
-            const target = new URL($(element).attr(attr), canonical);
-            const lookup = new URL(target);
-            lookup.hash = "";
-            lookup.search = "";
-            if (attr === "href" && !$(element).is("[data-html-only]") && pages.has(lookup.href)) {
-              target.pathname = pages.get(lookup.href).markdown.pathname;
-            }
-            $(element).attr(attr, target.href);
-          });
-
-          const body = converter
-            .turndown(main.html() ?? "")
-            .replace(/\n[ \t]+(?=\n)/g, "\n")
-            .replace(/\n{3,}/g, "\n\n");
-          if (!/^# \S/m.test(body))
-            throw new Error(`Missing Markdown content for ${canonical.href}`);
-          await writeFile(new URL(file, dir), body + "\n");
-
-          headers.push(
-            `${canonical.pathname}\n  Link: <${markdown.pathname}>; rel="alternate"; type="text/markdown"`,
-            `${markdown.pathname}\n  Link: <${canonical.href}>; rel="canonical", <${canonical.pathname}>; rel="alternate"; type="text/html"`,
-          );
-          entries.push(page);
-        }
-
-        const list = (items) =>
-          items
-            .toSorted((a, b) => a.canonical.pathname.localeCompare(b.canonical.pathname))
-            .map(
-              ({ title, description, markdown }) =>
-                `- [${title}](${markdown.href}): ${description}`,
+      "astro:server:setup": ({ server }) => {
+        server.middlewares.use(async (request, response, next) => {
+          const path = request.url?.split("?")[0] ?? "";
+          if (path !== "/llms.txt" && !path.endsWith(".md")) return next();
+          try {
+            const { port } = server.httpServer.address();
+            const { files } = renderMarkdown(await crawl(`http://localhost:${port}`), site);
+            const file = files.get(path);
+            response.statusCode = file ? 200 : 404;
+            response.setHeader(
+              "Content-Type",
+              path.endsWith(".txt") ? "text/plain; charset=utf-8" : "text/markdown; charset=utf-8",
             );
-        const isArticle = ({ canonical }) => canonical.pathname.startsWith("/articles/");
-        await writeFile(
-          new URL("llms.txt", dir),
-          [
-            `# ${site.name}`,
-            "",
-            `> ${site.description}`,
-            "",
-            "## Pages",
-            "",
-            ...list(entries.filter((entry) => !isArticle(entry))),
-            "",
-            "## Articles",
-            "",
-            ...list(entries.filter(isArticle)),
-            "",
-          ].join("\n"),
-        );
-
+            response.end(file ?? "# Not found\n\nSee the [site index](/llms.txt).\n");
+          } catch (error) {
+            next(error);
+          }
+        });
+      },
+      "astro:build:done": async ({ dir }) => {
+        const documents = [];
+        for (const file of await readdir(dir, { recursive: true })) {
+          if (file.endsWith(".html")) documents.push(await readFile(new URL(file, dir), "utf8"));
+        }
+        const { files, headers } = renderMarkdown(documents, site);
+        for (const [path, body] of files) {
+          const target = new URL(`.${path}`, dir);
+          await mkdir(new URL(".", target), { recursive: true });
+          await writeFile(target, body);
+        }
         const existing = await readFile(new URL("_headers", dir), "utf8").catch(() => "");
         await writeFile(
           new URL("_headers", dir),

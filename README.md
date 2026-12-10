@@ -60,6 +60,8 @@ A page or article with `draft: true` shows a notice, gets `noindex`, and is not 
 
 `scripts/markdown-pages.mjs` runs after the build. It converts `<main>` of every page that has `<link rel="alternate" type="text/markdown">` into a `.md` file next to the HTML, for example `/help.md` and `/index.md`. It also writes `llms.txt` and appends `Link` headers between the two versions to `dist/_headers`. Pages with `noindex` get no Markdown version.
 
+In `astro dev`, the same code serves `/llms.txt` and the `.md` pages on request. It finds the pages by following links from the home page. Content negotiation by `Accept` needs the Worker, so test it with `bun run preview`.
+
 Mark visual-only parts of a page with `data-markdown-skip` to leave them out of the Markdown, for example the demo window chrome on the home page.
 
 `worker/index.ts` serves `/path.md` as `text/markdown`. For `/path`, it compares the q-values in `Accept`: Markdown when the client prefers `text/markdown`, or names it with the same weight as HTML; HTML otherwise; `406` when it accepts neither. A Markdown request for a missing page gets a Markdown `404` that links to `/llms.txt`. Negotiated responses have `Vary: Accept` and `Cache-Control: private, no-store`. `/_astro/*`, `/badges/*`, and `/updates/*` skip the Worker.
