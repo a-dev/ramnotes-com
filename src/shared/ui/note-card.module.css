@@ -20,6 +20,9 @@
   }
   .title {
     font-size: var(--fs-l);
+    font-weight: bold;
+    line-height: 1.2;
+    text-wrap: wrap;
   }
   .mono {
     font: var(--font-note);
