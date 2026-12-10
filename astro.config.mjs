@@ -11,6 +11,7 @@ import { patchCssModules } from "vite-css-modules";
 import { sharedViteConfig } from "./vite.shared.ts";
 import { rehypeFootnotePopovers } from "./src/lib/rehype-footnote-popovers.ts";
 import { rehypeExternalLinks } from "./src/lib/rehype-external-links.ts";
+import markdownPages from "./scripts/markdown-pages.mjs";
 
 export default defineConfig({
   site: site.url,
@@ -68,6 +69,7 @@ export default defineConfig({
         return !sources.some((source) => /^draft:\s*true\s*$/m.test(readFileSync(source, "utf8")));
       },
     }),
+    markdownPages({ name: site.name, description: site.summary }),
   ],
   vite: {
     ...sharedViteConfig,

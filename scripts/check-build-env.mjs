@@ -34,6 +34,7 @@ for (const production of [true, false]) {
   const robots = readFileSync("dist/robots.txt", "utf8");
   assert.equal(robots.includes("Disallow: /"), !production);
   assert.equal(robots.includes("Sitemap:"), production);
+  assert.equal(robots.includes("Allow: /\nContent-Signal: search=yes, ai-input=yes\n"), production);
 
   const tokenConfigured = !/analyticsToken:\s*""/.test(readFileSync("src/site.config.ts", "utf8"));
   assert.equal(home.includes("data-cf-beacon"), production && tokenConfigured);

@@ -12,14 +12,20 @@ import { tones, sizes, START_TONE, callouts } from "./note-tour-data";
   <ul class={styles.labels}>
     {callouts.map((c) => (
       <li data-callout={c.anchor} class:list={[styles.label, styles[c.anchor]]}>
-        {c.tryIt && <span class={styles.badge}>Try it</span>}
+        {c.tryIt && (
+          <span data-markdown-skip class={styles.badge}>
+            Try it
+          </span>
+        )}
         {c.keys.length > 0 && (
           <span class={styles.keys}>
             {c.keys.map((k) => (
-              <kbd>{k}</kbd>
+              <>
+                <kbd>{k}</kbd>{" "}
+              </>
             ))}
           </span>
-        )}
+        )}{" "}
         <span>{c.label}</span>
       </li>
     ))}

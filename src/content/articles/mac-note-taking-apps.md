@@ -21,18 +21,18 @@ If you want a notebook that follows you to your iPhone, start with Apple Notes. 
 If you already know what you need the note to do, start here. Every card leads to a longer description below.
 
 <div data-cards>
-<a data-card data-tone="blue" href="#ramnotes"><span>A few notes one shortcut away, saved as text files</span><strong>RAMnotes</strong></a>
-<a data-card data-tone="yellow" href="#apple-notes"><span>A notebook on every Apple device, with photos and shared lists</span><strong>Apple Notes</strong></a>
-<a data-card data-tone="green" href="#stickies"><span>Reminders that stay on screen, with nothing to install</span><strong>Stickies</strong></a>
-<a data-card data-tone="red" href="#raycast-notes"><span>A floating Markdown note inside your launcher</span><strong>Raycast Notes</strong></a>
-<a data-card data-tone="purple" href="#tot"><span>Seven notes and not one more, also on iPhone</span><strong>Tot</strong></a>
-<a data-card data-tone="gray" href="#antinote"><span>A scratchpad that can also do the math</span><strong>Antinote</strong></a>
-<a data-card data-tone="blue" href="#drafts"><span>Capture on your phone, then send the text anywhere</span><strong>Drafts</strong></a>
-<a data-card data-tone="yellow" href="#bear"><span>A calm place to write and slowly organize</span><strong>Bear</strong></a>
-<a data-card data-tone="green" href="#obsidian"><span>A big library of linked notes in plain files</span><strong>Obsidian</strong></a>
-<a data-card data-tone="red" href="#notion"><span>Shared docs, wikis, and databases for a team</span><strong>Notion</strong></a>
-<a data-card data-tone="purple" href="#simplenote"><span>Plain text that syncs to Windows and Android too</span><strong>Simplenote</strong></a>
-<a data-card data-tone="gray" href="#fsnotes"><span>An open-source Markdown library built on files</span><strong>FSNotes</strong></a>
+<a data-card data-tone="blue" href="#ramnotes"><span>A few notes one shortcut away, saved as text files</span> <strong>RAMnotes</strong></a>
+<a data-card data-tone="yellow" href="#apple-notes"><span>A notebook on every Apple device, with photos and shared lists</span> <strong>Apple Notes</strong></a>
+<a data-card data-tone="green" href="#stickies"><span>Reminders that stay on screen, with nothing to install</span> <strong>Stickies</strong></a>
+<a data-card data-tone="red" href="#raycast-notes"><span>A floating Markdown note inside your launcher</span> <strong>Raycast Notes</strong></a>
+<a data-card data-tone="purple" href="#tot"><span>Seven notes and not one more, also on iPhone</span> <strong>Tot</strong></a>
+<a data-card data-tone="gray" href="#antinote"><span>A scratchpad that can also do the math</span> <strong>Antinote</strong></a>
+<a data-card data-tone="blue" href="#drafts"><span>Capture on your phone, then send the text anywhere</span> <strong>Drafts</strong></a>
+<a data-card data-tone="yellow" href="#bear"><span>A calm place to write and slowly organize</span> <strong>Bear</strong></a>
+<a data-card data-tone="green" href="#obsidian"><span>A big library of linked notes in plain files</span> <strong>Obsidian</strong></a>
+<a data-card data-tone="red" href="#notion"><span>Shared docs, wikis, and databases for a team</span> <strong>Notion</strong></a>
+<a data-card data-tone="purple" href="#simplenote"><span>Plain text that syncs to Windows and Android too</span> <strong>Simplenote</strong></a>
+<a data-card data-tone="gray" href="#fsnotes"><span>An open-source Markdown library built on files</span> <strong>FSNotes</strong></a>
 </div>
 
 ## The apps at a glance
@@ -269,9 +269,9 @@ Since I made RAMnotes, here is my honest list of both sides.
 You don't have to choose only one. A pair often works nicely, with one app for right now and one for later.
 
 <div data-cards>
-<div data-card data-tone="yellow"><strong>RAMnotes + Apple Notes</strong><span>Quick notes stay on the Mac, and the keepers go to every device.</span></div>
-<div data-card data-tone="purple"><strong>RAMnotes + Obsidian</strong><span>Write fast during the day, then let a script or an AI task move what matters into your vault.</span></div>
-<div data-card data-tone="gray"><strong>RAMnotes + Notion</strong><span>Rough notes stay on your Mac, and the finished parts go to the team space.</span></div>
+<div data-card data-tone="yellow"><strong>RAMnotes + Apple Notes</strong> <span>Quick notes stay on the Mac, and the keepers go to every device.</span></div>
+<div data-card data-tone="purple"><strong>RAMnotes + Obsidian</strong> <span>Write fast during the day, then let a script or an AI task move what matters into your vault.</span></div>
+<div data-card data-tone="gray"><strong>RAMnotes + Notion</strong> <span>Rough notes stay on your Mac, and the finished parts go to the team space.</span></div>
 </div>
 
 ## Frequently asked questions

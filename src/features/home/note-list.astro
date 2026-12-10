@@ -17,7 +17,7 @@ import { notes, OPEN, SELECTED, sorts, startCallouts, endCallouts } from "./note
   </ul>
 
   <div class={styles.window}>
-    <div class={styles.header}>
+    <div data-markdown-skip class={styles.header}>
       <div class={styles.titlebar}>
         <TrafficLights />
         <span class={styles.title}>Note list</span>
@@ -102,7 +102,12 @@ import { notes, OPEN, SELECTED, sorts, startCallouts, endCallouts } from "./note
     ))}
   </div>
 
-  <ul data-context-menu aria-label="Note menu" class:list={[styles.menu, styles.contextMenu]}>
+  <ul
+    data-markdown-skip
+    data-context-menu
+    aria-label="Note menu"
+    class:list={[styles.menu, styles.contextMenu]}
+  >
     <li class={styles.item}>Open</li>
     <li class={styles.item}>Show in Finder</li>
     <li data-anchor="move" class={styles.item}>

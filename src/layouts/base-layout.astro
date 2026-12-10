@@ -16,6 +16,7 @@ const fullTitle = title ? `${title} · ${site.name}` : site.name;
 const pathname = Astro.url.pathname.replace(/(?:\/index)?\.html$/, "") || "/";
 const canonical = new URL(pathname, site.url);
 const isHome = pathname === "/";
+const markdownPath = isHome ? "/index.md" : `${pathname}.md`;
 const websiteData = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -33,6 +34,7 @@ const websiteData = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="alternate" type="text/markdown" href={markdownPath} />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
