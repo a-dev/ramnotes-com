@@ -1,6 +1,6 @@
 # RAMnotes website
 
-The static Astro site for the RAMnotes macOS app, at https://ramnotes.com. Cloudflare Workers serves the files. There is no Worker script, no web font, no UI framework, and no cookie. The site follows the system light or dark theme.
+The static Astro site for the RAMnotes macOS app, at https://ramnotes.com. Cloudflare Workers serves the files. A small Worker picks HTML or Markdown for each page. There is no web font, no UI framework, and no cookie. The site follows the system light or dark theme.
 
 ## Commands
 
@@ -38,7 +38,8 @@ When you change CSS Module classes, run `bun run build` before `bun run check`. 
 | `src/shared/styles/`    | Global styles and CSS variables in `vars/`.                                                |
 | `src/site.config.ts`    | Domain, support email, publisher, download links, and public service keys.                 |
 | `src/lib/env.ts`        | Decides if a build is production or preview.                                               |
-| `scripts/`              | Contrast and build environment checks.                                                     |
+| `scripts/`              | Contrast and build environment checks, and the Markdown build integration.                 |
+| `worker/`               | The Worker: Markdown content negotiation and AI traffic logs.                              |
 | `docs/design/`          | [Brand assets](docs/design/brand-assets.md) and [screenshots](docs/design/screenshots.md). |
 
 Do not put components with a CSS Module in `src/pages/`. Their generated declaration files become routes.
@@ -54,6 +55,22 @@ The tone colors and alphas in `src/shared/styles/vars/colors.css` match the app.
 The privacy page uses `{{publisherName}}` and `{{contactEmail}}`. A remark plugin replaces them with values from `site.config.ts`.
 
 A page or article with `draft: true` shows a notice, gets `noindex`, and is not in the sitemap. The sitemap also leaves out `/support/thanks` and `/404`.
+
+## Markdown for AI agents
+
+`scripts/markdown-pages.mjs` runs after the build. It converts `<main>` of every page that has `<link rel="alternate" type="text/markdown">` into a `.md` file next to the HTML, for example `/help.md` and `/index.md`. It also writes `llms.txt` and appends `Link` headers between the two versions to `dist/_headers`. Pages with `noindex` get no Markdown version.
+
+Mark visual-only parts of a page with `data-markdown-skip` to leave them out of the Markdown, for example the demo window chrome on the home page.
+
+`worker/index.ts` serves `/path.md` as `text/markdown`. For `/path`, it compares the q-values in `Accept`: Markdown when the client prefers `text/markdown`, or names it with the same weight as HTML; HTML otherwise; `406` when it accepts neither. A Markdown request for a missing page gets a Markdown `404` that links to `/llms.txt`. Negotiated responses have `Vary: Accept` and `Cache-Control: private, no-store`. `/_astro/*`, `/badges/*`, and `/updates/*` skip the Worker.
+
+`robots.txt` allows all crawlers and sends `Content-Signal: search=yes, ai-input=yes`. It does not set `ai-train`.
+
+### AI traffic logs
+
+The Worker writes one JSON line per request to Workers Logs: path, status, `format` (`html`, `markdown`, `asset`, or `not-acceptable`), raw `Accept` and `User-Agent`, referrer host, and, for known AI bots, `agent` and `agentRole` (`crawler`, `indexer`, or `fetcher`). Query them in the Cloudflare dashboard under Workers → ramnotes-com → Logs, or run `bunx wrangler tail`. Cloudflare Web Analytics cannot see AI clients, because they do not run JavaScript.
+
+New AI user agents appear often, so do not rely on `agent` alone. To find them, filter out browsers, search crawlers, and scanners, then look at what remains that fetched `.md` or `llms.txt`. Also read the Markdown `404` lines, which show the URLs that agents guess.
 
 ## Production and preview builds
 
@@ -73,7 +90,7 @@ Deployment requires the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` GitHu
 
 Cloudflare Workers Builds can also provide branch previews when connected to the repository. Its build environment supplies `WORKERS_CI_BRANCH`.
 
-`wrangler.jsonc` serves HTML without a trailing slash and uses the custom 404 page. `public/_headers` sets the security headers and long caching for `/_astro/*`.
+`wrangler.jsonc` serves HTML without a trailing slash, uses the custom 404 page, runs the Worker in `worker/` first, and turns on Workers Logs. `public/_headers` sets the security headers and long caching for `/_astro/*`; the build appends the Markdown `Link` headers.
 
 A Cloudflare Redirect Rule sends `www.ramnotes.com` to `ramnotes.com` with a 301 status.
 
