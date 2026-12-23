@@ -87,7 +87,7 @@ A production build allows crawling in `robots.txt`, lists the sitemap, and adds 
 
 ## Deployment
 
-GitHub Actions validates pushes and pull requests. A push to `main` deploys the validated build to Cloudflare using the `production` environment.
+GitHub Actions validates pushes and pull requests, and runs the Playwright tests in a separate job. Both jobs must pass before a deploy. A push to `main` deploys the validated build to Cloudflare using the `production` environment.
 
 Deployment requires the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` GitHub Actions secrets. Keep their values out of the repository.
 
