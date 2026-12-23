@@ -1,0 +1,41 @@
+---
+import { getI18n } from "../../i18n";
+import { localeCodes, locales, localizePath, parsePath } from "../../i18n/locales";
+import Icon from "./icon.astro";
+import styles from "./language-menu.module.css";
+
+const { locale, t } = getI18n(Astro.currentLocale);
+const { path } = parsePath(Astro.url.pathname);
+const target = path === "/404" ? "/" : path;
+const current = locales[locale];
+---
+
+<nav aria-label={t.footer.language}>
+  <button
+    type="button"
+    popovertarget="language-menu"
+    aria-label={`${t.footer.language}: ${current.name}`}
+    class={styles.trigger}
+  >
+    <Icon name="globe" />
+    {current.name}
+    <svg aria-hidden="true" class={styles.chevron} viewBox="0 0 10 6" width="10" height="6">
+      <path d="M1 5l4-4 4 4"></path>
+    </svg>
+  </button>
+  <ul id="language-menu" popover class={styles.menu}>
+    {localeCodes.map((code) => (
+      <li>
+        <a
+          href={localizePath(code, target)}
+          hreflang={code}
+          lang={locales[code].lang}
+          aria-current={code === locale ? "true" : undefined}
+          class={styles.item}
+        >
+          <bdi dir={locales[code].dir}>{locales[code].name}</bdi>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

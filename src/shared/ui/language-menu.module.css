@@ -1,0 +1,63 @@
+@layer ui {
+  .trigger {
+    display: flex;
+    gap: var(--space-xs);
+    align-items: center;
+
+    padding: 0;
+    border: 0;
+
+    color: var(--color-action-text);
+
+    background: transparent;
+  }
+  .chevron {
+    fill: none;
+    stroke: currentcolor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+  }
+  .menu {
+    min-width: 11rem;
+    padding: var(--space-xs);
+    border: 1px solid var(--color-menu-border);
+    border-radius: var(--rounded-m);
+
+    font-size: var(--fs-m);
+    color: var(--color-text-primary);
+    list-style: none;
+
+    background: var(--color-panel-bg);
+    box-shadow: var(--shadow-popup);
+  }
+  .item {
+    display: block;
+
+    padding: var(--space-xs) var(--space-s);
+    border-radius: var(--space-xs);
+
+    color: inherit;
+    text-decoration: none;
+  }
+  .item[aria-current="true"] {
+    font-weight: 700;
+    color: var(--color-action-text);
+  }
+  .item:hover,
+  .item:focus-visible {
+    color: var(--color-menu-selection-text);
+    background: var(--color-menu-selection);
+    outline: none;
+  }
+
+  /* Without anchor positioning, the browser centers the menu. */
+  @supports (position-area: block-start) {
+    .menu {
+      inset: auto;
+      position-area: block-start span-inline-start;
+      position-try-fallbacks: flip-inline, flip-block;
+      margin: var(--space-xs) 0;
+    }
+  }
+}

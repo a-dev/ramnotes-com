@@ -11,7 +11,7 @@ const schema = z.object({
   updated: z.coerce.date(),
   draft: z.boolean().optional(),
 });
-const pageLoader = glob({ pattern: "*.md", base: "./src/content/pages" });
+const pageLoader = glob({ pattern: "*/*.md", base: "./src/content/pages" });
 const pages = defineCollection({
   loader: {
     ...pageLoader,
@@ -30,7 +30,7 @@ const pages = defineCollection({
   schema,
 });
 const articles = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/articles" }),
+  loader: glob({ pattern: "*/*.md", base: "./src/content/articles" }),
   schema,
 });
 export const collections = { pages, articles };

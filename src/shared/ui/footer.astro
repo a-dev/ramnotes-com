@@ -1,25 +1,24 @@
 ---
+import { getI18n } from "../../i18n";
 import { site } from "../../site.config";
+import LanguageMenu from "./language-menu.astro";
 import styles from "./footer.module.css";
 
-const year = new Date().getFullYear();
+const { t, href } = getI18n(Astro.currentLocale);
+const author = '<a href="https://github.com/a-dev" target="_blank" rel="noopener">@a-dev</a>';
 ---
 
 <footer class={styles.root}>
-  <span>
-    MIT License, {year} • built by{" "}
-    <a href="https://github.com/a-dev" target="_blank" rel="noopener">
-      @a-dev
-    </a>
-  </span>
-  <nav aria-label="Footer" class={styles.nav}>
-    <a href="/articles/mac-note-taking-apps">Compare notes apps</a>
-    <a href="/help">Help</a>
-    <a href="/privacy">Privacy</a>
-    <a href="/support">Support</a>
+  <span set:html={t.footer.credit(new Date().getFullYear(), author)} />
+  <nav aria-label={t.footer.label} class={styles.nav}>
+    <a href={href("/articles/mac-note-taking-apps")}>{t.footer.compare}</a>
+    <a href={href("/help")}>{t.footer.help}</a>
+    <a href={href("/privacy")}>{t.footer.privacy}</a>
+    <a href={href("/support")}>{t.footer.support}</a>
     <a href="/llms.txt">llms.txt</a>
     <a href={site.githubUrl} target="_blank" rel="noopener">
       GitHub
     </a>
   </nav>
+  <LanguageMenu />
 </footer>

@@ -1,16 +1,21 @@
 ---
+import { getI18n } from "../../i18n";
 import NoteCard from "../../shared/ui/note-card.astro";
 import { site } from "../../site.config";
 import styles from "./support-form.module.css";
+
+const { t, href, html } = getI18n(Astro.currentLocale);
+const { form } = t.support;
 const configured = Boolean(site.web3FormsAccessKey);
 ---
 
-<NoteCard title="Send a message">
+<NoteCard title={form.title}>
   <form
     method="POST"
     action={site.web3FormsUrl}
     data-support-form
     data-configured={configured}
+    data-results={JSON.stringify(t.support.results)}
     class={styles.form}
   >
     <input type="hidden" name="access_key" value={site.web3FormsAccessKey} class={styles.input} />
@@ -19,12 +24,12 @@ const configured = Boolean(site.web3FormsAccessKey);
     <input
       type="hidden"
       name="redirect"
-      value={new URL("/support/thanks", site.url).href}
+      value={new URL(href("/support/thanks"), site.url).href}
       class={styles.input}
     />
     <div class={styles.field}>
       <label for="email" class={styles.label}>
-        Email (required)
+        {form.email}
       </label>
       <input
         id="email"
@@ -40,24 +45,23 @@ const configured = Boolean(site.web3FormsAccessKey);
     </div>
     <div class={styles.field}>
       <label for="name" class={styles.label}>
-        Name (optional)
+        {form.name}
       </label>
       <input id="name" name="name" autocomplete="name" maxlength="200" class={styles.input} />
     </div>
     <div class={styles.field}>
       <label for="topic" class={styles.label}>
-        Topic
+        {form.topic}
       </label>
       <select id="topic" name="topic" class={styles.select}>
-        <option>Bug</option>
-        <option>Question</option>
-        <option>Feature idea</option>
-        <option>Other</option>
+        {Object.entries(form.topics).map(([value, label]) => (
+          <option value={value}>{label}</option>
+        ))}
       </select>
     </div>
     <div class={styles.field}>
       <label for="versions" class={styles.label}>
-        macOS and RAMnotes versions (optional)
+        {form.versions}
       </label>
       <input
         id="versions"
@@ -69,7 +73,7 @@ const configured = Boolean(site.web3FormsAccessKey);
     </div>
     <div class={styles.field}>
       <label for="message" class={styles.label}>
-        Message (required)
+        {form.message}
       </label>
       <textarea
         id="message"
@@ -81,14 +85,13 @@ const configured = Boolean(site.web3FormsAccessKey);
         class={styles.textarea}
       ></textarea>
       <span id="message-hint" class={styles.hint}>
-        For a bug, tell me how to make it happen again. Please leave out anything private from your
-        notes.
+        {form.messageHint}
       </span>
       <span id="message-error" class:list={[styles.fieldError, styles.hint]}></span>
     </div>
     <div aria-hidden="true" class={styles.honeypot}>
       <label for="botcheck" class={styles.label}>
-        Leave this field empty
+        {form.honeypot}
       </label>
       <input
         id="botcheck"
@@ -99,18 +102,10 @@ const configured = Boolean(site.web3FormsAccessKey);
         class={styles.input}
       />
     </div>
-    <p class={styles.privacy}>
-      Your message goes through Web3Forms.{" "}
-      <a href="/privacy#support-form">How support data is handled</a>.
-    </p>
-    {!configured && (
-      <p>
-        The form is not available yet. Email{" "}
-        <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
-      </p>
-    )}
+    <p class={styles.privacy} set:html={html(form.privacy)} />
+    {!configured && <p set:html={form.unavailable} />}
     <button type="submit" disabled={!configured} class={styles.button}>
-      Send message
+      {form.send}
     </button>
     <p
       role="status"
@@ -122,12 +117,14 @@ const configured = Boolean(site.web3FormsAccessKey);
   </form>
 </NoteCard>
 <script>
-  import { site } from "../../site.config";
+  import type { Messages } from "../../i18n/messages/en";
 
   const form = document.querySelector<HTMLFormElement>("[data-support-form]");
   if (form) {
+    const results: Messages["support"]["results"] = JSON.parse(form.dataset.results!);
     const result = form.querySelector<HTMLElement>("[data-form-result]")!;
     const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const sendLabel = button.textContent;
     const topic = form.elements.namedItem("topic") as HTMLSelectElement;
     const subject = form.elements.namedItem("subject") as HTMLInputElement;
     const updateSubject = () => {
@@ -151,16 +148,16 @@ const configured = Boolean(site.web3FormsAccessKey);
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (form.dataset.configured !== "true") {
-        result.textContent = "The form is not available yet. Please use the email address above.";
+        result.textContent = results.unavailable;
         return;
       }
       if ((form.elements.namedItem("botcheck") as HTMLInputElement).checked) {
-        result.textContent = "Your message could not be sent. Please try again.";
+        result.textContent = results.rejected;
         return;
       }
       button.disabled = true;
-      button.textContent = "Sending…";
-      result.textContent = "Sending your message…";
+      button.textContent = results.sendingButton;
+      result.textContent = results.sending;
       try {
         const data = new FormData(form);
         data.delete("redirect");
@@ -172,16 +169,15 @@ const configured = Boolean(site.web3FormsAccessKey);
         });
         const payload = await response.json();
         if (response.ok && payload.success === true) {
-          result.textContent =
-            "Message sent. Thank you! I'll reply by email. Your text stays here in case you want a copy.";
+          result.textContent = results.sent;
         } else {
-          result.textContent = `Couldn't send your message, but your text is still here. Try again or email ${site.contactEmail}.`;
+          result.textContent = results.failed;
         }
       } catch {
-        result.textContent = `I couldn't confirm delivery, but your text is still here. Check your connection and try again, or email ${site.contactEmail}.`;
+        result.textContent = results.unconfirmed;
       } finally {
         button.disabled = false;
-        button.textContent = "Send message";
+        button.textContent = sendLabel;
       }
     });
   }

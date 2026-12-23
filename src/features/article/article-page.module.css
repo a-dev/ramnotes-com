@@ -92,6 +92,7 @@
     font-size: clamp(var(--fs-xl), 2.2vw, var(--fs-xxl));
     font-weight: 800;
     text-wrap: balance;
+    overflow-wrap: anywhere;
   }
   .prose :global(h2 + h3) {
     margin-top: var(--space-l);
@@ -175,8 +176,13 @@
   .prose :global(td) {
     padding: var(--space-xs) var(--space-s);
     border-bottom: 1px solid var(--color-border-subtle);
-    text-align: left;
+    text-align: start;
     vertical-align: top;
+  }
+
+  /* Text without spaces shrinks to a few characters per line in a wide table. */
+  .prose:is(:lang(ja), :lang(zh)) :global(tr:has(> :nth-child(4)) > td) {
+    min-width: 8em;
   }
   .prose :global(th) {
     font-weight: 600;

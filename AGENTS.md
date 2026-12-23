@@ -7,6 +7,13 @@ Astro site for the RAMnotes macOS app: features, article, FAQ, privacy, and supp
 - Use kebab-case for every file: `feature-video.astro`, `feature-video.module.css`.
 - Use PascalCase for component identifiers in code: `import FeatureVideo from "./feature-video.astro"`.
 
+## Languages
+
+- Put interface text in `src/i18n/messages/`, not in components. Use `getI18n(Astro.currentLocale)`.
+- When you change English text, change every translation too. Run `bun run check:i18n`.
+- Names of app features must match the app's string catalog. See "Languages" in `README.md`.
+- Write links without a language prefix. Use logical CSS properties, because Arabic is right-to-left.
+
 ## CSS Modules
 
 These rules adapt `.agents/skills/css-modules` to Astro without React. This file wins over the skill. Do not generate a setup profile.

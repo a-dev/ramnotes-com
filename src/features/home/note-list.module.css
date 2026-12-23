@@ -20,7 +20,7 @@
 
   .start {
     justify-items: end;
-    text-align: right;
+    text-align: end;
   }
 
   .end {
@@ -51,10 +51,10 @@
     width: max-content;
   }
   .start[data-placed] > .label {
-    right: 0;
+    inset-inline-end: 0;
   }
   .end[data-placed] > .label {
-    left: 0;
+    inset-inline-start: 0;
   }
   .key {
     display: none;
@@ -127,13 +127,13 @@
     height: 29px;
   }
   .title {
-    margin-left: var(--space-s);
+    margin-inline-start: var(--space-s);
     font-weight: 700;
   }
   .actions {
     display: flex;
     gap: var(--space-s);
-    margin-left: auto;
+    margin-inline-start: auto;
   }
   .bezel {
     display: grid;
@@ -186,7 +186,7 @@
   }
   .create {
     flex: none;
-    width: 116px;
+    min-width: 116px;
     font-weight: 500;
   }
   .meta {
@@ -221,6 +221,7 @@
 
   .rows {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
 
     margin: 0;
@@ -230,6 +231,7 @@
   }
   .select-note {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-s);
 
     width: 100%;
@@ -239,7 +241,7 @@
 
     font: inherit;
     color: inherit;
-    text-align: left;
+    text-align: start;
 
     background: var(--color-panel-bg);
   }
@@ -287,7 +289,10 @@
     color: var(--color-tone-blue);
   }
   .path {
+    direction: ltr;
+    unicode-bidi: isolate;
     overflow: hidden;
+
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -296,7 +301,7 @@
 
     width: 10px;
     height: 10px;
-    margin-left: auto;
+    margin-inline-start: auto;
     border-radius: var(--rounded-pill);
 
     background: var(--_dot);
@@ -321,6 +326,7 @@
 
     display: grid;
 
+    width: max-content;
     min-width: 150px;
     margin: 0;
     padding: 5px;
@@ -344,7 +350,7 @@
     font-size: 13px;
     line-height: 18px;
     color: var(--color-text-primary);
-    text-align: left;
+    text-align: start;
 
     background: transparent;
   }
@@ -379,7 +385,7 @@
     .start {
       justify-items: start;
       margin-top: var(--space-m);
-      text-align: left;
+      text-align: start;
     }
     .list:has(> .context-menu:not([hidden])) {
       padding-bottom: 0;
@@ -396,6 +402,7 @@
     .labels[data-placed] > .label {
       position: static;
       translate: none;
+      width: auto;
     }
     .default-folder {
       order: -1;
@@ -406,7 +413,7 @@
       gap: var(--space-xxs);
       justify-content: center;
 
-      width: 4.5rem;
+      min-width: 4.5rem;
     }
     .key > .dot {
       margin: 0;

@@ -9,7 +9,8 @@ Use Bun and Node 22.22 or later. Run `bun install` first.
 | Command                       | What it does                                                                                           |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------ |
 | `bun run dev -- --background` | Starts the dev server in the background. Use `bunx astro dev status`, `stop`, or `logs` to control it. |
-| `bun run check`               | Runs all checks: oxlint, Stylelint, Oxfmt, Astro types, and text contrast.                             |
+| `bun run check`               | Runs all checks: oxlint, Stylelint, Oxfmt, Astro types, translations, and text contrast.               |
+| `bun run check:i18n`          | Compares the translations with the English source.                                                     |
 | `bun run css:generate`        | Generates the CSS Module class declarations.                                                           |
 | `bun run format`              | Formats the source files.                                                                              |
 | `bun run build`               | Builds a preview into `dist/`.                                                                         |
@@ -26,7 +27,8 @@ Run `bun run check` before each commit. No pre-commit hook runs it for you.
 
 | Path                    | Contents                                                                                   |
 | ----------------------- | ------------------------------------------------------------------------------------------ |
-| `src/pages/`            | Routes only.                                                                               |
+| `src/pages/`            | Routes only. `[...locale]` serves every language.                                          |
+| `src/i18n/`             | Languages, interface text, and link helpers. See [Languages](#languages).                  |
 | `src/features/home/`    | Home page body: word notes, note tour, note list, FAQ.                                     |
 | `src/features/support/` | Support page body and support form.                                                        |
 | `src/features/article/` | Article page body for help and articles.                                                   |
@@ -34,8 +36,8 @@ Run `bun run check` before each commit. No pre-commit hook runs it for you.
 | `src/shared/lib/`       | Client helpers shared by features: menus, callouts, arrow hover.                           |
 | `src/shared/tones.ts`   | Note tint names and order, as in the app menu.                                             |
 | `src/layouts/`          | The base layout and the Markdown page layout.                                              |
-| `src/content/pages/`    | Help and privacy, in Markdown.                                                             |
-| `src/content/articles/` | Articles, in Markdown.                                                                     |
+| `src/content/pages/`    | Help and privacy, in Markdown, one folder for each language.                               |
+| `src/content/articles/` | Articles, in Markdown, one folder for each language.                                       |
 | `src/shared/styles/`    | Global styles and CSS variables in `vars/`.                                                |
 | `src/site.config.ts`    | Domain, support email, publisher, download links, and public service keys.                 |
 | `src/lib/env.ts`        | Decides if a build is production or preview.                                               |
@@ -51,6 +53,30 @@ Do not put components with a CSS Module in `src/pages/`. Their generated declara
 
 The tone colors and alphas in `src/shared/styles/vars/colors.css` match the app. If a contrast check fails, change the text color, not the tone alpha.
 
+## Languages
+
+English has no URL prefix. Every other language has one: `/es`, `/ar`, `/pt`, `/ja`, `/de`, `/zh-hans`, `/fr`. The footer has a language menu that opens the same page in another language.
+
+`src/i18n/locales.ts` is the list of languages. The key of each entry is the URL segment, the content folder, and the `hreflang` value.
+
+- **Interface text.** `src/i18n/messages/en.ts` is the source. TypeScript reports a key that a translation does not have.
+- **Pages and articles.** `src/content/pages/<locale>/` and `src/content/articles/<locale>/` have the same files as `en/`.
+- **Footnote labels.** `src/i18n/footnotes.ts`.
+
+Write links without a language prefix, for example `/help`. The build adds the prefix. Links in components use `href()` from `getI18n(Astro.currentLocale)`.
+
+To change text, change the English source first, then each translation. `bun run check:i18n` finds missing files, text that is still in English, and changed links, tags, code, tables, and shortcuts. To also compare feature names with the app, give it the string catalog of the app:
+
+```sh
+bun run check:i18n --catalog ../ramnotes/ramnotes/App/Localizable.xcstrings
+```
+
+The default shortcuts use physical keys, so some keyboards show a different character. For example, `⌃\` is `⌃#` on a German keyboard. `scripts/check-translations.ts` has the list.
+
+To add a language, add it to `locales.ts`, `messages/`, `index.ts`, `footnotes.ts`, and the two content folders.
+
+Arabic pages are right-to-left. Use logical CSS properties, such as `margin-inline-start`, not `margin-left`.
+
 ## Content
 
 The privacy page uses `{{publisherName}}` and `{{contactEmail}}`. A remark plugin replaces them with values from `site.config.ts`.
@@ -59,7 +85,7 @@ A page or article with `draft: true` shows a notice, gets `noindex`, and is not 
 
 ## Markdown for AI agents
 
-`scripts/markdown-pages.mjs` runs after the build. It converts `<main>` of every page that has `<link rel="alternate" type="text/markdown">` into a `.md` file next to the HTML, for example `/help.md` and `/index.md`. It also writes `llms.txt` and appends `Link` headers between the two versions to `dist/_headers`. Pages with `noindex` get no Markdown version.
+`scripts/markdown-pages.mjs` runs after the build. It converts `<main>` of every page that has `<link rel="alternate" type="text/markdown">` into a `.md` file next to the HTML, for example `/help.md` and `/index.md`. It also writes `llms.txt`, with one section for each translation, and appends `Link` headers between the two versions to `dist/_headers`. Pages with `noindex` get no Markdown version.
 
 In `astro dev`, the same code serves `/llms.txt` and the `.md` pages on request. It finds the pages by following links from the home page. Content negotiation by `Accept` needs the Worker, so test it with `bun run preview`.
 

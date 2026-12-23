@@ -7,6 +7,13 @@ interface RadioMenu {
   onSelect: (item: HTMLButtonElement) => void;
 }
 
+/** Left edge that lines a menu up with the inline start of `at` and keeps it on the page. */
+export const menuLeft = (at: { left: number; right: number }, menu: HTMLElement) => {
+  const { dir, clientWidth } = document.documentElement;
+  const left = dir === "rtl" ? at.right - menu.offsetWidth : at.left;
+  return Math.max(0, Math.min(left, clientWidth - menu.offsetWidth));
+};
+
 export const wireRadioMenu = ({ trigger, menu, items, place, onSelect }: RadioMenu) => {
   const focusItem = (item: HTMLButtonElement | undefined) => {
     for (const other of items) other.tabIndex = other === item ? 0 : -1;

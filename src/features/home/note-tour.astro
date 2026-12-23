@@ -1,4 +1,5 @@
 ---
+import { getI18n } from "../../i18n";
 import ArrowHead from "../../shared/ui/arrow-head.astro";
 import Icon from "../../shared/ui/icon.astro";
 import NoteCapsule from "../../shared/ui/note-capsule.astro";
@@ -6,6 +7,8 @@ import NoteWindow from "../../shared/ui/note-window.astro";
 import styles from "./note-tour.module.css";
 
 import { tones, sizes, START_TONE, callouts } from "./note-tour-data";
+
+const { t } = getI18n(Astro.currentLocale);
 
 const CALLOUT_CLASS = {
   tint: styles.tint,
@@ -22,7 +25,7 @@ const CALLOUT_CLASS = {
       <li data-callout={c.anchor} class:list={[styles.label, CALLOUT_CLASS[c.anchor]]}>
         {c.tryIt && (
           <span data-markdown-skip class={styles.badge}>
-            Try it
+            {t.tour.tryIt}
           </span>
         )}
         {c.keys.length > 0 && (
@@ -34,7 +37,7 @@ const CALLOUT_CLASS = {
             ))}
           </span>
         )}{" "}
-        <span>{c.label}</span>
+        <span>{t.tour.callouts[c.anchor]}</span>
       </li>
     ))}
   </ul>
@@ -47,7 +50,7 @@ const CALLOUT_CLASS = {
 
   <NoteWindow
     data-tour-note
-    title="A RAM upgrade for your brain"
+    title={t.tour.title}
     class={styles.note}
     titleClass={styles.title}
     bodyClass={styles.text}
@@ -59,7 +62,7 @@ const CALLOUT_CLASS = {
         type="button"
         data-tint
         data-anchor="tint"
-        aria-label="Background tint"
+        aria-label={t.tour.tint}
         aria-haspopup="menu"
         aria-expanded="false"
         aria-controls="note-tour-menu"
@@ -71,7 +74,7 @@ const CALLOUT_CLASS = {
         <button
           type="button"
           data-size="-1"
-          aria-label="Decrease font size"
+          aria-label={t.tour.decrease}
           class:list={[styles.button, styles.smaller]}
         >
           A
@@ -79,7 +82,7 @@ const CALLOUT_CLASS = {
         <button
           type="button"
           data-size="1"
-          aria-label="Increase font size"
+          aria-label={t.tour.increase}
           class:list={[styles.button, styles.larger]}
         >
           A
@@ -95,19 +98,13 @@ const CALLOUT_CLASS = {
         <Icon name="trash" />
       </NoteCapsule>
     </Fragment>
-    <p class={styles.paragraph}>FAST TO WRITE</p>
+    <p class={styles.paragraph}>{t.tour.write.title}</p>
+    <p class={styles.paragraph}>{t.tour.write.text}</p>
+    <p class={styles.paragraph}>{t.tour.find.title}</p>
+    <p class={styles.paragraph}>{t.tour.find.text}</p>
+    <p class={styles.paragraph}>{t.tour.open.title}</p>
     <p class={styles.paragraph}>
-      Press ⌃\ and you're back in the last note you used, ready to type. Prefer gestures? Scroll
-      over the menu bar instead. Press Esc to hide everything.
-    </p>
-    <p class={styles.paragraph}>EASY TO FIND</p>
-    <p class={styles.paragraph}>
-      Give each note its own color and text size, like sticky notes on your desk. Project A is
-      green, study notes are blue, and the urgent one is HUGE.
-    </p>
-    <p class={styles.paragraph}>QUICK TO OPEN</p>
-    <p class={styles.paragraph}>
-      Links work like they do in a code editor. Hold ⌘, point at{" "}
+      {t.tour.open.beforeLink}{" "}
       <a
         data-link
         href="https://www.google.com/"
@@ -117,23 +114,23 @@ const CALLOUT_CLASS = {
       >
         https://www.google.com/
       </a>
-      , and click to open it.
+      {t.tour.open.afterLink}
     </p>
   </NoteWindow>
 
-  <div id="note-tour-menu" role="menu" aria-label="Background tint" hidden class={styles.menu}>
+  <div id="note-tour-menu" role="menu" aria-label={t.tour.tint} hidden class={styles.menu}>
     {tones.map((tone) => (
       <button
         type="button"
         role="menuitemradio"
-        aria-checked={tone.id === START_TONE ? "true" : "false"}
-        data-tone={tone.id}
+        aria-checked={tone === START_TONE ? "true" : "false"}
+        data-tone={tone}
         class={styles.item}
       >
         <span aria-hidden="true" class={styles.check}>
           ✓
         </span>
-        {tone.id === "none" ? (
+        {tone === "none" ? (
           <span aria-hidden="true" class:list={[styles.dot, styles.empty]}>
             <svg viewBox="0 0 12 12" width="12" height="12" class={styles.slash}>
               <circle cx="6" cy="6" r="4.4" />
@@ -144,10 +141,10 @@ const CALLOUT_CLASS = {
           <span
             aria-hidden="true"
             class={styles.dot}
-            style={{ "--_dot": `var(--color-tone-${tone.id})` }}
+            style={{ "--_dot": `var(--color-tone-${tone})` }}
           />
         )}
-        {tone.name}
+        {t.tones[tone]}
       </button>
     ))}
   </div>

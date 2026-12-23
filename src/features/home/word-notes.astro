@@ -1,16 +1,24 @@
 ---
+import { getI18n } from "../../i18n";
 import Icon from "../../shared/ui/icon.astro";
 import NoteCapsule from "../../shared/ui/note-capsule.astro";
 import NoteWindow from "../../shared/ui/note-window.astro";
 import { LINES } from "./word-notes-motion";
 import styles from "./word-notes.module.css";
+
+const { t } = getI18n(Astro.currentLocale);
 const notes = [
-  { title: "First note", tone: "yellow" },
-  { title: "Second note", tone: "purple" },
+  { title: t.wordNotes.first, tone: "yellow" },
+  { title: t.wordNotes.second, tone: "purple" },
 ] as const;
 ---
 
-<div aria-hidden="true" data-word-notes class={styles.column} style={{ "--_lines": LINES }}>
+<div
+  aria-hidden="true"
+  data-word-notes={t.wordNotes.words.join(" ")}
+  class={styles.column}
+  style={{ "--_lines": LINES }}
+>
   {notes.map((note) => (
     <NoteWindow title={note.title} style={{ "--_note-fill": `var(--color-note-${note.tone})` }}>
       <Fragment slot="tools">

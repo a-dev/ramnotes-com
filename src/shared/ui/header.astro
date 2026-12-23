@@ -1,12 +1,15 @@
 ---
+import { getI18n } from "../../i18n";
+import { parsePath } from "../../i18n/locales";
 import Logo from "./logo.astro";
 import styles from "./header.module.css";
-const isHome = ["/", "/index.html"].includes(Astro.url.pathname);
+const { t, href } = getI18n(Astro.currentLocale);
+const isHome = parsePath(Astro.url.pathname).path === "/";
 ---
 
 <div class={styles.container} data-home={isHome || undefined}>
   <header class={styles.root} data-home={isHome || undefined}>
-    <a href="/" aria-label="RAMnotes home" class={styles.link}>
+    <a href={href("/")} aria-label={t.header.home} class={styles.link}>
       <Logo class={styles.logo} />
     </a>
   </header>

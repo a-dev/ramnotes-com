@@ -2,8 +2,8 @@
   .skip {
     position: absolute;
     z-index: 10;
+    inset-inline-start: var(--space-m);
     top: -100px;
-    left: var(--space-m);
 
     padding: var(--space-s);
 

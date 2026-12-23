@@ -1,0 +1,9 @@
+---
+import NotFoundPage from "@/features/not-found/not-found-page.astro";
+import { localePaths } from "@/i18n";
+
+// Cloudflare serves the nearest `404.html`, so `/es/no-such-page` gets `/es/404.html`.
+export const getStaticPaths = () => localePaths().filter(({ params }) => params.locale);
+---
+
+<NotFoundPage />

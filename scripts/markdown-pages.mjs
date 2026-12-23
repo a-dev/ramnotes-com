@@ -3,6 +3,8 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { load } from "cheerio";
 import TurndownService from "turndown";
 
+import { defaultLocale, localeCodes, locales, parsePath } from "../src/i18n/locales.ts";
+
 const converter = new TurndownService({ headingStyle: "atx", codeBlockStyle: "fenced" });
 converter.keep(["table"]);
 converter.addRule("anchor", {
@@ -70,7 +72,7 @@ function renderMarkdown(documents, site) {
   }
 
   const files = new Map();
-  const headers = [];
+  const headers = new Set();
   for (const { $, canonical, markdown } of pages.values()) {
     const main = $("main");
 
@@ -119,9 +121,14 @@ function renderMarkdown(documents, site) {
     if (!/^# \S/m.test(body)) throw new Error(`Missing Markdown content for ${canonical.href}`);
     files.set(markdown.pathname, body + "\n");
 
-    headers.push(
-      `${canonical.pathname}\n  Link: <${markdown.pathname}>; rel="alternate"; type="text/markdown"`,
-      `${markdown.pathname}\n  Link: <${canonical.href}>; rel="canonical", <${canonical.pathname}>; rel="alternate"; type="text/html"`,
+    // Cloudflare allows 100 rules in `_headers`, so all translations of a page share one rule.
+    const { locale, path } = parsePath(canonical.pathname);
+    const shared = locale !== defaultLocale && path !== "/";
+    const html = shared ? `/:locale${path}` : canonical.pathname;
+    const md = shared ? `${html}.md` : markdown.pathname;
+    headers.add(`${html}\n  Link: <${md}>; rel="alternate"; type="text/markdown"`);
+    headers.add(
+      `${md}\n  Link: <${canonical.origin}${html}>; rel="canonical", <${html}>; rel="alternate"; type="text/html"`,
     );
   }
 
@@ -130,7 +137,12 @@ function renderMarkdown(documents, site) {
       .toSorted((a, b) => a.canonical.pathname.localeCompare(b.canonical.pathname))
       .map(({ title, description, markdown }) => `- [${title}](${markdown.href}): ${description}`);
   const isArticle = ({ canonical }) => canonical.pathname.startsWith("/articles/");
-  const entries = [...pages.values()];
+  const inLocale = (code) =>
+    [...pages.values()].filter(({ canonical }) => parsePath(canonical.pathname).locale === code);
+  const entries = inLocale(defaultLocale);
+  const translations = localeCodes
+    .filter((code) => code !== defaultLocale && inLocale(code).length > 0)
+    .flatMap((code) => [`## ${locales[code].name}`, "", ...list(inLocale(code)), ""]);
   files.set(
     "/llms.txt",
     [
@@ -146,9 +158,10 @@ function renderMarkdown(documents, site) {
       "",
       ...list(entries.filter(isArticle)),
       "",
+      ...translations,
     ].join("\n"),
   );
-  return { files, headers };
+  return { files, headers: [...headers] };
 }
 
 /**

@@ -1,0 +1,17 @@
+---
+import { getI18n } from "../../i18n";
+import BaseLayout from "../../layouts/base-layout.astro";
+import NoteCard from "../../shared/ui/note-card.astro";
+
+const { t, href } = getI18n(Astro.currentLocale);
+---
+
+<BaseLayout title={t.notFound.title} noindex>
+  <NoteCard tone="yellow" headingLevel={1} title={t.notFound.heading}>
+    <p>{t.notFound.text}</p>
+    <p>
+      <a href={href("/")}>{t.notFound.home}</a> · <a href={href("/help")}>{t.footer.help}</a> ·{" "}
+      <a href={href("/support")}>{t.footer.support}</a>
+    </p>
+  </NoteCard>
+</BaseLayout>

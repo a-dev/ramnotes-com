@@ -1,5 +1,5 @@
 import { wireCallouts } from "../../shared/lib/callouts";
-import { wireRadioMenu } from "../../shared/lib/menu";
+import { menuLeft, wireRadioMenu } from "../../shared/lib/menu";
 
 const BAND = 56;
 const SNAP = 16;
@@ -21,7 +21,7 @@ for (const tour of document.querySelectorAll<HTMLElement>("[data-note-tour]")) {
       const box = tour.getBoundingClientRect();
       const at = trigger.getBoundingClientRect();
       return {
-        x: Math.min(at.left - box.left, box.width - menu.offsetWidth),
+        x: Math.min(menuLeft(at, menu) - box.left, box.width - menu.offsetWidth),
         y: at.bottom + 6 - box.top,
       };
     },

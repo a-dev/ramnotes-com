@@ -21,12 +21,12 @@
     line-height: 1;
   }
   .title {
-    margin-left: var(--space-m);
+    margin-inline-start: var(--space-m);
   }
   .tools {
     display: flex;
     gap: 6px;
-    margin-left: auto;
+    margin-inline-start: auto;
   }
   .body {
     padding: 20px;

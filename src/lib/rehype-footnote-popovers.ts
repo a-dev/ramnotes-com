@@ -1,4 +1,9 @@
 import type { Element, ElementContent, Root, RootContent } from "hast";
+import type { VFile } from "vfile";
+
+import { footnotes } from "../i18n/footnotes";
+import type { Locale } from "../i18n/locales";
+import { contentLocale } from "./content-locale";
 
 type Parent = Root | Element;
 
@@ -32,18 +37,38 @@ function toPhrasing(nodes: ElementContent[]): ElementContent[] {
     });
 }
 
-function takeLastWord(node: ElementContent | RootContent | undefined): string {
+/** Japanese and Chinese have no spaces, so the text after the last space can be a whole paragraph. */
+const wordSegmenters: Partial<Record<Locale, Intl.Segmenter>> = {
+  ja: new Intl.Segmenter("ja", { granularity: "word" }),
+  "zh-hans": new Intl.Segmenter("zh-Hans", { granularity: "word" }),
+};
+
+function lastWordStart(value: string, locale: Locale): number {
+  const words = [...(wordSegmenters[locale]?.segment(value) ?? [])].filter(
+    (segment) => segment.isWordLike,
+  );
+  return words.at(-1)?.index ?? value.search(/\s\S*$/) + 1;
+}
+
+function takeLastWord(node: ElementContent | RootContent | undefined, locale: Locale): string {
   if (node?.type !== "text") return "";
-  const start = node.value.search(/\s\S*$/) + 1;
+  const start = lastWordStart(node.value, locale);
   const word = node.value.slice(start);
   node.value = node.value.slice(0, start);
   return word;
 }
 
 export function rehypeFootnotePopovers() {
-  return (tree: Root) => {
+  return (tree: Root, file: VFile) => {
+    const locale = contentLocale(file);
+    const labels = footnotes[locale];
     const notes = new Map<string, ElementContent[]>();
     for (const [node] of elements(tree)) {
+      if (node.properties.id === "footnote-label") node.children = [text(labels.heading)];
+      if (node.properties.dataFootnoteBackref !== undefined)
+        node.properties.ariaLabel = labels.back(
+          String(node.properties.href).replace("#user-content-fnref-", ""),
+        );
       if (node.tagName === "li" && String(node.properties.id ?? "").startsWith("user-content-fn-"))
         notes.set(String(node.properties.id), toPhrasing(structuredClone(node.children)));
     }
@@ -63,21 +88,21 @@ export function rehypeFootnotePopovers() {
           type: "button",
           id: ref.properties.id,
           popovertarget: popoverId,
-          ariaLabel: `Note ${label}`,
+          ariaLabel: labels.note(label),
           dataFootnoteRef: "",
         },
         [text(`*${label}`)],
       );
       const popover = element("span", { popover: "auto", id: popoverId, dataFootnotePopover: "" }, [
         element("span", { dataFootnoteHead: "" }, [
-          text(`Note ${label}`),
+          text(labels.note(label)),
           element(
             "button",
             {
               type: "button",
               popovertarget: popoverId,
               popovertargetaction: "hide",
-              ariaLabel: "Close note",
+              ariaLabel: labels.close,
             },
             [text("×")],
           ),
@@ -87,7 +112,11 @@ export function rehypeFootnotePopovers() {
       parent.children[index] = element(
         "span",
         { dataFootnote: "", style: `--_anchor: --footnote-${label}` },
-        [text(takeLastWord(parent.children[index - 1])), element("sup", {}, [trigger]), popover],
+        [
+          text(takeLastWord(parent.children[index - 1], locale)),
+          element("sup", {}, [trigger]),
+          popover,
+        ],
       );
     }
   };

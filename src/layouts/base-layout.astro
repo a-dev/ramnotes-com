@@ -2,6 +2,8 @@
 import "#styles/index.css";
 import Header from "../shared/ui/header.astro";
 import Footer from "../shared/ui/footer.astro";
+import { getI18n } from "../i18n";
+import { localeCodes, locales, localizePath, parsePath } from "../i18n/locales";
 import { site } from "../site.config";
 import { isProductionBuild } from "../lib/env";
 import styles from "./base-layout.module.css";
@@ -10,13 +12,15 @@ interface Props {
   description?: string;
   noindex?: boolean;
 }
-const { title, description = site.tagline, noindex = false } = Astro.props;
+const { locale, t } = getI18n(Astro.currentLocale);
+const { lang, dir } = locales[locale];
+const { title, description = t.tagline, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
 
-const pathname = Astro.url.pathname.replace(/(?:\/index)?\.html$/, "") || "/";
+const { path } = parsePath(Astro.url.pathname);
+const pathname = localizePath(locale, path);
 const canonical = new URL(pathname, site.url);
-const isHome = pathname === "/";
-const markdownPath = isHome ? "/index.md" : `${pathname}.md`;
+const markdownPath = pathname === "/" ? "/index.md" : `${pathname}.md`;
 const websiteData = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -26,7 +30,7 @@ const websiteData = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang} dir={dir}>
   <head>
     <style is:inline>
       @layer reset, base, atoms, ui;
@@ -38,6 +42,18 @@ const websiteData = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {!noindex && <link rel="alternate" type="text/markdown" href={markdownPath} />}
+    {!noindex && (
+      <>
+        {localeCodes.map((code) => (
+          <link
+            rel="alternate"
+            hreflang={code}
+            href={new URL(localizePath(code, path), site.url)}
+          />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={new URL(path, site.url)} />
+      </>
+    )}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -53,7 +69,7 @@ const websiteData = {
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)" />
-    {isHome && (
+    {pathname === "/" && (
       <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteData)} />
     )}
     {(!isProductionBuild || noindex) && <meta name="robots" content="noindex" />}
@@ -68,7 +84,7 @@ const websiteData = {
   </head>
   <body>
     <a href="#main" class={styles.skip}>
-      Skip to content
+      {t.skipToContent}
     </a>
     <Header />
     <main id="main" tabindex="-1">
