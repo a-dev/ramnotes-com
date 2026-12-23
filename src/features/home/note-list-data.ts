@@ -12,7 +12,7 @@ export const notes = [
   },
   {
     id: "formatting",
-    text: "You might find it limiting that notes have no formatting tools. That's on purpose. If you want to format text, you are starting to process the information, and that's not what RAMnotes is for.",
+    text: "There are no formatting tools, and that's on purpose. Once you start formatting, you're already processing the information, and RAMnotes is for the moment before that.",
     when: "Today at 8:07 AM",
     updated: 3,
     created: 4,
@@ -21,7 +21,7 @@ export const notes = [
   },
   {
     id: "scroll",
-    text: "Don’t like shortcuts? No problem: scroll in the menu bar.",
+    text: "Don't like shortcuts? No problem, scroll over the menu bar.",
     when: "Yesterday at 6:52 PM",
     updated: 2,
     created: 1,
@@ -56,8 +56,8 @@ export const startCallouts = [
   { anchor: "default-folder", label: "Note in the default folder", all: false },
 ] as const;
 export const endCallouts = [
-  { anchor: "tint", label: "Color for the note", all: true },
-  { anchor: "move", label: "Move a note at any time", all: false },
+  { anchor: "tint", label: "A color for each note", all: true },
+  { anchor: "move", label: "Move a note any time", all: false },
 ] as const;
 
 export type Note = (typeof notes)[number];

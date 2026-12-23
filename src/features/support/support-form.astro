@@ -62,7 +62,7 @@ const configured = Boolean(site.web3FormsAccessKey);
       <input
         id="versions"
         name="versions"
-        placeholder="macOS 27.1, RAMnotes 1.0"
+        placeholder="macOS 27.1, RAMnotes 1.3.0"
         maxlength="200"
         class={styles.input}
       />
@@ -81,7 +81,8 @@ const configured = Boolean(site.web3FormsAccessKey);
         class={styles.textarea}
       ></textarea>
       <span id="message-hint" class={styles.hint}>
-        Include steps to reproduce a bug. Please leave out private note contents.
+        For a bug, tell me how to make it happen again. Please leave out anything private from your
+        notes.
       </span>
       <span id="message-error" class:list={[styles.fieldError, styles.hint]}></span>
     </div>
@@ -121,6 +122,8 @@ const configured = Boolean(site.web3FormsAccessKey);
   </form>
 </NoteCard>
 <script>
+  import { site } from "../../site.config";
+
   const form = document.querySelector<HTMLFormElement>("[data-support-form]");
   if (form) {
     const result = form.querySelector<HTMLElement>("[data-form-result]")!;
@@ -170,14 +173,12 @@ const configured = Boolean(site.web3FormsAccessKey);
         const payload = await response.json();
         if (response.ok && payload.success === true) {
           result.textContent =
-            "Message sent. Thank you! We’ll reply by email. Your message is still here for your records.";
+            "Message sent. Thank you! I'll reply by email. Your text stays here in case you want a copy.";
         } else {
-          result.textContent =
-            "Your message could not be sent. Your text is still here. Please try again or use the email address above.";
+          result.textContent = `Your message could not be sent, but your text is still here. Please try again or email ${site.contactEmail}.`;
         }
       } catch {
-        result.textContent =
-          "We couldn’t confirm delivery. Check your connection before trying again, or use email. Your message is still here.";
+        result.textContent = `I couldn't confirm delivery, but your text is still here. Check your connection and try again, or email ${site.contactEmail}.`;
       } finally {
         button.disabled = false;
         button.textContent = "Send message";

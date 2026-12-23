@@ -5,28 +5,28 @@ import styles from "./faq.module.css";
 const faqs = [
   {
     question: "How much does RAMnotes cost?",
-    answer: `RAMnotes is <a href="${site.githubUrl}" target="_blank" rel="noopener">open source</a>, and you can install it for free from <a href="${site.releasesUrl}" target="_blank" rel="noopener">GitHub Releases</a>. If you want to support development, or you prefer the App Store, you can buy it there. It's a nice way to say thanks.`,
+    answer: `Nothing. RAMnotes is <a href="${site.githubUrl}" target="_blank" rel="noopener">open source</a>, and you can download it for free from <a href="${site.releasesUrl}" target="_blank" rel="noopener">GitHub Releases</a>. A paid Mac App Store version is coming soon. It will be the same app, so buying it is simply a nice way to say thanks and support development.`,
   },
   {
-    question: "Why do I need to choose my folder on a new Mac?",
+    question: "Why do I have to choose my folder again on a new Mac?",
     answer:
-      "Folder access permission is local to each Mac. When you first open RAMnotes on the new Mac, choose your existing notes folder. If you use iCloud Drive, wait for the files to download first.",
+      "macOS asks for permission to use a folder on each Mac separately. When you first open RAMnotes on the new Mac, choose the folder that already has your notes, and they'll all be there. If you use iCloud Drive, let the files finish downloading first.",
   },
   {
     question: "Where are my notes stored?",
     answer:
-      "In the folder you chose when you first opened RAMnotes. New notes use .md by default. If you prefer .txt, choose Text in Settings → General → Default new file format. RAMnotes does not upload them to a server. You can change the folder in Settings.",
+      "On your Mac, in the folder you chose when you first opened RAMnotes. You can pick a different folder in Settings at any time. RAMnotes never uploads your notes to a server. New notes are .md files, and if you prefer .txt, choose Text in Settings → General → Default new file format.",
   },
   {
-    question: "The app is running, but I can’t see my notes",
-    answer: `<p>Click the RAMnotes icon in the Dock, or click the menu bar icon and choose Show Notes. You can also use a keyboard shortcut. Press <kbd>⌃\\</kbd> (Control and Backslash) to show your notes, and press it again to hide them. To see your notes together with the note list, press <kbd>⌃⌘\\</kbd>.</p>
-<p>If you hid both icons, use the shortcut or open RAMnotes again.</p>
-<p>You can also show your notes by scrolling over the menu bar, the thin strip at the top of your screen. Turn this on in Settings → Windows → Menu Bar Gestures. Then scroll up or down over the menu bar to show your notes, or left or right to show your notes and the note list. The gesture is off by default and works with a trackpad or a mouse with smooth scrolling.</p>
-<p>If you changed a shortcut, open any RAMnotes window, press <kbd>⌘,</kbd> and look in Settings → Windows.</p>`,
+    question: "The app is running, but I can't see my notes. Where are they?",
+    answer: `<p>They're probably just hidden. Press <kbd>⌃\\</kbd> (Control and Backslash) to bring them back, and press it again to hide them. To see your notes together with the note list, press <kbd>⌃⌘\\</kbd>. You can also click the RAMnotes icon in the Dock, or click the menu bar icon and choose Show Notes.</p>
+<p>If you hid both icons, use the shortcut or open RAMnotes again from your Applications folder.</p>
+<p>There's a scroll gesture too. It's off by default, so turn it on in Settings → Windows → Menu Bar Gestures. Then scroll up or down over the menu bar, the thin strip at the top of your screen, to show your notes. With the second option on, scroll left or right to show the note list as well. You need a trackpad or a mouse with smooth scrolling.</p>
+<p>Changed a shortcut and forgot it? Open any RAMnotes window, press <kbd>⌘,</kbd> and look in Settings → Windows.</p>`,
   },
   {
     question: "How do I report a bug?",
-    answer: `Use the form on the <a href="/support">support page</a> or <a href="${site.githubUrl}/issues/new" target="_blank" rel="noopener">open an issue on GitHub</a>. Tell us what you expected, what happened, and the steps to reproduce it. Include your macOS and RAMnotes versions. Please leave private note contents out of your report.`,
+    answer: `Use the form on the <a href="/support">support page</a> or <a href="${site.githubUrl}/issues/new" target="_blank" rel="noopener">open an issue on GitHub</a>. Tell me what you expected, what happened instead, and how to make it happen again. Your macOS and RAMnotes versions help a lot. Please leave out anything private from your notes.`,
   },
 ];
 
@@ -53,6 +53,6 @@ const faqJson = JSON.stringify(faqData).replaceAll("<", "\\u003c");
   ))}
 </div>
 <p class={styles.more}>
-  Still stuck? <a href="/help">Read the full manual</a> or <a href="/support">get in touch</a>.
+  Still stuck? <a href="/help">Read the full manual</a> or <a href="/support">write to me</a>.
 </p>
 <script is:inline type="application/ld+json" set:html={faqJson} />

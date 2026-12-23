@@ -23,28 +23,28 @@ const languages = [
 const aboutArticle = {
   href: "/articles/ram-and-notes",
   title: "RAM and notes",
-  text: "Why this app exists and how you can use it.",
+  text: "Why I built this app, and how I use it.",
 };
 const comparisonArticle = {
   href: "/articles/mac-note-taking-apps",
   title: "12 Mac notes apps",
-  text: "Which notes app for which job, compared kindly and honestly.",
+  text: "What each one does best, and when to pick another app over mine.",
 };
 ---
 
 <BaseLayout
   title="Quick notes for Mac, one shortcut away"
-  description="Quick notes for Mac. Open them with one shortcut, tint each note to find it at a glance, and save Markdown or text files in any folder on your Mac."
+  description="Quick notes for Mac. One shortcut shows them, and the same shortcut hides them. Give each note a color and keep it as a Markdown or text file in any folder."
 >
   <div class:list={[styles.split, styles.section]}>
     <div>
       <section class:list={[styles.hero, styles.section]}>
         <div class={styles.intro}>
           <p class={styles.eyebrow}>RAM for your brain</p>
-          <h1 class={styles.headline}>A tiny macOS app for short-term notes.</h1>
+          <h1 class={styles.headline}>A tiny Mac app for the notes you need right now.</h1>
           <p class={styles.lead}>
-            Show your notes with one shortcut. Give each one a color and keep the Markdown or text
-            file in any folder you choose.
+            Press one shortcut and your notes appear. Press it again and they hide. Give each note
+            its own color, and keep it as a plain Markdown or text file in any folder you choose.
           </p>
           <DownloadButtons />
           <p class={styles.requirements}>
@@ -91,19 +91,22 @@ const comparisonArticle = {
   <div class:list={[styles.pair, styles.section]}>
     <section class={styles.privacy}>
       <p class={styles.eyebrow}>YOURS TO KEEP</p>
-      <h2>Plain files. Your folder.</h2>
+      <h2>Your notes are just files</h2>
       <p>
-        RAMnotes needs no account and does not upload your notes. Each note is a file in a folder on
-        your Mac. To sync between devices, put the folder in iCloud Drive or another sync service.
-        If a file changes on disk, the note shows the change at once.
+        Every note is an ordinary file in a folder on your Mac, so any other app can open it.
+        There's no account to create, and RAMnotes never uploads your notes. Want them on your other
+        devices? Put the folder in iCloud Drive or another sync service. When a file changes on
+        disk, you see the change in the note right away.
       </p>
     </section>
     <section class={styles.privacy}>
       <p class={styles.eyebrow}>WORKS WITH AI</p>
-      <h2>Let AI read your notes</h2>
+      <h2>Share a note with your AI tools</h2>
       <p>
-        Save a note as agent-inbox.md in your project folder. Point Claude, ChatGPT, or another AI
-        tool at that file so it can read your tasks and write back to the same note.
+        Save a note as agent-inbox.md in your project folder and drop in tasks as you think of them.
+        Then point Claude, ChatGPT, or another AI tool at the file. It can read your tasks and write
+        its answers into the same note. RAMnotes has no AI of its own, so you decide which tool
+        reads which file.
       </p>
     </section>
   </div>
