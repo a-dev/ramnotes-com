@@ -6,12 +6,20 @@ import NoteWindow from "../../shared/ui/note-window.astro";
 import styles from "./note-tour.module.css";
 
 import { tones, sizes, START_TONE, callouts } from "./note-tour-data";
+
+const CALLOUT_CLASS = {
+  tint: styles.tint,
+  size: styles.size,
+  list: styles.list,
+  new: styles.new,
+  trash: styles.trash,
+} satisfies Record<(typeof callouts)[number]["anchor"], string>;
 ---
 
 <figure data-note-tour data-sizes={sizes.join(" ")} class={styles.tour}>
   <ul class={styles.labels}>
     {callouts.map((c) => (
-      <li data-callout={c.anchor} class:list={[styles.label, styles[c.anchor]]}>
+      <li data-callout={c.anchor} class:list={[styles.label, CALLOUT_CLASS[c.anchor]]}>
         {c.tryIt && (
           <span data-markdown-skip class={styles.badge}>
             Try it
@@ -21,7 +29,7 @@ import { tones, sizes, START_TONE, callouts } from "./note-tour-data";
           <span class={styles.keys}>
             {c.keys.map((k) => (
               <>
-                <kbd>{k}</kbd>{" "}
+                <kbd class={styles.key}>{k}</kbd>{" "}
               </>
             ))}
           </span>
@@ -87,18 +95,18 @@ import { tones, sizes, START_TONE, callouts } from "./note-tour-data";
         <Icon name="trash" />
       </NoteCapsule>
     </Fragment>
-    <p>FAST TO WRITE</p>
-    <p>
+    <p class={styles.paragraph}>FAST TO WRITE</p>
+    <p class={styles.paragraph}>
       Press ⌃\ and you're back in the last note you used, ready to type. Prefer gestures? Scroll
       over the menu bar instead. Press Esc to hide everything.
     </p>
-    <p>EASY TO FIND</p>
-    <p>
+    <p class={styles.paragraph}>EASY TO FIND</p>
+    <p class={styles.paragraph}>
       Give each note its own color and text size, like sticky notes on your desk. Project A is
       green, study notes are blue, and the urgent one is HUGE.
     </p>
-    <p>QUICK TO OPEN</p>
-    <p>
+    <p class={styles.paragraph}>QUICK TO OPEN</p>
+    <p class={styles.paragraph}>
       Links work like they do in a code editor. Hold ⌘, point at{" "}
       <a
         data-link
@@ -127,7 +135,7 @@ import { tones, sizes, START_TONE, callouts } from "./note-tour-data";
         </span>
         {tone.id === "none" ? (
           <span aria-hidden="true" class:list={[styles.dot, styles.empty]}>
-            <svg viewBox="0 0 12 12" width="12" height="12">
+            <svg viewBox="0 0 12 12" width="12" height="12" class={styles.slash}>
               <circle cx="6" cy="6" r="4.4" />
               <path d="M10.5 1.5 1.5 10.5" />
             </svg>

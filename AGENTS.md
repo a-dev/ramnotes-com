@@ -13,13 +13,16 @@ These rules adapt `.agents/skills/css-modules` to Astro without React. This file
 
 - Put one `name.module.css` next to each component.
 - Write kebab-case class names (`.variant-ghost`). Read them as camelCase keys (`styles.variantGhost`). `vite.shared.ts` sets `localsConvention: 'camelCaseOnly'`.
-- Use `class={styles.name}` for a single class. Combine two or more classes with `class:list`. Do not build class names from strings.
+- Use `class={styles.name}` for a single class. Combine two or more classes with `class:list`. Do not build class names from strings. For closed variants, use a typed lookup map with `satisfies Record<Variant, string>`, not `styles[key]`.
+- Give each styled element its own class. Do not use bare descendant selectors such as `.root p`. Exceptions: injected HTML (`:global(...)`) and SVG paths that a script creates.
+- After you add or rename a class, run `bun run css:generate`.
 - Pass runtime values as private `--_` custom properties, through `define:vars` or a `style` object.
 - Import shared styles from `src/shared/styles/` with the `#styles/*` alias.
-- `src/shared/styles/global.css` declares the layer order once: `reset, base, atoms, ui`.
+- The layer order is `reset, base, atoms, ui`. `src/shared/styles/index.css` declares it. `src/layouts/base-layout.astro` repeats it in an inline style at the start of `<head>`, so that import order cannot change it. Keep the two the same.
   - `reset`: resets.
   - `base`: palette, semantic colors, document defaults.
   - `atoms`: shared primitives, only after project review. Empty now.
   - `ui`: page, layout, and component modules.
+- Use only semantic colors in component modules. Do not use raw colors or palette variables there. Put raw values in `vars/palette.css` and roles in `vars/colors.css`. `currentcolor`, `transparent`, and system colors are allowed. Stylelint checks this.
 - Compose classes in markup.
 - Do not invent spacing, sizing, typography, or color scales.

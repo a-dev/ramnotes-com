@@ -10,6 +10,7 @@ Use Bun and Node 22.22 or later. Run `bun install` first.
 | ----------------------------- | ------------------------------------------------------------------------------------------------------ |
 | `bun run dev -- --background` | Starts the dev server in the background. Use `bunx astro dev status`, `stop`, or `logs` to control it. |
 | `bun run check`               | Runs all checks: oxlint, Stylelint, Oxfmt, Astro types, and text contrast.                             |
+| `bun run css:generate`        | Generates the CSS Module class declarations.                                                           |
 | `bun run format`              | Formats the source files.                                                                              |
 | `bun run build`               | Builds a preview into `dist/`.                                                                         |
 | `bun run preview`             | Builds and serves the site through Wrangler.                                                           |
@@ -19,7 +20,7 @@ Use Bun and Node 22.22 or later. Run `bun install` first.
 
 Run `bun run check` before each commit. No pre-commit hook runs it for you.
 
-When you change CSS Module classes, run `bun run build` before `bun run check`. The build makes the class declarations that the type check reads.
+`bun run check` first generates the CSS Module class declarations that the type check reads. To update them for your editor after a class change, run `bun run css:generate`.
 
 ## Where things are
 

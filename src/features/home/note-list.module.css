@@ -119,10 +119,7 @@
     padding: 6px var(--space-s) var(--space-s);
     border-bottom: 0.5px solid var(--color-border-subtle);
 
-    background: light-dark(
-      color-mix(in srgb, var(--color-gray-50) 55%, transparent),
-      color-mix(in srgb, var(--color-white) 6%, transparent)
-    );
+    background: var(--color-toolbar-bg);
   }
   .titlebar {
     display: flex;
@@ -146,10 +143,10 @@
     height: 29px;
     border-radius: var(--rounded-pill);
 
-    background: light-dark(#ffffff80, #ffffff0f);
+    background: var(--color-control-bg);
     box-shadow:
-      inset 0 0 0 0.5px light-dark(#0000001a, #ffffff26),
-      0 1px 2px #0000000f;
+      inset 0 0 0 0.5px var(--color-control-border),
+      0 1px 2px var(--color-control-shadow);
   }
   .settings {
     width: 16px;
@@ -180,8 +177,8 @@
     padding-inline: var(--space-s);
     border-radius: var(--space-m);
 
-    background: light-dark(#ffffff80, #ffffff0f);
-    box-shadow: inset 0 0 0 0.5px light-dark(#0000001a, #ffffff26);
+    background: var(--color-control-bg);
+    box-shadow: inset 0 0 0 0.5px var(--color-control-border);
   }
   .search {
     flex: 1;
@@ -353,7 +350,7 @@
   }
   .sort-menu > .item:hover,
   .sort-menu > .item:focus-visible {
-    color: var(--color-white);
+    color: var(--color-menu-selection-text);
     background: var(--color-menu-selection);
     outline: none;
   }

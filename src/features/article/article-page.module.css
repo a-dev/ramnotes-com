@@ -529,14 +529,14 @@
     translate: 0 0;
   }
   .prose :global([data-footnote-popover]::backdrop) {
-    background: rgb(0 0 0 / 0%);
+    background: transparent;
     transition:
       background 0.35s,
       display 0.35s allow-discrete,
       overlay 0.35s allow-discrete;
   }
   .prose :global([data-footnote-popover]:popover-open::backdrop) {
-    background: rgb(0 0 0 / 35%);
+    background: var(--color-backdrop);
   }
   .prose :global([data-footnote-head]) {
     display: flex;
@@ -644,7 +644,7 @@
       translate: 0 100%;
     }
     .prose :global([data-footnote-popover]:popover-open::backdrop) {
-      background: rgb(0 0 0 / 0%);
+      background: transparent;
     }
   }
   @supports (anchor-name: --footnote) {

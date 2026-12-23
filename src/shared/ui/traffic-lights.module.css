@@ -3,18 +3,19 @@
     display: flex;
     gap: var(--space-xs);
   }
-  .lights > span {
+  .light {
     width: 12px;
     height: 12px;
     border-radius: var(--rounded-pill);
-
-    background: #ff5f57;
-    box-shadow: inset 0 0 0 0.5px #0000001f;
+    box-shadow: inset 0 0 0 0.5px var(--color-window-button-border);
   }
-  .lights > span:nth-child(2) {
-    background: #febc2e;
+  .close {
+    background: var(--color-window-close);
   }
-  .lights > span:nth-child(3) {
-    background: #28c840;
+  .minimize {
+    background: var(--color-window-minimize);
+  }
+  .zoom {
+    background: var(--color-window-zoom);
   }
 }
