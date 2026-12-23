@@ -46,7 +46,7 @@ Die Preise sind in US-Dollar angegeben und können sich ändern. Sehen Sie vor d
 | [Notizzettel](#stickies)        | Merkzettel, die auf dem Bildschirm bleiben     | Zettelfenster auf einem Mac                       | In macOS enthalten                        |
 | [Raycast Notes](#raycast-notes) | Schnelles Markdown im Launcher                 | In Raycast                                        | Basisversion kostenlos                    |
 | [Tot](#tot)                     | Eine Handvoll Notizen auf Mac und iPhone       | Sieben Textfelder mit iCloud-Sync                 | 19,99 $ für die Mac-App                   |
-| [Antinote](#antinote)           | Rechnungen und Wegwerfnotizen                  | Lokale Datenbank, iCloud-Sync optional            | Einmalig 5 $                              |
+| [Antinote](#antinote)           | Berechnungen und Wegwerfnotizen                | Lokale Datenbank, iCloud-Sync optional            | Einmalig 5 $                              |
 | [Drafts](#drafts)               | Notierten Text an andere Apps schicken         | Eingang und Archiv in Drafts                      | Basisversion kostenlos, Pro optional      |
 | [Bear](#bear)                   | Entwürfe schreiben und ordnen                  | Notizen mit Tags in Bear                          | Basisversion kostenlos, Sync mit Pro      |
 | [Obsidian](#obsidian)           | Eine verknüpfte persönliche Bibliothek         | Lokale Markdown-Dateien                           | Kostenlos, Sync optional gegen Bezahlung  |
@@ -54,7 +54,7 @@ Die Preise sind in US-Dollar angegeben und können sich ändern. Sehen Sie vor d
 | [Simplenote](#simplenote)       | Reiner Text auf verschiedenen Betriebssystemen | Notizen, die über Ihr Konto synchronisiert werden | Kostenlos                                 |
 | [FSNotes](#fsnotes)             | Ein durchsuchbarer Ordner mit Markdown-Dateien | Lokale Dateien, Ordner-Sync optional              | Open Source, im App Store kostenpflichtig |
 
-Eine schnelle Notiz muss schnell zur Hand sein. Diese Tabelle zeigt, wie Sie eine Notiz öffnen und was Sie danach mit dem Text machen können. „Unklar“ heißt, dass ich dazu beim Entwickler keine Bestätigung gefunden habe.
+Eine schnelle Notiz muss sofort zur Hand sein. Diese Tabelle zeigt, wie Sie eine Notiz öffnen und was Sie danach mit dem Text machen können. „Unklar“ heißt, dass ich dazu beim Entwickler keine Bestätigung gefunden habe.
 
 | App           | Kurzbefehl in jeder App     | Bleibt über anderen Fenstern                 | Dateien, die auch andere Apps öffnen | Konto          |
 | ------------- | --------------------------- | -------------------------------------------- | ------------------------------------ | -------------- |
@@ -90,7 +90,7 @@ Jede Notiz ist eine Datei, und Sie bestimmen, wo sie liegt. Die Aufgaben fürs n
 
 Apple Notizen wartet bereits auf Ihrem Mac, iPhone und iPad. In eine Rezeptnotiz passen ein Foto, eine Checkliste mit den Zutaten und ein Link zu der Seite, von der das Rezept stammt. Mit iCloud können Sie im Supermarkt abhaken, was im Wagen liegt, oder die Liste mit der Person teilen, die gerade einkauft.
 
-Wenn es schnell gehen soll, öffnen Sie mit Globustaste-Q eine Schnellnotiz über allem, was Sie gerade tun. Sie landen alle zusammen im Ordner „Schnellnotizen“. Das wirkt anfangs ordentlich, aber nach ein paar vollen Wochen wird es dort eng. RAMnotes passt besser, wenn eine Notiz in einen bestimmten Ordner gehört, direkt neben das Projekt, um das es geht.
+Wenn es schnell gehen soll, öffnen Sie mit Globustaste-Q eine Schnellnotiz über allem, was Sie gerade tun. Die Notizen landen alle zusammen im Ordner „Schnellnotizen“. Das wirkt anfangs ordentlich, aber nach ein paar vollen Wochen wird es dort eng. RAMnotes passt besser, wenn eine Notiz in einen bestimmten Ordner gehört, direkt neben das Projekt, um das es geht.
 
 <dl data-facts>
 <dt>Preis</dt><dd>In macOS enthalten</dd>
@@ -114,14 +114,14 @@ Für eine Telefonnummer, die Sie nur bis zum Ende des Gesprächs brauchen, reich
 
 ### Raycast Notes
 
-Wenn Sie Raycast schon benutzen, geben Sie Raycast Notes einen Kurzbefehl. Dann schwebt ein Editor direkt über dem, woran Sie gerade arbeiten. Sie können Markdown schreiben, eine Checkliste führen und zwischen Notizen wechseln, ohne die Hände von der Tastatur zu nehmen. Ihre Notizen bleiben im Launcher.
+Wenn Sie Raycast bereits benutzen, geben Sie Raycast Notes einen Kurzbefehl. Dann schwebt ein Editor direkt über dem, woran Sie gerade arbeiten. Sie können Markdown schreiben, eine Checkliste führen und zwischen Notizen wechseln, ohne die Hände von der Tastatur zu nehmen. Ihre Notizen bleiben im Launcher.
 
 Wer gern formatiert und Raycast schon installiert hat, muss nicht lange überlegen. RAMnotes ist sinnvoller, wenn jemand aus dem Team oder ein Skript die Datei in einem bestimmten Ordner braucht.
 
 <dl data-facts>
 <dt>Preis</dt><dd>Basisversion kostenlos, dazu kostenpflichtige Raycast-Tarife</dd>
 <dt>Speicherort</dt><dd>In Raycast</dd>
-<dt>Passt, wenn</dt><dd>Raycast schon Ihr Launcher ist und Sie Markdown in einer schwebenden Notiz möchten</dd>
+<dt>Passt, wenn</dt><dd>Raycast bereits Ihr Launcher ist und Sie Markdown in einer schwebenden Notiz möchten</dd>
 <dt>Website</dt><dd><a href="https://www.raycast.com/core-features/notes">Raycast Notes</a></dd>
 </dl>
 
@@ -142,7 +142,7 @@ Tot und RAMnotes sind beide für kurzlebige Notizen gemacht. Tot hält alle sieb
 
 ### Antinote
 
-Antinote ist großartig, wenn Sie nebenbei rechnen. Drücken Sie Wahltaste-A und tippen Sie eine Rechnung ein oder rechnen Sie Einheiten um. Das Ergebnis bleibt direkt neben den Zahlen stehen, sodass Sie auch später noch sehen, wie die Summe zustande kam. Eine Notiz können Sie anheften, um sie zu behalten, oder von selbst ablaufen lassen.
+Antinote ist großartig, wenn Sie nebenbei rechnen. Drücken Sie Wahltaste-A und tippen Sie eine Berechnung ein oder rechnen Sie Einheiten um. Das Ergebnis bleibt direkt neben den Zahlen stehen, sodass Sie auch später noch sehen, wie die Summe zustande kam. Eine Notiz können Sie anheften, um sie zu behalten, oder von selbst ablaufen lassen.
 
 Antinote speichert Notizen in einer lokalen Datenbank und exportiert sie als Text. Wenn Sie beim Notieren oft zum Taschenrechner greifen, ist es ein tolles kleines Werkzeug. RAMnotes hat die Nase vorn, wenn Sie vom ersten Buchstaben an eine Textdatei in Ihrem Ordner haben möchten.
 

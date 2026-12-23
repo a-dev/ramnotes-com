@@ -51,7 +51,7 @@ Para ocultar um ícone, abra **Ajustes → Geral** e desmarque **Mostrar ícone 
 
 ### Rolar sobre a barra de menus
 
-Você pode rolar sobre a barra de menus para mostrar as notas. A barra de menus é a faixa fina na parte superior da tela. Este gesto vem desativado por padrão.
+Você pode rolar sobre a barra de menus para mostrar as notas. A barra de menus é a faixa fina na parte superior da tela. Esse gesto vem desativado por padrão.
 
 1. Abra **Ajustes → Janelas** e localize **Gestos da Barra de Menus**.
 2. Ative **A rolagem vertical na barra de menus mostra as notas**. Depois, role para cima ou para baixo sobre a barra de menus para mostrar as notas.
@@ -76,7 +76,7 @@ O RAMnotes reconhece links da web e de e-mail no texto. Para abrir um link:
 
 Você também pode colocar o cursor em um link e pressionar <kbd>⌥⌘Return</kbd>.
 
-Quando você cola ou solta texto formatado, o RAMnotes mantém as palavras e os links, mas não a formatação. Por exemplo, um link nas palavras "release notes" vira `[release notes](https://example.com)`. Isso funciona da mesma forma em notas Markdown e de texto.
+Quando você cola ou arrasta texto formatado, o RAMnotes mantém as palavras e os links, mas não a formatação. Por exemplo, um link nas palavras "release notes" vira `[release notes](https://example.com)`. Isso funciona da mesma forma em notas Markdown e de texto.
 
 O RAMnotes só lê a área de transferência quando você cola.
 
@@ -122,7 +122,7 @@ Para usar outra pasta:
 3. Para mover as notas, deixe marcada a opção **Mover as notas existentes para o novo local**. Para deixá-las na pasta antiga, desmarque a opção.
 4. Se o macOS pedir, dê ao RAMnotes acesso à pasta.
 
-O RAMnotes não move notas adicionadas a partir de outras pastas.
+O RAMnotes não move notas adicionadas de outras pastas.
 
 O RAMnotes lê os arquivos `.md` e `.txt` que estão diretamente na pasta padrão. Ele não lê subpastas. Um arquivo de nota pode ter no máximo 20 MB.
 
@@ -163,7 +163,7 @@ Você também pode mover ou renomear o arquivo de uma nota no Finder. O RAMnotes
 
 ### Localizar ou copiar o arquivo de uma nota
 
-Para ver o arquivo de uma nota no Finder, mantenha a tecla Control pressionada, clique na nota na lista e escolha **Mostrar no Finder**.
+Para ver o arquivo de uma nota no Finder, clique na nota na lista com a tecla Control pressionada e escolha **Mostrar no Finder**.
 
 Para salvar uma cópia de uma nota que está em outra pasta, clique no nome da pasta abaixo da nota. Depois, clique em **Salvar uma Cópia…**.
 
@@ -191,7 +191,7 @@ Se algum texto não salvo deixar de pertencer a uma nota, ele aparece na parte i
 
 ### Quando o arquivo muda fora do RAMnotes
 
-Outro app pode alterar ou apagar um arquivo enquanto suas alterações ainda não foram salvas. Se isso acontecer, o RAMnotes salva o seu texto em uma nota de recuperação separada. Para abrir as duas notas, use **Abrir Original** e **Abrir Recuperação** na janela da nota. Leia as duas antes de apagar uma delas.
+Outro app pode alterar ou apagar um arquivo enquanto suas edições ainda não foram salvas. Se isso acontecer, o RAMnotes salva o seu texto em uma nota de recuperação separada. Para abrir as duas notas, use **Abrir Original** e **Abrir Recuperação** na janela da nota. Leia as duas antes de apagar uma delas.
 
 Se o iCloud Drive ou um disco não estiver disponível, espere até que volte a ficar disponível. Depois, abra a nota de novo.
 
@@ -201,7 +201,7 @@ Pressione <kbd>⌘,</kbd> para abrir os Ajustes.
 
 - **Geral.** Escolha a pasta e o formato de arquivo das novas notas. Mostre ou oculte o ícone do Dock e o da barra de menus. Ative **Abrir ao iniciar a sessão** para o RAMnotes abrir quando você iniciar a sessão.
 - **Janelas.** Escolha quando o RAMnotes oculta as notas. Defina os atalhos globais e os gestos na barra de menus. Ative **Manter as janelas de notas na frente** para mostrar as notas acima das outras janelas.
-- **Aparência.** Escolha a família, o peso e o tamanho da fonte e o espaçamento entre linhas. Escolha o tema de cores Sistema, Claro ou Escuro.
+- **Aparência.** Escolha a família, o peso, o tamanho da fonte e o espaçamento entre linhas. Escolha o tema de cores Sistema, Claro ou Escuro.
 - **Atalhos.** Mude os atalhos de teclado dos comandos do RAMnotes.
 - **Sobre.** Veja a versão. Se você instalou o RAMnotes pelo GitHub, também encontra as atualizações aqui.
 

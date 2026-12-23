@@ -10,7 +10,7 @@ RAMnotes将你的笔记保存在你选择的文件夹中。本页说明macOS应�
 
 ## RAMnotes应用中的信息
 
-RAMnotes不会将你的笔记或笔记的元数据发送到任何RAMnotes服务器。你的笔记是普通的UTF-8 `.md` 或 `.txt` 文件，存放在你选择的文件夹中。如果该文件夹位于iCloud Drive中，其存储和访问由Apple依据Apple的条款管理。背景色调、窗口位置和其他偏好设置由应用保存在你的Mac本地。
+RAMnotes不会将你的笔记或其元数据发送到任何RAMnotes服务器。你的笔记是普通的UTF-8 `.md` 或 `.txt` 文件，存放在你选择的文件夹中。如果该文件夹位于iCloud Drive中，其存储和访问由Apple依据Apple的条款管理。应用会将背景色调、窗口位置和其他偏好设置保存在你的Mac本地。
 
 应用不含广告、跟踪器或分析工具。
 
@@ -20,11 +20,11 @@ RAMnotes不会将你的笔记或笔记的元数据发送到任何RAMnotes服务�
 
 ## 本网站
 
-本网站由Cloudflare托管。为了提供和保护本网站，Cloudflare可能会处理请求中的技术信息。本网站使用Cloudflare Web Analytics统计汇总的页面浏览量。Cloudflare表示，Web Analytics的分析指标不使用Cookie或本地存储。关于Cloudflare如何处理和保留信息，请参阅[Cloudflare的Web Analytics说明](https://www.cloudflare.com/web-analytics/)和[隐私政策](https://www.cloudflare.com/policies/privacy/)。
+本网站由Cloudflare托管。为了提供和保护本网站，Cloudflare可能会处理请求中的技术信息。本网站使用Cloudflare Web Analytics统计页面浏览量的汇总数据。Cloudflare表示，Web Analytics的分析指标不使用Cookie或本地存储。关于Cloudflare如何处理和保留信息，请参阅[Cloudflare的Web Analytics说明](https://www.cloudflare.com/web-analytics/)和[隐私政策](https://www.cloudflare.com/policies/privacy/)。
 
 <h2 id="support-form">支持表单</h2>
 
-当你发送支持请求时，表单会将你提供的姓名和邮箱地址、所选主题、你填写的应用或macOS版本，以及你的消息发送给Web3Forms，以便网站运营者接收并回复。请不要填写密码、付款信息或笔记内容，除非说明问题时确有需要。
+发送支持请求时，表单会将你提供的姓名和邮箱地址、所选主题、你填写的应用或macOS版本，以及你的消息发送给Web3Forms，以便网站运营者接收并回复。除非说明问题时确有需要，否则请不要填写密码、付款信息或笔记内容。
 
 Web3Forms会处理提交的内容，并可能依据其服务设置予以保留。其[隐私政策](https://web3forms.com/privacy)说明，提交的内容默认最长保留三年，也可能根据服务配置提前删除。Web3Forms还在该政策中说明了其基础设施提供商。
 

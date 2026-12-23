@@ -34,11 +34,11 @@ Vale la pena recordar unas pocas teclas:
 
 | Teclas                        | Qué hacen                                     |
 | ----------------------------- | --------------------------------------------- |
-| <kbd>⌃Ç</kbd>                 | Muestra u oculta tus notas                    |
-| <kbd>⌃⌘Ç</kbd>                | Muestra tus notas junto con la lista de notas |
-| <kbd>Esc</kbd>                | Oculta tus notas                              |
-| <kbd>⇧⌘F</kbd>                | Busca en todas las notas                      |
-| <kbd>⌘+</kbd> y <kbd>⌘−</kbd> | Agranda o reduce el texto de la nota actual   |
+| <kbd>⌃Ç</kbd>                 | Mostrar u ocultar tus notas                   |
+| <kbd>⌃⌘Ç</kbd>                | Mostrar tus notas junto con la lista de notas |
+| <kbd>Esc</kbd>                | Ocultar tus notas                             |
+| <kbd>⇧⌘F</kbd>                | Buscar en todas las notas                     |
+| <kbd>⌘+</kbd> y <kbd>⌘−</kbd> | Agrandar o reducir el texto de la nota actual |
 
 Podrías tener una sola nota para siempre. Es tu memoria a corto plazo, así que organízala como quieras. Pero hay buenas razones para tener unas cuantas.
 
@@ -46,7 +46,7 @@ Podrías tener una sola nota para siempre. Es tu memoria a corto plazo, así que
 
 Hace mucho tiempo se inventaron las notas adhesivas: cuadraditos de papel de colores que podías pegar en el monitor o en la mesa. Es una forma natural de recordar cosas, y Hollywood ha construido más de una trama en torno a una contraseña garabateada en uno de ellos. Esa contraseña es un ejemplo clásico de memoria a corto plazo.[^4] Hoy tenemos el teléfono lleno de recordatorios, pero ¿dónde están nuestras notas adhesivas?[^5]
 
-Una nota adhesiva es una forma rápida de ponerte algo justo delante de los ojos, y su diseño es magnífico. Los colores ayudan a distinguirlas, y recuerdas dónde está cada una porque se queda donde la pusiste.
+Las notas adhesivas son una forma rápida de ponerte algo justo delante de los ojos, y su diseño es magnífico. Los colores ayudan a distinguirlas, y recuerdas dónde está cada una porque se queda donde la pusiste.
 
 RAMnotes funciona igual. Deja el fondo predeterminado o elige uno de los seis tonos claros, y sabrás qué nota es cuál antes de leer una palabra. Por ejemplo, el proyecto A puede ir en verde y los apuntes de clase, en azul.
 
@@ -94,9 +94,9 @@ Si quieres comparar RAMnotes con otras apps, lo cuento en [¿Qué app de notas p
 
 [^3]: La barra de menús es la franja estrecha de la parte superior de la pantalla, con los menús de las apps y los controles. El gesto de desplazamiento viene desactivado. Actívalo en Ajustes → Ventanas.
 
-[^4]: No te animo a guardar contraseñas ni claves en RAMnotes, aunque a veces yo lo hago durante un rato.
+[^4]: No te recomiendo guardar contraseñas ni claves en RAMnotes, aunque a veces yo mismo lo hago durante un rato.
 
-[^5]: macOS tiene Notas Adhesivas (Stickies) desde 1994 (System 7.5), y hoy sigue viniendo con macOS. Su diseño es tan esqueuomórfico que las notas parecen pegadas de verdad a la pantalla. (Es broma).
+[^5]: macOS tiene Notas Adhesivas (Stickies) desde 1994 (System 7.5), y hoy sigue viniendo con macOS. Su diseño es tan esqueumórfico que las notas parecen pegadas de verdad a la pantalla. (Es broma).
 
 [^6]: Recuerda que puedes guardar notas distintas (con tonos distintos) en proyectos distintos. ¿Ves por dónde voy?
 

@@ -47,7 +47,7 @@ RAMnotes hat ein Symbol im Dock und eines in der Menüleiste (ab Version 1.3.0).
 - Klicken Sie auf das Symbol im Dock, um Ihre Notizen einzublenden.
 - Klicken Sie auf das Symbol in der Menüleiste, um ein Menü zu öffnen. Dort können Sie eine Notiz erstellen, Ihre Notizen oder die Notizliste einblenden, die Einstellungen öffnen oder RAMnotes beenden.
 
-Um ein Symbol auszublenden, öffnen Sie **Einstellungen → Allgemein** und deaktivieren **Symbol im Dock anzeigen** oder **Symbol in der Menüleiste anzeigen**. Sie können beide Symbole ausblenden. Ihre Kurzbefehle funktionieren weiterhin. Sie können auch RAMnotes noch einmal öffnen, um Ihre Notizen einzublenden.
+Um ein Symbol auszublenden, öffnen Sie **Einstellungen → Allgemein** und deaktivieren **Symbol im Dock anzeigen** oder **Symbol in der Menüleiste anzeigen**. Sie können beide Symbole ausblenden. Ihre Kurzbefehle funktionieren weiterhin. Oder Sie öffnen RAMnotes noch einmal, um Ihre Notizen einzublenden.
 
 ### In der Menüleiste scrollen
 
@@ -244,4 +244,4 @@ Wenn Sie RAMnotes von GitHub installiert haben, wählen Sie **RAMnotes → Nach 
 
 ### Von Version 1.2.0 oder älter aktualisieren
 
-Wenn Sie in einer älteren Version keinen Standardordner gewählt haben, werden Sie beim ersten Öffnen von Version 1.3.0 aufgefordert, einen zu wählen. Danach bewegt RAMnotes Ihre Notizen aus dem ursprünglichen, eingebauten Ordner in den neuen. Haben Sie schon einen Ordner gewählt, ändert sich nichts.
+Wenn Sie in einer älteren Version keinen Standardordner gewählt haben, werden Sie beim ersten Öffnen von Version 1.3.0 aufgefordert, einen zu wählen. Danach bewegt RAMnotes Ihre Notizen aus dem ursprünglichen internen Ordner in den neuen. Haben Sie schon einen Ordner gewählt, ändert sich nichts.

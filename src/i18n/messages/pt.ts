@@ -6,7 +6,7 @@ const words = `
     bolinho churros biscoito bolacha cafezinho guaraná pipoca farofa moqueca panqueca pudim
     jabuticaba caju pitanga maracujá cupuaçu abacaxi abacate melancia carambola jaca quiabo chuchu
     abobrinha beterraba capivara tamanduá tatu quati preguiça jabuti tucano arara papagaio lambari
-    caranguejo polvo joaninha vagalume borboleta libélula grilo sapo pinguim coruja ouriço
+    caranguejo polvo joaninha vaga-lume borboleta libélula grilo sapo pinguim coruja ouriço
     ornitorrinco axolote lhama esquilo hipopótamo girafa marreco bezerro cuíca pandeiro berimbau
     cavaquinho sanfona chocalho ioiô peteca pipa pião bambolê balão rede chinelo touca cachecol
     pijama sombrinha lamparina bule chaleira xícara colherinha almofada travesseiro cobertor
@@ -59,7 +59,7 @@ export const pt: Messages = {
       "Notas rápidas para Mac. Um atalho mostra ou oculta as notas. Dê uma cor a cada nota e salve em Markdown ou texto, na pasta que quiser.",
     eyebrow: "Memória RAM para o seu cérebro",
     headline: "Um app minúsculo de Mac para as notas de agora.",
-    lead: "Use um atalho e suas notas aparecem. Use de novo e elas somem. Cada nota pode ter sua própria cor e fica em um arquivo comum, Markdown ou texto, em qualquer pasta.",
+    lead: "Pressione um atalho e suas notas aparecem. Pressione de novo para ocultá-las. Cada nota pode ter sua própria cor e fica em um arquivo comum, Markdown ou texto, em qualquer pasta.",
     requirements: "Apple Silicon · macOS 27+",
     languages: "O RAMnotes fala",
     readArticle: "Ler o artigo",
@@ -81,7 +81,7 @@ export const pt: Messages = {
     ai: {
       eyebrow: "FUNCIONA COM IA",
       title: "Compartilhe uma nota com suas ferramentas de IA",
-      text: "Salve uma nota como agent-inbox.md na pasta do projeto e vá anotando as tarefas que surgirem. Indique o arquivo ao Claude, ao ChatGPT ou a outra ferramenta de IA, para ela ler suas tarefas e escrever de volta na mesma nota. O RAMnotes não tem IA embutida: é você quem escolhe qual ferramenta lê qual arquivo.",
+      text: "Salve uma nota como agent-inbox.md na pasta do projeto e vá anotando as tarefas que surgirem. Indique o arquivo ao Claude, ao ChatGPT ou a outra ferramenta de IA para ela ler suas tarefas e escrever de volta na mesma nota. O RAMnotes não tem IA embutida: é você quem escolhe qual ferramenta lê qual arquivo.",
     },
     faq: "Perguntas frequentes",
   },
@@ -180,9 +180,9 @@ export const pt: Messages = {
         answer: `Nada. O RAMnotes é <a href="${site.githubUrl}" target="_blank" rel="noopener">de código aberto</a> e gratuito no <a href="${site.releasesUrl}" target="_blank" rel="noopener">GitHub Releases</a>. Em breve haverá uma versão paga na Mac App Store. É o mesmo app: comprar é só um jeito de agradecer e apoiar o desenvolvimento.`,
       },
       {
-        question: "Por que preciso escolher a pasta de novo em um Mac novo?",
+        question: "Por que preciso escolher a pasta novamente em um Mac novo?",
         answer:
-          "O macOS pede permissão para usar uma pasta em cada Mac separadamente. Quando abrir o RAMnotes pela primeira vez no Mac novo, escolha a pasta em que suas notas já estão, e todas vão aparecer. Se você usa o iCloud Drive, espere primeiro os arquivos terminarem de baixar.",
+          "O macOS pede permissão para usar uma pasta em cada Mac separadamente. Quando abrir o RAMnotes pela primeira vez no Mac novo, escolha a pasta em que suas notas já estão, e todas vão aparecer. Se você usa o iCloud Drive, espere os arquivos terminarem de baixar primeiro.",
       },
       {
         question: "Onde ficam as minhas notas?",
@@ -198,7 +198,7 @@ export const pt: Messages = {
       },
       {
         question: "Como relato um bug?",
-        answer: `Use o formulário da <a href="/support">página de suporte</a> ou <a href="${site.githubUrl}/issues/new" target="_blank" rel="noopener">abra uma issue no GitHub</a>. Conte o que você esperava, o que aconteceu e como fazer o problema se repetir. As versões do macOS e do RAMnotes ajudam muito. Só não inclua nada particular das suas notas.`,
+        answer: `Use o formulário da <a href="/support">página de suporte</a> ou <a href="${site.githubUrl}/issues/new" target="_blank" rel="noopener">abra uma issue no GitHub</a>. Conte o que você esperava, o que aconteceu e como fazer o problema se repetir. As versões do macOS e do RAMnotes ajudam muito. Por favor, não inclua nada particular das suas notas.`,
       },
     ],
     more: 'Ainda com dúvidas? <a href="/help">Leia o manual completo</a> ou <a href="/support">escreva para mim</a>.',
@@ -209,7 +209,7 @@ export const pt: Messages = {
     heading: "Fale comigo",
     /** HTML. */
     intro:
-      'Tem uma dúvida, um bug ou uma ideia? Quero saber. Para uma resposta rápida, veja antes as <a href="/#faq">perguntas frequentes</a> ou <a href="/help">o manual completo</a>.',
+      'Tem uma dúvida, um bug ou uma ideia? Pode me contar. Para uma resposta rápida, veja antes as <a href="/#faq">perguntas frequentes</a> ou <a href="/help">o manual completo</a>.',
     form: {
       title: "Envie uma mensagem",
       email: "E-mail (obrigatório)",
@@ -224,7 +224,7 @@ export const pt: Messages = {
       versions: "Versões do macOS e do RAMnotes (opcional)",
       message: "Mensagem (obrigatória)",
       messageHint:
-        "Se for um bug, conte como fazer o problema se repetir. Não inclua nada particular das suas notas.",
+        "Se for um bug, conte como fazer o problema se repetir. Por favor, não inclua nada particular das suas notas.",
       honeypot: "Deixe este campo vazio",
       /** HTML. */
       privacy:
@@ -235,19 +235,20 @@ export const pt: Messages = {
     },
     /** Plain text that the page shows after the form is sent. */
     results: {
-      unavailable: "O formulário ainda não está disponível. Use o endereço de e-mail acima.",
-      rejected: "Não foi possível enviar sua mensagem. Tente de novo.",
+      unavailable:
+        "O formulário ainda não está disponível. Por favor, use o endereço de e-mail acima.",
+      rejected: "Não foi possível enviar sua mensagem. Por favor, tente de novo.",
       sendingButton: "Enviando…",
       sending: "Enviando sua mensagem…",
-      sent: "Mensagem enviada. Valeu! Vou responder por e-mail. O texto continua aqui, caso você queira uma cópia.",
+      sent: "Mensagem enviada. Obrigado! Vou responder por e-mail. O texto continua aqui, caso você queira uma cópia.",
       failed: `Não foi possível enviar sua mensagem, mas o texto continua aqui. Tente de novo ou escreva para ${site.contactEmail}.`,
       unconfirmed: `Não consegui confirmar que a mensagem chegou, mas o texto continua aqui. Verifique sua conexão e tente de novo, ou escreva para ${site.contactEmail}.`,
     },
   },
   thanks: {
-    title: "Valeu!",
+    title: "Obrigado",
     heading: "Sua mensagem foi enviada",
-    text: "Valeu por escrever! Vou responder no e-mail que você informou.",
+    text: "Obrigado por escrever! Vou responder no e-mail que você informou.",
     back: "Voltar ao RAMnotes →",
   },
   notFound: {

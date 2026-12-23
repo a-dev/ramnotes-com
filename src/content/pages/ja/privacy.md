@@ -1,6 +1,6 @@
 ---
 title: プライバシーポリシー
-description: RAMnotesでのメモの取り扱いと、このWebサイトから送信された情報の取り扱いについて。
+description: RAMnotesでのメモの取り扱いと、このWebサイトを通じて送信される情報について。
 updated: 2026-12-23
 ---
 
@@ -20,11 +20,11 @@ GitHubまたはHomebrewからRAMnotesをダウンロードする場合、これ�
 
 ## このWebサイト
 
-このサイトはCloudflareがホストしています。Cloudflareは、サイトの配信と保護のために、リクエストに関する技術情報を処理することがあります。このサイトでは、ページビューを集計するためにCloudflare Web Analyticsを使用しています。Cloudflareによると、Web Analyticsは解析の測定にCookieやローカルストレージを使用しません。Cloudflareによる情報の処理と保持について詳しくは、[CloudflareのWeb Analyticsに関する情報](https://www.cloudflare.com/web-analytics/)と[プライバシーポリシー](https://www.cloudflare.com/policies/privacy/)をご覧ください。
+このサイトはCloudflareがホストしています。Cloudflareは、サイトの配信と保護のために、リクエストに関する技術情報を処理することがあります。このサイトでは、ページビューを集計するためにCloudflare Web Analyticsを使用しています。Cloudflareによると、Web Analyticsは解析データの測定にCookieやローカルストレージを使用しません。Cloudflareによる情報の処理と保持について詳しくは、[CloudflareのWeb Analyticsに関する情報](https://www.cloudflare.com/web-analytics/)と[プライバシーポリシー](https://www.cloudflare.com/policies/privacy/)をご覧ください。
 
 <h2 id="support-form">サポートフォーム</h2>
 
-サポートフォームから問い合わせを送信すると、入力した名前とメールアドレス、選択した種類、入力したアプリやmacOSのバージョン、メッセージがWeb3Formsに送信されます。これは、サイト運営者が問い合わせを受け取り、返信するためです。パスワード、支払い情報、メモの内容は、問題の説明に必要な場合を除き、記載しないでください。
+サポートフォームからお問い合わせを送ると、ご入力いただいたお名前とメールアドレス、選択した種類、アプリやmacOSのバージョン、メッセージの内容がWeb3Formsに送信されます。これは、サイト運営者がお問い合わせを受け取り、返信するためです。パスワード、支払い情報、メモの内容は、問題の説明に必要な場合を除き、含めないようにしてください。
 
 Web3Formsは送信された内容を処理し、サービスの設定に従って保持することがあります。Web3Formsの[プライバシーポリシー](https://web3forms.com/privacy)には、送信内容の保持期間はデフォルトで最長3年であり、サービスの設定によってはそれより早く削除される場合があると記載されています。Web3Formsが利用するインフラ提供事業者についても、同じポリシーに説明があります。
 

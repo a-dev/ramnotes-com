@@ -8,7 +8,7 @@ const words = `
     鸭嘴兽 河马 长颈鹿 火烈鸟 猫头鹰 啄木鸟 小黄鸭 大白鹅 寄居蟹 海马 水母 章鱼 河豚 萤火虫
     七星瓢虫 蜗牛 小蝌蚪 松鼠 土拨鼠 北极熊 独角兽 小恐龙 锦鲤 茶壶 拨浪鼓 竹蜻蜓 陀螺 风筝
     灯笼 算盘 望远镜 指南针 放大镜 橡皮擦 回形针 蒲扇 毛线球 秋千 滑梯 跷跷板 积木 弹珠 泡泡机
-    口琴 葫芦丝 手风琴 八音盒 雨靴 草帽 毛拖鞋 搪瓷杯 保温杯 不倒翁 纸飞机 热气球 三轮车 帐篷
+    口琴 葫芦丝 手风琴 八音盒 雨靴 草帽 棉拖鞋 搪瓷杯 保温杯 不倒翁 纸飞机 热气球 三轮车 帐篷
     吊床 小板凳 毛毛雨 彩虹 晚霞 雪花 露珠 蒲公英 向日葵 仙人掌 含羞草 多肉 松果 蘑菇 四叶草
     银杏叶 流星 月牙 银河 火烧云 小水坑 圆滚滚 毛茸茸 软绵绵 亮晶晶 胖嘟嘟 慢吞吞 笑眯眯 香喷喷
     脆生生 热乎乎 暖洋洋 甜丝丝 咕嘟咕嘟 叮叮当当 扑通 哗啦啦 嘎嘣脆 晃悠悠 懒洋洋 美滋滋 乐呵呵
@@ -49,14 +49,14 @@ export const zhHans: Messages = {
     purple: "紫色",
   },
   home: {
-    title: "Mac桌面便签，快速笔记一键就来",
+    title: "Mac桌面便签，快速笔记一键呼出",
     description:
-      "Mac上的快速笔记应用。按一个快捷键，就能显示或隐藏笔记。每条笔记都能设置颜色，并以Markdown或文本文件保存在任意文件夹中。",
+      "Mac上的快速笔记应用。按一个快捷键，就能显示或隐藏笔记。每条笔记都能设置颜色，保存为Markdown或文本文件，存放在任意文件夹中。",
     eyebrow: "给大脑加条内存",
     headline: "眼下要用的笔记，交给这款小巧的Mac应用。",
     lead: "按一下快捷键，笔记就出现；再按一下，就收起来。每条笔记都能有自己的颜色，存成普通的Markdown或文本文件，放在哪个文件夹都行。",
     requirements: "Apple芯片 · macOS 27或更高版本",
-    languages: "会说这些语言",
+    languages: "RAMnotes会说这些语言",
     readArticle: "阅读文章",
     aboutArticle: {
       title: "内存与笔记",
@@ -71,12 +71,12 @@ export const zhHans: Messages = {
     files: {
       eyebrow: "笔记归你",
       title: "笔记就是普通文件",
-      text: "每条笔记都是Mac上的一个普通文件，任何应用都能打开。无需账户，RAMnotes也从不上传任何内容。想在其他设备上看笔记？把文件夹放进iCloud Drive或其他同步服务就行。文件在磁盘上一有改动，笔记马上跟着更新。",
+      text: "每条笔记都是Mac上的普通文件，任何应用都能打开。无需账户，RAMnotes也从不上传任何内容。想在其他设备上看笔记？把文件夹放进iCloud Drive或其他同步服务就行。文件在磁盘上一有改动，笔记马上跟着更新。",
     },
     ai: {
-      eyebrow: "AI也能用",
+      eyebrow: "配合AI使用",
       title: "和AI工具共用一条笔记",
-      text: "在项目文件夹里存一条名为 agent-inbox.md 的笔记，想到什么任务就随手写进去。让Claude、ChatGPT或其他AI工具读取这个文件，它就能看到你的任务，并把结果写回同一条笔记。RAMnotes没有内置AI，哪个工具读哪个文件，由你决定。",
+      text: "在项目文件夹里存一条名为 agent-inbox.md 的笔记，想到什么任务就随手写进去。让Claude、ChatGPT或其他AI工具读取这个文件，它就能看到你的任务，再把内容写回同一条笔记。RAMnotes没有内置AI，哪个工具读哪个文件，由你决定。",
     },
     faq: "常见问题",
   },
@@ -150,11 +150,11 @@ export const zhHans: Messages = {
     },
     notes: {
       "plain-files": {
-        text: "把 my-ideas.md 放在项目文件夹里，发布脚本要读它。购物清单留在iCloud Drive就好。",
+        text: "把 my-ideas.md 放在项目文件夹里，这样发布脚本就能读到它。购物清单留在iCloud Drive就好。",
         when: "今天 09:41",
       },
       formatting: {
-        text: "这里没有任何排版工具，是故意的。一开始排版，你就已经在加工信息了，而RAMnotes要接住的，是在那之前的一刻。",
+        text: "这里没有排版工具，这是故意的。一旦开始排版，你就已经在加工信息了，而RAMnotes要接住的，是在那之前的一刻。",
         when: "今天 08:07",
       },
       scroll: {
@@ -172,7 +172,7 @@ export const zhHans: Messages = {
     items: [
       {
         question: "RAMnotes多少钱？",
-        answer: `不要钱。RAMnotes是<a href="${site.githubUrl}" target="_blank" rel="noopener">开源软件</a>，可以在<a href="${site.releasesUrl}" target="_blank" rel="noopener">GitHub Releases</a>免费下载。Mac App Store付费版即将推出。两个版本是同一个应用，付费只是让你多一种方式说声谢谢，支持开发。`,
+        answer: `免费。RAMnotes是<a href="${site.githubUrl}" target="_blank" rel="noopener">开源软件</a>，可以在<a href="${site.releasesUrl}" target="_blank" rel="noopener">GitHub Releases</a>免费下载。Mac App Store付费版即将推出。两个版本是同一个应用，付费只是多一种方式表达感谢、支持开发。`,
       },
       {
         question: "换了新Mac，为什么要重新选择文件夹？",
@@ -182,18 +182,18 @@ export const zhHans: Messages = {
       {
         question: "我的笔记存在哪里？",
         answer:
-          "就在你的Mac上，在你首次打开应用时选择的文件夹里。你随时可以在“设置”中更改文件夹，RAMnotes从不上传你的笔记。新笔记是 .md 文件；如果更喜欢 .txt，请在“设置”→“通用”→“默认新文件格式”中选择“文本”。",
+          "就在你的Mac上，也就是首次打开应用时选择的文件夹里。你随时可以在“设置”中更改文件夹，RAMnotes从不上传你的笔记。新笔记是 .md 文件；如果更喜欢 .txt，请在“设置”→“通用”→“默认新文件格式”中选择“文本”。",
       },
       {
         question: "应用开着，却看不到笔记，它们去哪儿了？",
-        answer: `<p>多半只是隐藏了。按<kbd>⌃\\</kbd>（Control-反斜杠）显示笔记，再按一次隐藏。想同时看到笔记和笔记列表，按<kbd>⌃⌘\\</kbd>。你也可以点按程序坞中的RAMnotes图标，或点按菜单栏图标，然后选择“显示笔记”。</p>
+        answer: `<p>多半只是隐藏了。按<kbd>⌃\\</kbd>（Control–反斜杠）显示笔记，再按一次隐藏。想同时看到笔记和笔记列表，按<kbd>⌃⌘\\</kbd>。你也可以点按程序坞中的RAMnotes图标，或点按菜单栏图标，然后选择“显示笔记”。</p>
     <p>如果两个图标都隐藏了，请使用快捷键，或从“应用程序”文件夹重新打开RAMnotes。</p>
     <p>还可以用滚动手势。它默认关闭，请先在“设置”→“窗口”→“菜单栏手势”中打开。之后在菜单栏（屏幕顶部的那条细栏）上向上或向下滚动，就能显示笔记。如果打开第二个选项，向左或向右滚动还会同时显示笔记列表。你需要使用触控板，或支持平滑滚动的鼠标。</p>
-    <p>改了快捷键，自己又忘了？打开任意一个RAMnotes窗口，按<kbd>⌘,</kbd>，然后在“设置”→“窗口”中查看。</p>`,
+    <p>改过快捷键却忘了？打开任意RAMnotes窗口，按<kbd>⌘,</kbd>，然后在“设置”→“窗口”中查看。</p>`,
       },
       {
         question: "怎么报告bug？",
-        answer: `请填写<a href="/support">支持页面</a>上的表单，或<a href="${site.githubUrl}/issues/new" target="_blank" rel="noopener">在GitHub上提交issue</a>。告诉我你原本预期的结果、实际发生了什么，以及怎样重现。附上macOS和RAMnotes的版本号会很有帮助。请不要附上笔记中的私人内容。`,
+        answer: `请填写<a href="/support">支持页面</a>上的表单，或<a href="${site.githubUrl}/issues/new" target="_blank" rel="noopener">在GitHub上提交issue</a>。告诉我你原本预期的结果、实际发生了什么，以及怎样重现。附上macOS和RAMnotes的版本号会很有帮助。请不要包含笔记中的私人内容。`,
       },
     ],
     more: '还没解决？<a href="/help">查看完整手册</a>，或者<a href="/support">给我写信</a>。',
@@ -211,14 +211,14 @@ export const zhHans: Messages = {
       name: "姓名（选填）",
       topic: "主题",
       topics: {
-        Bug: "报告bug",
+        Bug: "Bug报告",
         Question: "使用咨询",
         "Feature idea": "功能建议",
         Other: "其他",
       },
       versions: "macOS和RAMnotes版本（选填）",
       message: "内容（必填）",
-      messageHint: "如果是bug，请告诉我怎样重现。请不要附上笔记中的私人内容。",
+      messageHint: "如果是bug，请告诉我怎样重现。请不要包含笔记中的私人内容。",
       honeypot: "请将此栏留空",
       /** HTML. */
       privacy:
@@ -235,7 +235,7 @@ export const zhHans: Messages = {
       sending: "正在发送消息…",
       sent: "消息已发送，谢谢！我会通过邮件回复你。你写的内容还留在这里，需要的话可以拷贝一份。",
       failed: `消息没能发出去，不过你写的内容还在这里。请重试，或发邮件到 ${site.contactEmail}。`,
-      unconfirmed: `我无法确认消息是否送达，不过你写的内容还在这里。请检查网络连接后重试，或发邮件到 ${site.contactEmail}。`,
+      unconfirmed: `无法确认消息是否送达，不过你写的内容还在这里。请检查网络连接后重试，或发邮件到 ${site.contactEmail}。`,
     },
   },
   thanks: {

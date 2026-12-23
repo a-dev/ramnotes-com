@@ -78,12 +78,12 @@ export const de: Messages = {
     files: {
       eyebrow: "GEHÖRT IHNEN",
       title: "Ihre Notizen sind einfach nur Dateien",
-      text: "Jede Notiz ist eine ganz normale Datei auf Ihrem Mac, die jede App öffnen kann. Sie brauchen kein Konto, und RAMnotes lädt nie etwas hoch. Sie möchten Ihre Notizen auch auf anderen Geräten haben? Legen Sie den Ordner in iCloud Drive oder einen anderen Sync-Dienst. Ändert sich eine Datei, ändert sich sofort auch die Notiz.",
+      text: "Jede Notiz ist eine ganz normale Datei auf Ihrem Mac, die jede App öffnen kann. Sie brauchen kein Konto, und RAMnotes lädt nie etwas hoch. Sie möchten Ihre Notizen auch auf anderen Geräten haben? Legen Sie den Ordner in iCloud Drive oder bei einem anderen Sync-Dienst ab. Ändert sich eine Datei, ändert sich sofort auch die Notiz.",
     },
     ai: {
       eyebrow: "VERSTEHT SICH MIT KI",
       title: "Eine Notiz für Sie und Ihre KI-Tools",
-      text: "Sichern Sie eine Notiz als agent-inbox.md in Ihrem Projektordner und schreiben Sie Aufgaben hinein, sobald sie anfallen. Verweisen Sie Claude, ChatGPT oder ein anderes KI-Tool auf die Datei. Es liest Ihre Aufgaben und schreibt in dieselbe Notiz zurück. RAMnotes hat keine eingebaute KI. Welches Tool welche Datei liest, entscheiden also Sie.",
+      text: "Sichern Sie eine Notiz als agent-inbox.md in Ihrem Projektordner und schreiben Sie Aufgaben hinein, sobald sie anfallen. Lassen Sie Claude, ChatGPT oder ein anderes KI-Tool Ihre Aufgaben aus dieser Datei lesen und in dieselbe Notiz zurückschreiben. RAMnotes hat keine eingebaute KI. Welches Tool welche Datei liest, entscheiden also Sie.",
     },
     faq: "Häufige Fragen",
   },
@@ -121,7 +121,7 @@ export const de: Messages = {
       /** A sample link sits between these two strings. */
       beforeLink:
         "Links funktionieren wie in einem Code-Editor. Halten Sie ⌘ gedrückt, zeigen Sie auf",
-      afterLink: " und klicken Sie. Schon ist der Link offen.",
+      afterLink: " und klicken Sie, um ihn zu öffnen.",
     },
   },
   /** The note list window. Its labels match the app. */
@@ -151,7 +151,7 @@ export const de: Messages = {
       trash: "In den Papierkorb legen …",
     },
     callouts: {
-      "custom-folder": "Notiz im Projektordner",
+      "custom-folder": "Notiz in einem eigenen Ordner",
       "default-folder": "Notiz im Standardordner",
       tint: "Eine Farbe für jede Notiz",
       move: "Notizen jederzeit verschieben",
@@ -196,7 +196,7 @@ export const de: Messages = {
         question: "Die App läuft, aber ich sehe meine Notizen nicht. Wo sind sie?",
         answer: `<p>Wahrscheinlich sind sie nur ausgeblendet. Drücken Sie <kbd>⌃#</kbd> (Control und Raute, auf US-Tastaturen <kbd>⌃\\</kbd>), um sie einzublenden, und noch einmal, um sie wieder auszublenden. Mit <kbd>⌃⌘#</kbd> sehen Sie Ihre Notizen zusammen mit der Notizliste. Sie können auch im Dock auf das RAMnotes-Symbol klicken oder in der Menüleiste auf das Symbol klicken und „Notizen anzeigen“ wählen.</p>
     <p>Haben Sie beide Symbole ausgeblendet, hilft der Kurzbefehl. Oder Sie öffnen RAMnotes noch einmal aus dem Ordner „Programme“.</p>
-    <p>Es gibt auch eine Scrollgeste. Sie ist standardmäßig ausgeschaltet, einschalten können Sie sie unter „Einstellungen → Fenster → Gesten in der Menüleiste“. Danach scrollen Sie in der Menüleiste (dem schmalen Streifen ganz oben am Bildschirm) nach oben oder unten, um Ihre Notizen einzublenden. Ist auch die zweite Option eingeschaltet, zeigt Scrollen nach links oder rechts zusätzlich die Notizliste. Sie brauchen dafür ein Trackpad oder eine Maus mit präzisem Scrollen.</p>
+    <p>Es gibt auch eine Scrollgeste. Sie ist standardmäßig ausgeschaltet. Einschalten können Sie sie unter „Einstellungen → Fenster → Gesten in der Menüleiste“. Danach scrollen Sie in der Menüleiste (dem schmalen Streifen ganz oben am Bildschirm) nach oben oder unten, um Ihre Notizen einzublenden. Ist auch die zweite Option eingeschaltet, zeigt Scrollen nach links oder rechts zusätzlich die Notizliste. Sie brauchen dafür ein Trackpad oder eine Maus mit präzisem Scrollen.</p>
     <p>Sie haben einen Kurzbefehl geändert und wissen ihn nicht mehr? Öffnen Sie ein beliebiges RAMnotes-Fenster, drücken Sie <kbd>⌘,</kbd> und sehen Sie unter „Einstellungen → Fenster“ nach.</p>`,
       },
       {
@@ -213,7 +213,7 @@ export const de: Messages = {
     heading: "Schreiben Sie mir",
     /** HTML. */
     intro:
-      'Eine Frage, ein Fehler, eine Idee? Ich freue mich, davon zu hören. Wenn es schnell gehen soll, sehen Sie zuerst in den <a href="/#faq">häufigen Fragen</a> oder im <a href="/help">Handbuch</a> nach.',
+      'Eine Frage, ein Fehler oder eine Idee? Ich freue mich über Ihre Nachricht. Wenn es schnell gehen soll, sehen Sie zuerst in den <a href="/#faq">häufigen Fragen</a> oder im <a href="/help">Handbuch</a> nach.',
     form: {
       title: "Nachricht senden",
       email: "E-Mail (erforderlich)",

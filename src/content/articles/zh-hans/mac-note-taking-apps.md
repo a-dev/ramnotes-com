@@ -18,7 +18,7 @@ RAMnotes就是我为随手记而做的，所以我心里早有偏爱的一款，
 
 ## 按用途挑选
 
-已经知道自己要什么？点一张卡片，直接跳到详细介绍。
+已经知道自己要什么？选一张卡片，直接跳到详细介绍。
 
 <div data-cards>
 <a data-card data-tone="blue" href="#ramnotes"><span>按一下快捷键就能调出的几条笔记，存成文本文件</span> <strong>RAMnotes</strong></a>
@@ -67,22 +67,22 @@ RAMnotes就是我为随手记而做的，所以我心里早有偏爱的一款，
 | Drafts        | 不确定                     | 不确定                         | 不能，只能导出      | 不需要             |
 | Bear          | 不确定                     | 不能                           | 不能，只能导出      | 不需要             |
 | Obsidian      | 需装插件                   | 需装插件                       | 能，`.md`           | 不需要             |
-| Notion        | 不确定                     | 不能                           | 不能，只能导出      | 必须有             |
-| Simplenote    | 没有                       | 不能                           | 不能，只能导出      | 必须有             |
+| Notion        | 不确定                     | 不能                           | 不能，只能导出      | 需要               |
+| Simplenote    | 没有                       | 不能                           | 不能，只能导出      | 需要               |
 | FSNotes       | 不确定                     | 不确定                         | 能，`.md` 和 `.txt` | 不需要             |
 
 ## Mac自带应用和悬浮笔记
 
 ### RAMnotes
 
-在任何应用里按Control-反斜杠，笔记就会出现，光标停在上次用的那条里，可以直接输入。再按一次同样的快捷键，或者按<kbd>Esc</kbd>，它们就会让开。每条笔记都能有自己的背景色调和字号，绿色的是项目A，大字的是今天的电话会议，一眼就能分清。如果想让笔记一直显示在其他窗口上方，在“设置”里打开“保持笔记窗口在最前面”。
+在任何应用里按Control–反斜杠，笔记就会出现，光标停在上次用的那条里，可以直接输入。再按一次同样的快捷键，或者按<kbd>Esc</kbd>，它们就会让开。每条笔记都能有自己的背景色调和字号，绿色的是项目A，大字的是今天的电话会议，一眼就能分清。如果想让笔记一直显示在其他窗口上方，在“设置”里打开“保持笔记窗口在最前面”。
 
 每条笔记都是一个文件，放在哪里由你选。发布任务可以放在项目文件夹里，购物清单则留在iCloud Drive。只要能访问那个文件夹，任何文本编辑器或脚本都可以读取和编辑同一个文件。新笔记默认使用Markdown（可以在“设置”里改成 `.txt`），两种格式的现有文件都能打开。RAMnotes可以离线使用，无需账户，可在搭载Apple芯片、运行macOS 27或更高版本的Mac上使用。
 
 <dl data-facts>
 <dt>价格</dt><dd>GitHub版免费；如果你想支持开发，App Store付费版即将推出</dd>
 <dt>笔记存放在</dt><dd>你选择的文件夹中的 <code>.md</code> 或 <code>.txt</code> 文件</dd>
-<dt>适合谁</dt><dd>想按一下快捷键就调出几条笔记，而且每条都是自己手里的文件的人</dd>
+<dt>什么时候选</dt><dd>想按一下快捷键就调出几条笔记，而且每条都是归你所有的文件</dd>
 <dt>了解更多</dt><dd><a href="/">功能和下载</a> · <a href="/articles/ram-and-notes">我为什么做RAMnotes</a></dd>
 </dl>
 
@@ -95,7 +95,7 @@ RAMnotes就是我为随手记而做的，所以我心里早有偏爱的一款，
 <dl data-facts>
 <dt>价格</dt><dd>macOS自带</dd>
 <dt>笔记存放在</dt><dd>Mac本地或iCloud中的备忘录文件夹</dd>
-<dt>适合谁</dt><dd>想在每台Apple设备上用同一个笔记本，还要能放照片、能共享的人</dd>
+<dt>什么时候选</dt><dd>想在每台Apple设备上用同一个笔记本，还要能放照片、能共享</dd>
 <dt>网站</dt><dd><a href="https://support.apple.com/guide/notes/welcome/mac">备忘录</a></dd>
 </dl>
 
@@ -108,7 +108,7 @@ RAMnotes就是我为随手记而做的，所以我心里早有偏爱的一款，
 <dl data-facts>
 <dt>价格</dt><dd>macOS自带</dd>
 <dt>笔记存放在</dt><dd>一台Mac上的便笺窗口</dd>
-<dt>适合谁</dt><dd>想在屏幕上放几条笔记，又不想再装新东西的人</dd>
+<dt>什么时候选</dt><dd>想在屏幕上放几条笔记，又不想再装新东西</dd>
 <dt>网站</dt><dd><a href="https://support.apple.com/guide/stickies/welcome/mac">便笺</a></dd>
 </dl>
 
@@ -121,7 +121,7 @@ RAMnotes就是我为随手记而做的，所以我心里早有偏爱的一款，
 <dl data-facts>
 <dt>价格</dt><dd>有免费版，另有Raycast付费方案</dd>
 <dt>笔记存放在</dt><dd>Raycast内部</dd>
-<dt>适合谁</dt><dd>已经在用Raycast当启动器，又想在悬浮笔记里写Markdown的人</dd>
+<dt>什么时候选</dt><dd>已经在用Raycast当启动器，又想在悬浮笔记里写Markdown</dd>
 <dt>网站</dt><dd><a href="https://www.raycast.com/core-features/notes">Raycast Notes</a></dd>
 </dl>
 
@@ -136,7 +136,7 @@ Tot和RAMnotes都是为短期笔记而做的。Tot把七条都放在一个窗口
 <dl data-facts>
 <dt>价格</dt><dd>免费下载，Mac完整版19.99美元</dd>
 <dt>笔记存放在</dt><dd>Tot内的七个文本区，通过iCloud同步</dd>
-<dt>适合谁</dt><dd>喜欢有个善意的上限，还想在iPhone上看到同样笔记的人</dd>
+<dt>什么时候选</dt><dd>喜欢有个善意的上限，还想在iPhone上看到同样的笔记</dd>
 <dt>网站</dt><dd><a href="https://tot.rocks/">Tot</a></dd>
 </dl>
 
@@ -149,7 +149,7 @@ Antinote把笔记存在本地数据库里，可以导出为文本。如果你常
 <dl data-facts>
 <dt>价格</dt><dd>5美元，一次买断</dd>
 <dt>笔记存放在</dt><dd>本地数据库，可选iCloud同步</dd>
-<dt>适合谁</dt><dd>随手记的常常是加减乘除和单位换算的人</dd>
+<dt>什么时候选</dt><dd>随手记的常常是加减乘除和单位换算</dd>
 <dt>网站</dt><dd><a href="https://antinote.io/">Antinote</a></dd>
 </dl>
 
@@ -162,7 +162,7 @@ Antinote把笔记存在本地数据库里，可以导出为文本。如果你常
 <dl data-facts>
 <dt>价格</dt><dd>有免费版，可选Drafts Pro</dd>
 <dt>笔记存放在</dt><dd>Drafts的收件箱和归档</dd>
-<dt>适合谁</dt><dd>习惯在手机上记，再把每段文字送到该去的地方的人</dd>
+<dt>什么时候选</dt><dd>习惯在手机上随手记，再把每段文字送到该去的地方</dd>
 <dt>网站</dt><dd><a href="https://getdrafts.com/">Drafts</a></dd>
 </dl>
 
@@ -177,7 +177,7 @@ Bear是Apple设备上的Markdown写作应用，在里面待一个下午很惬意
 <dl data-facts>
 <dt>价格</dt><dd>有免费版，同步需要Bear Pro</dd>
 <dt>笔记存放在</dt><dd>Bear里带标签的笔记</dd>
-<dt>适合谁</dt><dd>想在Apple设备上有个安静的地方写作和保存笔记的人</dd>
+<dt>什么时候选</dt><dd>想在Apple设备上有个安静的地方写作和保存笔记</dd>
 <dt>网站</dt><dd><a href="https://bear.app/">Bear</a></dd>
 </dl>
 
@@ -185,12 +185,12 @@ Bear是Apple设备上的Markdown写作应用，在里面待一个下午很惬意
 
 Obsidian把Markdown文件放在一个文件夹里，它管这个文件夹叫“仓库”（vault）。把一条会议笔记链接到某个决定，几个月后顺着链接，就能看到团队当时商定了什么。这些文件都是普通的Markdown，所以任何文本编辑器也能打开。
 
-用Obsidian和RAMnotes，你手里都有实实在在的文件。Obsidian是为大型资料库而生的，笔记之间的链接很重要；RAMnotes则适合几条互不相干的笔记，每条就放在用得到它的文件夹里。很多人两个都用：白天在RAMnotes里写，之后让脚本或AI任务把重要的内容搬进仓库。
+用Obsidian和RAMnotes，你手里都有实实在在的文件。Obsidian专为大型资料库设计，笔记之间的链接很重要；RAMnotes则适合几条互不相干的笔记，每条就放在用得到它的文件夹里。很多人两个都用：白天在RAMnotes里写，之后让脚本或AI任务把重要的内容搬进仓库。
 
 <dl data-facts>
 <dt>价格</dt><dd>免费，可选付费的Sync同步服务</dd>
 <dt>笔记存放在</dt><dd>仓库文件夹中的Markdown文件</dd>
-<dt>适合谁</dt><dd>想用普通文件建一个长期使用、互相链接的知识库的人</dd>
+<dt>什么时候选</dt><dd>想用普通文件建一个长期使用、互相链接的知识库</dd>
 <dt>网站</dt><dd><a href="https://obsidian.md/">Obsidian</a></dd>
 </dl>
 
@@ -198,12 +198,12 @@ Obsidian把Markdown文件放在一个文件夹里，它管这个文件夹叫“�
 
 Notion把文档、数据库和知识库放在同一个共享工作空间里。项目的某个决定可以和规格说明放在同一个页面上，同事能找到它、提出疑问，或者改改措辞。
 
-Notion需要账户，页面存储在它的服务器上，团队要的正是这个。如果是潦草的会议笔记，你可以先用RAMnotes写在本地，再把重要的部分搬到共享页面。
+Notion需要账户，页面存储在它的服务器上，团队要的正是这个。如果是粗略的会议笔记，你可以先用RAMnotes写在本地，再把重要的部分搬到共享页面。
 
 <dl data-facts>
 <dt>价格</dt><dd>有免费方案，需求更多的团队可选付费方案</dd>
 <dt>笔记存放在</dt><dd>共享工作空间里的页面</dd>
-<dt>适合谁</dt><dd>和团队一起工作，需要共享文档、知识库和数据库的人</dd>
+<dt>什么时候选</dt><dd>和团队一起工作，需要共享文档、知识库和数据库</dd>
 <dt>网站</dt><dd><a href="https://www.notion.com/">Notion</a></dd>
 </dl>
 
@@ -218,7 +218,7 @@ Notion需要账户，页面存储在它的服务器上，团队要的正是这�
 <dl data-facts>
 <dt>价格</dt><dd>免费</dd>
 <dt>笔记存放在</dt><dd>你的Simplenote账户</dd>
-<dt>适合谁</dt><dd>需要在Windows、Android或网页上免费同步纯文本的人</dd>
+<dt>什么时候选</dt><dd>需要在Windows、Android或网页上免费同步纯文本</dd>
 <dt>网站</dt><dd><a href="https://simplenote.com/">Simplenote</a></dd>
 </dl>
 
@@ -226,12 +226,12 @@ Notion需要账户，页面存储在它的服务器上，团队要的正是这�
 
 FSNotes是一款开源的笔记管理应用，以Markdown和纯文本文件为基础。你可以浏览一个文件夹里的笔记、搜索文字，也可以离线编辑。把文件夹放进iCloud Drive，在iPhone上也能看到。
 
-FSNotes和RAMnotes都让你保有自己的文件，只是界面安排不同。FSNotes用一个主窗口让你浏览整个笔记库；RAMnotes则是一个个小窗口，可以随意摆在手头的工作旁边。
+FSNotes和RAMnotes都让你保留自己的文件，只是界面安排不同。FSNotes用一个主窗口让你浏览整个笔记库；RAMnotes则是一个个小窗口，可以随意摆在手头的工作旁边。
 
 <dl data-facts>
 <dt>价格</dt><dd>开源，App Store版收费</dd>
 <dt>笔记存放在</dt><dd>Markdown和文本文件，可选文件夹同步</dd>
-<dt>适合谁</dt><dd>想要一个基于文件的开源Markdown笔记库的人</dd>
+<dt>什么时候选</dt><dd>想要一个基于文件的开源Markdown笔记库</dd>
 <dt>网站</dt><dd><a href="https://fsnot.es/">FSNotes</a></dd>
 </dl>
 
@@ -255,7 +255,7 @@ RAMnotes是我做的，所以我老老实实列一下，它擅长什么，又做
 <p data-label>什么时候该选别的应用</p>
 
 - 没有iPhone或iPad版，不过你可以在“文件”应用里打开这些文本文件。
-- 编辑器会原样显示你输入的Markdown标点。想看排版后的预览、文中图片或可点按的复选框，请用Markdown编辑器打开文件。
+- 编辑器会原样显示你输入的Markdown符号。想看排版后的预览、文中图片或可点按的复选框，请用Markdown编辑器打开文件。
 - 没有标签，也没有笔记本，所以它不适合存放上千条笔记。
 - 同步靠的是你选的云端文件夹，不是RAMnotes本身。
 - 不支持共享或协作。
@@ -279,7 +279,7 @@ RAMnotes是我做的，所以我老老实实列一下，它擅长什么，又做
 <details data-faq>
 <summary>哪款免费的Mac应用能让笔记一直显示在其他窗口上方？</summary>
 
-macOS自带的“便笺”就可以。打开一条便笺，在“窗口”菜单中选择“浮动在最前面”。RAMnotes也是免费的：在设置里打开“保持笔记窗口在最前面”，再用全局快捷键同时显示或隐藏所有笔记。
+macOS自带的“便笺”就可以。打开一条便笺，在“窗口”菜单中选择“浮动在最前面”。RAMnotes也是免费的：在“设置”里打开“保持笔记窗口在最前面”，再用全局快捷键同时显示或隐藏所有笔记。
 
 </details>
 
@@ -314,7 +314,7 @@ RAMnotes把每条笔记存成 `.md` 或 `.txt` 文件，放在你选择的文件
 <details data-faq>
 <summary>RAMnotes是免费的吗？</summary>
 
-是的。这款Mac应用采用MIT许可证开源，[GitHub上的版本](https://github.com/a-dev/ramnotes/releases)免费。App Store付费版即将推出。两个版本是同一个应用，付费只是让你多一种方式说声谢谢。它可在搭载Apple芯片、运行macOS 27或更高版本的Mac上使用。
+是的。这款Mac应用采用MIT许可证开源，[GitHub上的版本](https://github.com/a-dev/ramnotes/releases)免费。App Store付费版即将推出。两个版本是同一个应用，付费只是多一种方式表达感谢。它可在搭载Apple芯片、运行macOS 27或更高版本的Mac上使用。
 
 </details>
 

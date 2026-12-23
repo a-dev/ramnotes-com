@@ -185,7 +185,7 @@ Bear encaja con las notas a las que vuelves en varias sesiones o con los textos 
 
 Obsidian guarda archivos Markdown en una carpeta que llama bóveda (vault). Enlaza la nota de una reunión con una decisión y, meses después, podrás seguir ese enlace para ver qué acordó el equipo. Como los archivos son Markdown normal, también puedes abrirlos con cualquier editor de texto.
 
-Tanto con Obsidian como con RAMnotes te quedas con archivos de verdad. Obsidian está pensada para una biblioteca grande en la que importan los enlaces entre notas; RAMnotes, para un puñado de notas independientes, cada una en la carpeta donde la usas. Mucha gente usa las dos: escribe en RAMnotes durante el día y luego deja que un script o una tarea de IA pase lo importante a la bóveda.
+Con Obsidian y RAMnotes te quedas con archivos de verdad. Obsidian está pensada para una biblioteca grande en la que importan los enlaces entre notas; RAMnotes, para un puñado de notas independientes, cada una en la carpeta donde la usas. Mucha gente usa las dos: escribe en RAMnotes durante el día y luego deja que un script o una tarea de IA pase lo importante a la bóveda.
 
 <dl data-facts>
 <dt>Precio</dt><dd>Gratis, con el servicio Sync opcional de pago</dd>
@@ -213,7 +213,7 @@ Notion necesita una cuenta y guarda las páginas en sus servidores, que es lo qu
 
 Simplenote está hecha para esa lista que escribes en un Mac y lees en un teléfono Android o un portátil con Windows. Inicia sesión con la misma cuenta y el texto se sincroniza en todas partes, también en la web. Las etiquetas te ayudan a encontrar notas antiguas sin recordar el título.
 
-Elige Simplenote si lo que más te importa es llegar a tus notas desde distintos sistemas operativos. RAMnotes es solo para Mac, y tú decides qué archivos van a una carpeta sincronizada, si es que va alguno.
+Elige Simplenote si lo que más te importa es acceder a tus notas desde distintos sistemas operativos. RAMnotes es solo para Mac, y tú decides qué archivos van a una carpeta sincronizada, si es que va alguno.
 
 <dl data-facts>
 <dt>Precio</dt><dd>Gratis</dd>
@@ -226,7 +226,7 @@ Elige Simplenote si lo que más te importa es llegar a tus notas desde distintos
 
 FSNotes es un gestor de notas de código abierto basado en archivos Markdown y de texto sin formato. Puedes explorar una carpeta de notas, buscar en el texto y editar sin conexión. Pon la carpeta en iCloud Drive y también la tendrás en el iPhone.
 
-Tanto FSNotes como RAMnotes te dejan guardar tus propios archivos, pero los presentan de otra manera. FSNotes te da una biblioteca que recorres en una ventana principal; RAMnotes, ventanas pequeñas que colocas alrededor de tu trabajo.
+FSNotes y RAMnotes te dejan guardar tus propios archivos, pero los presentan de otra manera. FSNotes te da una biblioteca que recorres en una ventana principal; RAMnotes, ventanas pequeñas que colocas alrededor de tu trabajo.
 
 <dl data-facts>
 <dt>Precio</dt><dd>Código abierto, con una versión de pago en el App Store</dd>
@@ -248,7 +248,7 @@ RAMnotes la hice yo, así que aquí va mi lista sincera de lo que se le da bien 
 - Cada nota tiene su propio tono y tamaño de letra, así que el verde puede significar «proyecto A» y la letra grande, «hoy».
 - Cada nota es un archivo `.md` o `.txt` en la carpeta que quieras, ya sea de iCloud Drive, de Dropbox o de un proyecto.
 - Los scripts y las herramientas de IA pueden leer y editar una nota en la carpeta de un proyecto, y verás los cambios la próxima vez que la abras.
-- Funciona sin conexión y no necesita cuenta, y la app entera ocupa menos de 10 MB.
+- Funciona sin conexión, no necesita cuenta y la app entera ocupa menos de 10 MB.
 
 </div>
 <div data-note data-tone="red">

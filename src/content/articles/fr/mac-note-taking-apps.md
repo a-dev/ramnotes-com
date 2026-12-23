@@ -5,7 +5,7 @@ description: "RAMnotes, Notes d’Apple, Aide-mémoire, Obsidian, Notion et sept
 updated: 2026-12-23
 ---
 
-La plupart des apps de notes voudraient être la seule qu’il vous faut. En pratique, on est nombreux à finir avec deux : un carnet pour ce qui mérite d’être gardé, et un coin de table pour une idée qui doit juste tenir jusqu’au déjeuner. Notes d’Apple (Apple Notes) est un excellent carnet, sur Mac comme sur iPhone. Pour le coin de table, même l’app Aide-mémoire (Stickies), fournie avec macOS, peut faire l’affaire.
+La plupart des apps de notes voudraient être la seule dont vous ayez besoin. En pratique, on est nombreux à finir avec deux apps : un carnet pour ce qui mérite d’être gardé, et un coin de table pour une idée qui doit juste tenir jusqu’au déjeuner. Notes d’Apple (Apple Notes) est un excellent carnet, sur Mac comme sur iPhone. Pour le coin de table, même l’app Aide-mémoire (Stickies), fournie avec macOS, peut faire l’affaire.
 
 C’est pour ce coin de table que j’ai créé RAMnotes. J’ai donc un favori dans cette liste, et je vais essayer d’être juste. Vous trouverez plus bas onze autres apps que je recommanderais volontiers à des amis, avec ce que chacune fait bien et ce que RAMnotes ne fera jamais.
 
@@ -39,43 +39,43 @@ Vous savez déjà ce qu’il vous faut ? Cliquez sur une carte pour aller direc
 
 Les prix sont en dollars américains et peuvent changer : vérifiez sur le site du développeur avant d’acheter. La colonne du stockage indique où vos notes se trouvent réellement, même si l’app sait en exporter une copie.
 
-| App                             | Idéal pour                                    | Où sont les notes                                           | Prix sur Mac                                  |
-| ------------------------------- | --------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------- |
-| [RAMnotes](#ramnotes)           | Des notes de projet flottantes                | Fichiers Markdown ou texte dans les dossiers de votre choix | Gratuit sur GitHub                            |
-| [Notes d’Apple](#apple-notes)   | Un carnet commun à vos appareils Apple        | Dossiers de Notes sur votre Mac ou dans iCloud              | Inclus dans macOS                             |
-| [Aide-mémoire](#stickies)       | Des rappels qui restent à l’écran             | Fenêtres de notes sur un seul Mac                           | Inclus dans macOS                             |
-| [Raycast Notes](#raycast-notes) | Du Markdown rapide dans votre lanceur         | Dans Raycast                                                | Version gratuite                              |
-| [Tot](#tot)                     | Une poignée de notes sur Mac et iPhone        | Sept espaces de texte synchronisés par iCloud               | 19,99 $ à l’achat sur Mac                     |
-| [Antinote](#antinote)           | Des calculs et des notes jetables             | Base de données locale, synchronisation iCloud en option    | 5 $, achat unique                             |
-| [Drafts](#drafts)               | Envoyer du texte vers d’autres apps           | Boîte de réception et archives de Drafts                    | Version gratuite, Pro en option               |
-| [Bear](#bear)                   | Rédiger et organiser des textes               | Notes classées par tags dans Bear                           | Version gratuite, Pro pour la synchronisation |
-| [Obsidian](#obsidian)           | Une bibliothèque personnelle de notes reliées | Fichiers Markdown locaux                                    | Gratuit, Sync payant en option                |
-| [Notion](#notion)               | Les documents et wikis d’équipe               | Pages d’un espace de travail partagé                        | Formules gratuite et payantes                 |
-| [Simplenote](#simplenote)       | Du texte brut sur plusieurs systèmes          | Notes synchronisées par votre compte                        | Gratuit                                       |
-| [FSNotes](#fsnotes)             | Un dossier de fichiers Markdown où chercher   | Fichiers locaux, synchronisation du dossier en option       | Open source, version payante sur l’App Store  |
+| App                             | Idéal pour                                     | Où sont les notes                                           | Prix sur Mac                                  |
+| ------------------------------- | ---------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------- |
+| [RAMnotes](#ramnotes)           | Des notes de projet flottantes                 | Fichiers Markdown ou texte dans les dossiers de votre choix | Gratuit sur GitHub                            |
+| [Notes d’Apple](#apple-notes)   | Un carnet commun à vos appareils Apple         | Dossiers de Notes sur votre Mac ou dans iCloud              | Inclus dans macOS                             |
+| [Aide-mémoire](#stickies)       | Des rappels qui restent à l’écran              | Fenêtres de notes sur un seul Mac                           | Inclus dans macOS                             |
+| [Raycast Notes](#raycast-notes) | Du Markdown rapide dans votre lanceur          | Dans Raycast                                                | Version gratuite                              |
+| [Tot](#tot)                     | Une poignée de notes sur Mac et iPhone         | Sept espaces de texte synchronisés par iCloud               | 19,99 $ à l’achat sur Mac                     |
+| [Antinote](#antinote)           | Des calculs et des notes jetables              | Base de données locale, synchronisation iCloud en option    | 5 $, achat unique                             |
+| [Drafts](#drafts)               | Envoyer du texte vers d’autres apps            | Boîte de réception et archives de Drafts                    | Version gratuite, Pro en option               |
+| [Bear](#bear)                   | Rédiger et organiser des textes                | Notes classées par tags dans Bear                           | Version gratuite, Pro pour la synchronisation |
+| [Obsidian](#obsidian)           | Une bibliothèque personnelle de notes reliées  | Fichiers Markdown locaux                                    | Gratuit, Sync payant en option                |
+| [Notion](#notion)               | Les documents et wikis d’équipe                | Pages d’un espace de travail partagé                        | Formules gratuite et payantes                 |
+| [Simplenote](#simplenote)       | Du texte brut sur plusieurs systèmes           | Notes synchronisées par votre compte                        | Gratuit                                       |
+| [FSNotes](#fsnotes)             | Un dossier de fichiers Markdown avec recherche | Fichiers locaux, synchronisation du dossier en option       | Open source, version payante sur l’App Store  |
 
-Une note rapide doit être facile à atteindre. Ce tableau montre comment on ouvre une note et ce qu’on peut faire du texte ensuite. « Incertain » veut dire que je n’ai pas pu le confirmer auprès du développeur.
+Une note rapide doit être facile d’accès. Ce tableau montre comment on ouvre une note et ce qu’on peut faire du texte ensuite. « Incertain » veut dire que je n’ai pas pu le confirmer auprès du développeur.
 
 | App           | Raccourci depuis n’importe quelle app | Reste au-dessus des autres fenêtres                        | Fichiers à ouvrir ailleurs | Compte                            |
 | ------------- | ------------------------------------- | ---------------------------------------------------------- | -------------------------- | --------------------------------- |
-| RAMnotes      | Oui, <kbd>⌃\`</kbd>                   | Oui, avec « Garder les fenêtres de notes au premier plan » | Oui, `.md` et `.txt`       | Inutile                           |
+| RAMnotes      | Oui, <kbd>⌃\`</kbd>                   | Oui, avec « Garder les fenêtres de notes au premier plan » | Oui, `.md` et `.txt`       | Non requis                        |
 | Notes d’Apple | Note rapide, Globe + Q                | Incertain                                                  | Non, export seulement      | Pour iCloud seulement             |
-| Aide-mémoire  | Non                                   | Oui, « Placer au premier plan »                            | Non                        | Inutile                           |
+| Aide-mémoire  | Non                                   | Oui, « Placer au premier plan »                            | Non                        | Non requis                        |
 | Raycast Notes | Oui                                   | Oui                                                        | Non, export seulement      | Pour la synchronisation seulement |
-| Tot           | Oui                                   | En option                                                  | Non                        | Inutile                           |
-| Antinote      | Oui, Option + A                       | Oui, en épinglant une note                                 | Non, export seulement      | Inutile                           |
-| Drafts        | Incertain                             | Incertain                                                  | Non, export seulement      | Inutile                           |
-| Bear          | Incertain                             | Non                                                        | Non, export seulement      | Inutile                           |
-| Obsidian      | Avec un module                        | Avec un module                                             | Oui, `.md`                 | Inutile                           |
+| Tot           | Oui                                   | En option                                                  | Non                        | Non requis                        |
+| Antinote      | Oui, Option + A                       | Oui, en épinglant une note                                 | Non, export seulement      | Non requis                        |
+| Drafts        | Incertain                             | Incertain                                                  | Non, export seulement      | Non requis                        |
+| Bear          | Incertain                             | Non                                                        | Non, export seulement      | Non requis                        |
+| Obsidian      | Avec un module                        | Avec un module                                             | Oui, `.md`                 | Non requis                        |
 | Notion        | Incertain                             | Non                                                        | Non, export seulement      | Obligatoire                       |
 | Simplenote    | Non                                   | Non                                                        | Non, export seulement      | Obligatoire                       |
-| FSNotes       | Incertain                             | Incertain                                                  | Oui, `.md` et `.txt`       | Inutile                           |
+| FSNotes       | Incertain                             | Incertain                                                  | Oui, `.md` et `.txt`       | Non requis                        |
 
 ## Apps fournies avec le Mac et notes flottantes
 
 ### RAMnotes
 
-Appuyez sur Contrôle + ` dans n’importe quelle app (Contrôle + \ sur un clavier américain) : vos notes apparaissent, et la dernière utilisée est prête pour la saisie. Refaites le même raccourci, ou appuyez sur <kbd>Échap</kbd>, et elles vous laissent la place. Chaque note peut avoir sa teinte et sa taille de texte : la verte du projet A et la grande pour l’appel du jour se distinguent facilement. Si vous voulez que vos notes restent au-dessus des autres fenêtres, activez « Garder les fenêtres de notes au premier plan » dans les Réglages.
+Appuyez sur Contrôle + accent grave dans n’importe quelle app (Contrôle + barre oblique inverse sur un clavier américain) : vos notes apparaissent, et la dernière utilisée est prête pour la saisie. Refaites le même raccourci, ou appuyez sur <kbd>Échap</kbd>, et elles vous laissent la place. Chaque note peut avoir sa teinte et sa taille de texte : la verte du projet A et la grande pour l’appel du jour se distinguent facilement. Si vous voulez que vos notes restent au-dessus des autres fenêtres, activez « Garder les fenêtres de notes au premier plan » dans les Réglages.
 
 Chaque note est un fichier, et c’est vous qui choisissez où il se trouve. Les tâches de votre prochaine version peuvent rester dans le dossier du projet et votre liste de courses dans iCloud Drive. Tout éditeur de texte ou script qui a accès au dossier peut lire et modifier le même fichier. Les nouvelles notes sont en Markdown par défaut (vous pouvez passer au `.txt` dans les Réglages), et vous pouvez ouvrir des fichiers existants dans les deux formats. RAMnotes fonctionne hors ligne, sans compte, sur les Mac avec puce Apple et macOS 27 ou une version ultérieure.
 
@@ -183,7 +183,7 @@ Bear convient aux notes sur lesquelles on revient en plusieurs fois, ou aux text
 
 ### Obsidian
 
-Obsidian garde des fichiers Markdown dans un dossier appelé « coffre » (vault). Reliez une note de réunion à une décision, et des mois plus tard, vous pourrez suivre ce lien pour voir ce que l’équipe avait convenu. Comme les fichiers sont en simple Markdown, n’importe quel éditeur de texte peut aussi les ouvrir.
+Obsidian garde des fichiers Markdown dans un dossier appelé « coffre » (vault). Reliez une note de réunion à une décision, et des mois plus tard, vous pourrez suivre ce lien pour voir ce que l’équipe avait décidé. Comme les fichiers sont en simple Markdown, n’importe quel éditeur de texte peut aussi les ouvrir.
 
 Obsidian et RAMnotes vous laissent tous deux de vrais fichiers. Obsidian est fait pour une grande bibliothèque où les liens entre les notes comptent. RAMnotes est fait pour une poignée de notes indépendantes, chacune dans le dossier où elle sert. Beaucoup de gens utilisent les deux : ils écrivent dans RAMnotes pendant la journée, puis laissent un script ou une tâche d’IA transférer ce qui compte dans le coffre.
 
@@ -198,7 +198,7 @@ Obsidian et RAMnotes vous laissent tous deux de vrais fichiers. Obsidian est fai
 
 Notion réunit documents, bases de données et wikis dans un même espace de travail partagé. Une décision de projet peut figurer sur la même page que le cahier des charges, là où un collègue peut la trouver, poser une question ou corriger la formulation.
 
-Notion exige un compte et stocke les pages sur ses serveurs, ce qui est justement ce que veut une équipe. Pour des notes de réunion encore brutes, RAMnotes vous permet d’écrire d’abord sur votre Mac et de ne mettre sur la page partagée que ce qui compte.
+Notion exige un compte et stocke les pages sur ses serveurs, ce qui est justement ce que veut une équipe. Pour des notes de réunion encore brutes, RAMnotes vous laisse écrire d’abord sur votre Mac et ne mettre sur la page partagée que ce qui compte.
 
 <dl data-facts>
 <dt>Prix</dt><dd>Formule gratuite, et formules payantes pour les équipes qui ont besoin de plus</dd>
@@ -211,7 +211,7 @@ Notion exige un compte et stocke les pages sur ses serveurs, ce qui est justemen
 
 ### Simplenote
 
-Simplenote est fait pour la liste qu’on écrit sur un Mac et qu’on lit sur un téléphone Android ou un portable Windows. Connectez-vous au même compte et votre texte se synchronise partout, y compris sur le web. Les tags aident à retrouver de vieilles notes sans se rappeler leur titre.
+Simplenote est fait pour la liste qu’on écrit sur un Mac et qu’on lit sur un téléphone Android ou un PC portable Windows. Connectez-vous au même compte et votre texte se synchronise partout, y compris sur le web. Les tags aident à retrouver de vieilles notes sans se rappeler leur titre.
 
 Prenez Simplenote si le plus important est d’accéder à vos notes depuis plusieurs systèmes. RAMnotes n’existe que sur Mac, et c’est vous qui choisissez quels fichiers vont dans un dossier synchronisé, si vous en voulez un.
 
@@ -224,7 +224,7 @@ Prenez Simplenote si le plus important est d’accéder à vos notes depuis plus
 
 ### FSNotes
 
-FSNotes est un gestionnaire de notes open source fondé sur des fichiers Markdown et texte brut. Vous pouvez parcourir un dossier de notes, chercher dans leur texte et les modifier hors ligne. Placez le dossier dans iCloud Drive et il apparaît aussi sur votre iPhone.
+FSNotes est un gestionnaire de notes open source à base de fichiers Markdown et texte brut. Vous pouvez parcourir un dossier de notes, chercher dans leur texte et les modifier hors ligne. Placez le dossier dans iCloud Drive et il apparaît aussi sur votre iPhone.
 
 FSNotes et RAMnotes vous laissent tous deux garder vos propres fichiers, mais ne les présentent pas de la même façon. FSNotes vous donne une bibliothèque à parcourir dans une fenêtre principale. RAMnotes vous donne de petites fenêtres à disposer autour de votre travail.
 

@@ -24,9 +24,9 @@ Cloudflare aloja este sitio y puede tratar información técnica de las solicitu
 
 <h2 id="support-form">Formulario de soporte</h2>
 
-Si envías una solicitud de soporte, el formulario envía a Web3Forms el nombre y la dirección de correo electrónico que indiques, el tema seleccionado, las versiones de la app o de macOS que escribas y tu mensaje, para que el operador del sitio pueda recibir la solicitud y responder. No incluyas contraseñas, datos de pago ni el contenido de tus notas, salvo que sean necesarios para explicar el problema.
+Si envías una solicitud de soporte, el formulario envía a Web3Forms el nombre y la dirección de correo electrónico que indiques, el tema seleccionado, las versiones de la app o de macOS que escribas y tu mensaje, para que el responsable del sitio pueda recibir la solicitud y responder. Por favor, no incluyas contraseñas, datos de pago ni el contenido de tus notas, salvo que sean necesarios para explicar el problema.
 
-Web3Forms trata el envío y puede conservarlo según la configuración de su servicio. Su [política de privacidad](https://web3forms.com/privacy) indica que los envíos se conservan durante un máximo de tres años de forma predeterminada y que pueden eliminarse antes según la configuración del servicio. En esa política, Web3Forms también describe a sus proveedores de infraestructura.
+Web3Forms trata el envío y puede conservarlo según la configuración de su servicio. Su [política de privacidad](https://web3forms.com/privacy) indica que los envíos se conservan durante un máximo de tres años de forma predeterminada y que pueden eliminarse antes según la configuración del servicio. En esa política, Web3Forms también detalla sus proveedores de infraestructura.
 
 ## Menores
 

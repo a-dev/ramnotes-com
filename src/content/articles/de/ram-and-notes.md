@@ -30,7 +30,7 @@ RAMnotes kann zusammen mit Ihrem Mac starten[^1] und bleibt unsichtbar, bis Sie 
 
 Die Einfügemarke bleibt in der Notiz, die Sie zuletzt benutzt haben. Sie machen also genau da weiter, wo Sie aufgehört haben.
 
-Ein paar Tasten lohnt es sich zu merken:
+Ein paar Tasten zu kennen lohnt sich:
 
 | Tasten                          | Was sie tun                                          |
 | ------------------------------- | ---------------------------------------------------- |

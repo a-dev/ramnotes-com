@@ -13,7 +13,7 @@ RAMnotes guarda notas breves como archivos Markdown (`.md`) o de texto (`.txt`) 
 
    <picture>
      <source srcset="/images/welcome-dark.webp" media="(prefers-color-scheme: dark)">
-     <img data-window src="/images/welcome-light.webp" width="480" height="350" alt="Ventana de bienvenida de RAMnotes. Pide elegir una carpeta nueva o existente para las notas y tiene dos botones: Salir de RAMnotes y Elegir carpeta de notas.">
+     <img data-window src="/images/welcome-light.webp" width="480" height="350" alt="La ventana «Te damos la bienvenida a RAMnotes». Pide elegir una carpeta nueva o existente para las notas y tiene dos botones: «Salir de RAMnotes» y «Elegir carpeta de notas».">
    </picture>
 
 3. Pulsa <kbd>⌘N</kbd> para crear una nota. Cada nota se abre en su propia ventana.

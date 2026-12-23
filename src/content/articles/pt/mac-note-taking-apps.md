@@ -7,12 +7,12 @@ updated: 2026-12-23
 
 A maioria dos apps de notas quer ser o único de que você vai precisar. Na prática, muita gente acaba com dois: um caderno para o que vale a pena guardar e um cantinho rápido para aquela ideia que só precisa sobreviver até a hora do almoço. O Notas da Apple (Apple Notes) é um ótimo caderno no Mac e no iPhone. Para o cantinho rápido, até o app Anotações (Stickies), que já vem no Mac, pode dar conta.
 
-Criei o RAMnotes para ser esse cantinho rápido, então tenho um favorito nesta lista e vou tentar ser imparcial. Abaixo estão outros onze apps que eu recomendaria com prazer a um amigo, com o ponto forte de cada um e o que ele faz que o RAMnotes nunca vai fazer.
+Criei o RAMnotes para ser esse cantinho rápido, então tenho um favorito nesta lista, mas vou tentar ser justo. Abaixo estão outros onze apps que eu recomendaria com prazer a um amigo, com o ponto forte de cada um e o que ele faz que o RAMnotes nunca vai fazer.
 
 <aside data-note data-tone="yellow">
 <p data-label>Resumindo</p>
 
-Se você quer um caderno que acompanhe você até o iPhone, comece pelo Notas da Apple. Para uma grande biblioteca de notas interligadas, é difícil superar o Obsidian, e para uma equipe, o endereço de costume é o Notion. Se você quer algumas notas a um atalho de distância, salvas como arquivos de texto puro nas pastas que escolher, foi exatamente para isso que fiz o RAMnotes.
+Se você quer um caderno que acompanhe você até o iPhone, comece pelo Notas da Apple. Para uma grande biblioteca de notas interligadas, é difícil superar o Obsidian, e, para uma equipe, a escolha mais comum é o Notion. Se você quer algumas notas a um atalho de distância, salvas como arquivos de texto puro nas pastas que escolher, foi exatamente para isso que fiz o RAMnotes.
 
 </aside>
 
@@ -75,7 +75,7 @@ Uma nota rápida precisa estar ao alcance da mão. Esta tabela mostra como abrir
 
 ### RAMnotes
 
-Pressione Control + Barra Invertida em qualquer app e suas notas aparecem, com a última que você usou pronta para receber texto. Pressione o mesmo atalho de novo, ou <kbd>Esc</kbd>, e elas saem da frente. Cada nota pode ter tonalidade e tamanho de texto próprios, então é fácil distinguir a verde do Projeto A da grandona da ligação de hoje. Se quiser que as notas fiquem acima das outras janelas, ative Manter as janelas de notas na frente em Ajustes.
+Pressione Control + Barra Invertida em qualquer app e suas notas aparecem, com a última que você usou pronta para você digitar. Pressione o mesmo atalho de novo, ou <kbd>Esc</kbd>, e elas saem da frente. Cada nota pode ter tonalidade e tamanho de texto próprios, então é fácil distinguir a verde do Projeto A da grandona da ligação de hoje. Se quiser que as notas fiquem acima das outras janelas, ative Manter as janelas de notas na frente em Ajustes.
 
 Cada nota é um arquivo, e você escolhe onde ele fica. As tarefas do lançamento podem ficar na pasta do projeto, e a lista de compras, no iCloud Drive. Qualquer editor de texto ou script com acesso à pasta pode ler e editar o mesmo arquivo. As novas notas usam Markdown por padrão (dá para mudar para `.txt` em Ajustes), e você pode abrir arquivos existentes nos dois formatos. O RAMnotes funciona offline, não exige conta e roda em Macs com Apple Silicon e macOS 27 ou posterior.
 
@@ -88,9 +88,9 @@ Cada nota é um arquivo, e você escolhe onde ele fica. As tarefas do lançament
 
 <h3 id="apple-notes">Notas da Apple</h3>
 
-O Notas já está à sua espera no Mac, no iPhone e no iPad. A nota de uma receita pode ter uma foto, uma lista de ingredientes para ir marcando e um link para o lugar onde você a encontrou. Com o iCloud ativado, dá para riscar os itens no mercado ou compartilhar a lista com quem for fazer as compras.
+O Notas já está esperando por você no Mac, no iPhone e no iPad. A nota de uma receita pode ter uma foto, uma lista de ingredientes para ir marcando e um link para o lugar onde você a encontrou. Com o iCloud ativado, dá para riscar os itens no mercado ou compartilhar a lista com quem for fazer as compras.
 
-Para anotar rápido, pressione Globo-Q e uma Nota Rápida abre por cima do que você estiver fazendo. Todas vão parar em uma mesma pasta, Notas Rápidas, que no começo parece arrumada e, depois de umas semanas corridas, fica lotada. O RAMnotes é uma escolha melhor quando a nota pertence a uma pasta específica, bem ao lado do projeto a que ela se refere.
+Para anotar rápido, pressione Globo-Q e uma Nota Rápida abre por cima do que você estiver fazendo. Todas vão parar em uma mesma pasta, Notas Rápidas, que no começo parece arrumada e, depois de umas semanas corridas, fica lotada. O RAMnotes é uma escolha melhor quando a nota pertence a uma pasta específica, bem ao lado do projeto dela.
 
 <dl data-facts>
 <dt>Preço</dt><dd>Incluído no macOS</dd>
@@ -101,7 +101,7 @@ Para anotar rápido, pressione Globo-Q e uma Nota Rápida abre por cima do que v
 
 <h3 id="stickies">Anotações (Stickies)</h3>
 
-O Anotações existe no Mac desde 1994 e continua na pasta Aplicativos. Digite um lembrete, escolha Flutuar em Primeiro Plano no menu Janela, e ele fica visível enquanto você trabalha em outro app. Com as cores e a transparência, dá para ler a nota sem cobrir boa parte da tela.
+O Anotações existe no Mac desde 1994 e continua na pasta Aplicativos. Digite um lembrete, escolha Flutuar em Primeiro Plano no menu Janela, e ele fica visível enquanto você trabalha em outro app. Com as cores e a transparência, dá para ler a nota sem cobrir grande parte da tela.
 
 Para um número de telefone que só precisa durar até o fim da ligação, talvez o Anotações baste. O RAMnotes mantém esse jeito de nota adesiva e acrescenta um atalho que mostra ou oculta todas as notas de uma vez, uma lista de notas com busca e um arquivo de texto separado para cada nota.
 
@@ -255,7 +255,7 @@ Eu fiz o RAMnotes, então aqui vai a minha lista sincera do que ele faz bem e do
 <p data-label>Quando outro app é melhor</p>
 
 - Não há app para iPhone nem iPad, mas você pode abrir os arquivos de texto no app Arquivos.
-- O editor mostra a pontuação do Markdown enquanto você digita. Para ver o texto formatado, imagens no meio do texto ou caixas de seleção clicáveis, abra o arquivo em um editor de Markdown.
+- O editor mostra os símbolos do Markdown enquanto você digita. Para ver o texto formatado, imagens no meio do texto ou caixas de seleção clicáveis, abra o arquivo em um editor de Markdown.
 - Não há etiquetas nem cadernos, então ele não foi feito para guardar mil notas.
 - A sincronização vem da pasta na nuvem que você escolhe, não do próprio RAMnotes.
 - Não há compartilhamento nem colaboração.
@@ -318,4 +318,4 @@ Sim. O app para Mac tem código aberto sob a licença MIT, e a [versão do GitHu
 
 </details>
 
-Se o seu app de notas favorito não está aqui, me conte pela [página de suporte](/support). Vou adorar saber. E, se bateu a curiosidade sobre a origem do RAMnotes, a história está em [Por que criei o RAMnotes](/articles/ram-and-notes).
+Se o seu app de notas favorito não está aqui, conte para mim pela [página de suporte](/support). Vou adorar saber. E, se bateu a curiosidade sobre a origem do RAMnotes, a história está em [Por que criei o RAMnotes](/articles/ram-and-notes).

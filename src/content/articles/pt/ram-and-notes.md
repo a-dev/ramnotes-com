@@ -1,7 +1,7 @@
 ---
 title: Por que criei o RAMnotes, um app de notas rápidas para Mac
 headline: RAM e notas, ou por que criei um app de notas de curto prazo para Mac
-description: Por que criei o RAMnotes, um app de Mac pequeno e rápido para notas de curto prazo, e como uso o app nos meus projetos com IA.
+description: Por que criei o RAMnotes, um app de Mac pequeno e rápido para notas de curto prazo, e como eu o uso nos meus projetos com IA.
 updated: 2026-12-23
 ---
 
@@ -17,7 +17,7 @@ Então pensei em como funciona a RAM do computador (a memória de acesso aleató
 | ---------------------------- | --------------------------------- | --------------------------------------------------------------------- |
 | O que guarda                 | O que os programas precisam agora | O que você precisa agora                                              |
 | Velocidade                   | Leitura e gravação muito rápidas  | Um atalho para mostrar ou ocultar                                     |
-| Duração                      | Até você desligar o Mac           | Até você decidir que a nota já cumpriu seu papel                      |
+| Duração                      | Até você desligar o Mac           | Até você decidir que não precisa mais da nota                         |
 | Armazenamento de longo prazo | O disco                           | Notas da Apple, Obsidian ou onde você guarda o que vale a pena manter |
 
 Quanto mais eu trabalhava nele, mais truques úteis eu descobria. Estes são os meus favoritos.
@@ -30,7 +30,7 @@ O RAMnotes pode abrir junto com o Mac[^1] e ficar oculto até você precisar del
 
 O cursor fica na última nota que você usou, então você continua exatamente de onde parou.
 
-Vale a pena decorar algumas teclas:
+Vale a pena lembrar algumas teclas:
 
 | Teclas                        | Para que servem                             |
 | ----------------------------- | ------------------------------------------- |
@@ -44,7 +44,7 @@ Você pode passar a vida com uma nota só. É a sua memória de curto prazo: org
 
 ## Dividir para conquistar
 
-Há muito tempo, inventaram as notas adesivas: quadradinhos de papel colorido para grudar no monitor ou na mesa. É um jeito natural de lembrar das coisas, e Hollywood já construiu mais de um enredo em torno de uma senha rabiscada em um deles. Essa senha é um exemplo clássico de memória de curto prazo.[^4] Hoje nossos celulares vivem cheios de lembretes. E as notas adesivas, onde foram parar?[^5]
+Há muito tempo, inventaram as notas adesivas: quadradinhos de papel colorido para grudar no monitor ou na mesa. É um jeito natural de se lembrar das coisas, e Hollywood já construiu mais de um enredo em torno de uma senha rabiscada em um deles. Essa senha é um exemplo clássico de memória de curto prazo.[^4] Hoje nossos celulares vivem cheios de lembretes. E as notas adesivas, onde foram parar?[^5]
 
 As notas adesivas são um jeito rápido de deixar algo bem na sua frente, e têm um ótimo design. As cores ajudam a distinguir uma da outra, e você lembra onde cada uma está porque ela fica onde você colou.
 
@@ -71,7 +71,7 @@ Você começa com uma pasta padrão, escolhida quando abre o app pela primeira v
 
 Mas o meu lugar favorito para uma nota é dentro de um projeto com IA.[^6]
 
-Tem se falado muito do método de Andrej Karpathy para conhecimento pessoal[^7] e de esquemas parecidos, em que a IA cuida das suas notas. Isso funciona bem com o Obsidian e outras ferramentas feitas para guardar 10.000 notas e desenhar um belo grafo com elas.
+Tem se falado muito do método de Andrej Karpathy para conhecimento pessoal[^7] e de fluxos parecidos, em que a IA cuida das suas notas. Isso funciona bem com o Obsidian e outras ferramentas feitas para guardar 10.000 notas e desenhar um belo grafo com elas.
 
 O que me frustra em todas essas ferramentas é a dificuldade de fazer algo pequeno, como anotar um pensamento ou salvar um link.
 
@@ -88,9 +88,9 @@ A RAM dá aos programas do computador um armazenamento rápido e de curto prazo.
 
 Para ver como o RAMnotes se compara a outros apps, leia o meu artigo [Qual app de notas para cada tarefa? 12 apps de Mac comparados](/articles/mac-note-taking-apps).
 
-[^1]: Esta opção vem desativada. Ative Abrir ao iniciar a sessão nos ajustes. Eu recomendo, porque simplifica a vida.
+[^1]: Essa opção vem desativada. Ative Abrir ao iniciar a sessão nos ajustes. Eu recomendo, porque simplifica a vida.
 
-[^2]: Este é o atalho padrão, e você pode mudá-lo nos ajustes. Por que Control (⌃) e não Command (⌘)? Há muito tempo, configurei a minha tecla Caps Lock para funcionar como Control, e é útil demais! Não entendo por que isso não vem de fábrica. Sério, quem precisa de Caps Lock hoje em dia? Dá para fazer isso em Ajustes do Sistema. De nada.
+[^2]: Esse é o atalho padrão, e você pode mudá-lo nos ajustes. Por que Control (⌃) e não Command (⌘)? Há muito tempo, configurei a minha tecla Caps Lock para funcionar como Control, e é útil demais! Não entendo por que isso não vem de fábrica. Sério, quem precisa de Caps Lock hoje em dia? Dá para fazer isso em Ajustes do Sistema. Depois você me agradece.
 
 [^3]: A barra de menus é a faixa fina no alto da tela, com os menus dos apps e os controles. O gesto de rolagem vem desativado. Ative em Ajustes → Janelas.
 

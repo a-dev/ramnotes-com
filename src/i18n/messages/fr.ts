@@ -6,13 +6,13 @@ const words = `
     guimauve nougat caramel réglisse tartine baguette ravioli raclette fondue camembert
     cornichon radis navet poireau potiron citrouille artichaut courgette mirabelle myrtille
     abricot noisette châtaigne cannelle miel cacao grenadine loutre pingouin hérisson castor
-    marmotte écureuil blaireau raton lama alpaga paresseux koala panda chouette hibou flamant
+    marmotte écureuil hermine capybara lama alpaga paresseux koala panda chouette hibou flamant
     canard chaton chiot tortue poulpe méduse hippocampe homard bigorneau escargot coccinelle
     libellule grillon têtard pélican théière bouilloire parapluie moufle chaussette pantoufle
     écharpe béret salopette lanterne ballon caillou boussole longue-vue carnet crayon trombone
     gommette bicyclette trottinette hamac coussin édredon oreiller accordéon ukulélé banjo kazoo
     tambourin grelot confetti cerf-volant manège cabane phare fusée nuage arc-en-ciel flaque
-    brise flocon giboulée rosée pomme-de-pin pâquerette tournesol coquelicot cactus champignon
+    brise flocon giboulée rosée fougère pâquerette tournesol coquelicot cactus champignon
     coquillage volcan comète galaxie luciole bidule machin truc zinzin tintamarre charivari
     ribambelle farandole galipette pirouette galéjade carabistouille saperlipopette abracadabra
     dinosaure magicien licorne dragon lutin yéti moelleux douillet duveteux rebondi croustillant
@@ -61,7 +61,7 @@ export const fr: Messages = {
       "Notes rapides pour Mac : un raccourci les affiche ou les masque. À chaque note sa couleur et son fichier Markdown ou texte, dans le dossier de votre choix.",
     eyebrow: "De la RAM pour le cerveau",
     headline: "Une toute petite app Mac pour vos notes du moment.",
-    lead: "Un raccourci, et vos notes apparaissent. Refaites-le, et elles disparaissent. Chaque note peut avoir sa couleur, et c’est un simple fichier Markdown ou texte que vous rangez dans le dossier de votre choix.",
+    lead: "Appuyez sur un raccourci et vos notes apparaissent. Appuyez de nouveau et elles se masquent. Donnez à chaque note sa couleur et gardez-la en simple fichier Markdown ou texte, dans le dossier de votre choix.",
     requirements: "Puce Apple · macOS 27+",
     languages: "RAMnotes parle",
     readArticle: "Lire l’article",
@@ -107,14 +107,14 @@ export const fr: Messages = {
     tint: "Teinte d’arrière-plan",
     decrease: "Réduire la taille de police",
     increase: "Augmenter la taille de police",
-    title: "Barrette de RAM pour cerveau",
+    title: "Barrette de RAM pour le cerveau",
     write: {
       title: "VITE ÉCRIT",
-      text: "Appuyez sur ⌃` et vous revoilà dans la dernière note utilisée, il n’y a plus qu’à écrire. Vous préférez les gestes ? Faites défiler sur la barre des menus. Échap masque tout.",
+      text: "Appuyez sur ⌃` et vous revoilà dans la dernière note utilisée : il n’y a plus qu’à écrire. Vous préférez les gestes ? Faites défiler sur la barre des menus. Échap masque tout.",
     },
     find: {
       title: "VITE RETROUVÉ",
-      text: "Donnez à chaque note sa couleur et sa taille de texte, comme aux pense-bêtes collés sur un bureau. Le projet A est en vert, les notes de cours en bleu, et l’urgence en ÉNORME.",
+      text: "Donnez à chaque note sa couleur et sa taille de texte, comme aux pense-bêtes collés sur un bureau. Le projet A est en vert, les notes de cours en bleu et l’urgence en ÉNORME.",
     },
     open: {
       title: "VITE OUVERT",
@@ -183,7 +183,7 @@ export const fr: Messages = {
         answer: `Rien. RAMnotes est <a href="${site.githubUrl}" target="_blank" rel="noopener">open source</a> et gratuit sur <a href="${site.releasesUrl}" target="_blank" rel="noopener">GitHub Releases</a>. Une version payante arrive bientôt sur le Mac App Store. C’est la même app, juste une façon de dire merci et de soutenir le développement.`,
       },
       {
-        question: "Pourquoi dois-je choisir de nouveau mon dossier sur un nouveau Mac ?",
+        question: "Pourquoi dois-je encore choisir mon dossier sur un nouveau Mac ?",
         answer:
           "Parce que macOS demande l’autorisation d’utiliser un dossier sur chaque Mac séparément. Quand vous ouvrez RAMnotes pour la première fois sur le nouveau Mac, choisissez le dossier où se trouvent déjà vos notes : elles seront toutes là. Si vous utilisez iCloud Drive, attendez d’abord que les fichiers aient fini de se télécharger.",
       },
@@ -194,7 +194,7 @@ export const fr: Messages = {
       },
       {
         question: "L’app est ouverte, mais je ne vois pas mes notes. Où sont-elles ?",
-        answer: `<p>Elles sont sans doute juste masquées. Appuyez sur <kbd>⌃\`</kbd> (Contrôle et accent grave) pour les afficher, et encore une fois pour les masquer. Sur un clavier américain, c’est <kbd>⌃\\</kbd>. Pour voir vos notes avec la liste des notes, appuyez sur <kbd>⌃⌘\`</kbd>. Vous pouvez aussi cliquer sur l’icône de RAMnotes dans le Dock, ou cliquer sur celle de la barre des menus et choisir « Afficher les notes ».</p>
+        answer: `<p>Elles sont sans doute simplement masquées. Appuyez sur <kbd>⌃\`</kbd> (Contrôle et accent grave) pour les afficher, et encore une fois pour les masquer. Sur un clavier américain, c’est <kbd>⌃\\</kbd>. Pour voir vos notes avec la liste des notes, appuyez sur <kbd>⌃⌘\`</kbd>. Vous pouvez aussi cliquer sur l’icône de RAMnotes dans le Dock, ou cliquer sur celle de la barre des menus et choisir « Afficher les notes ».</p>
     <p>Si vous avez masqué les deux icônes, utilisez le raccourci ou rouvrez RAMnotes depuis votre dossier Applications.</p>
     <p>Il existe aussi un geste de défilement. Il est désactivé par défaut : activez-le dans Réglages → Fenêtres → Gestes de la barre des menus. Faites ensuite défiler vers le haut ou vers le bas sur la barre des menus (la fine bande tout en haut de l’écran) pour afficher vos notes. Si vous activez aussi la deuxième option, un défilement vers la gauche ou la droite affiche en plus la liste des notes. Il faut un trackpad ou une souris à défilement précis.</p>
     <p>Vous avez changé un raccourci et vous l’avez oublié ? Ouvrez n’importe quelle fenêtre de RAMnotes, appuyez sur <kbd>⌘,</kbd> et regardez dans Réglages → Fenêtres.</p>`,
@@ -233,14 +233,14 @@ export const fr: Messages = {
       privacy:
         'Votre message passe par Web3Forms. <a href="/privacy#support-form">Comment les données d’assistance sont traitées</a>.',
       /** HTML. */
-      unavailable: `Le formulaire n’est pas encore disponible. Écrivez à <a href="mailto:${site.contactEmail}">${site.contactEmail}</a>.`,
+      unavailable: `Le formulaire n’est pas encore disponible. Vous pouvez écrire à <a href="mailto:${site.contactEmail}">${site.contactEmail}</a>.`,
       send: "Envoyer le message",
     },
     /** Plain text that the page shows after the form is sent. */
     results: {
       unavailable:
-        "Le formulaire n’est pas encore disponible. Utilisez l’adresse e-mail ci-dessus.",
-      rejected: "Votre message n’a pas pu être envoyé. Réessayez.",
+        "Le formulaire n’est pas encore disponible. Merci d’utiliser l’adresse e-mail ci-dessus.",
+      rejected: "Votre message n’a pas pu être envoyé. Veuillez réessayer.",
       sendingButton: "Envoi…",
       sending: "Envoi de votre message…",
       sent: "Message envoyé. Merci ! Je vous répondrai par e-mail. Votre texte reste ici si vous voulez en garder une copie.",
@@ -257,7 +257,7 @@ export const fr: Messages = {
   notFound: {
     title: "Note introuvable",
     heading: "Cette note n’existe pas",
-    text: "La page a peut-être changé d’adresse, ou il y a une faute de frappe dans le lien.",
+    text: "La page a peut-être été déplacée, ou il y a une faute de frappe dans l’adresse.",
     home: "Accueil",
   },
 };

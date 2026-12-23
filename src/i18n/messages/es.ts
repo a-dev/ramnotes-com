@@ -80,7 +80,7 @@ export const es: Messages = {
     files: {
       eyebrow: "SON TUYAS",
       title: "Tus notas son archivos, sin más",
-      text: "Cada nota es un archivo normal y corriente en tu Mac, así que puedes abrirlo con cualquier app. No necesitas una cuenta y RAMnotes nunca sube nada a internet. ¿Quieres tener tus notas en otros dispositivos? Pon la carpeta en iCloud Drive o en otro servicio de sincronización. Si un archivo cambia en el disco, la nota se actualiza al momento.",
+      text: "Cada nota es un archivo normal y corriente en tu Mac, así que puedes abrirlo con cualquier app. No necesitas cuenta y RAMnotes nunca sube nada a internet. ¿Quieres tener tus notas en otros dispositivos? Pon la carpeta en iCloud Drive o en otro servicio de sincronización. Si un archivo cambia en el disco, la nota se actualiza al momento.",
     },
     ai: {
       eyebrow: "SE LLEVA BIEN CON LA IA",
@@ -115,11 +115,11 @@ export const es: Messages = {
       text: "Pulsa ⌃Ç y vuelves a la última nota que usaste, con el cursor listo para escribir. ¿Prefieres los gestos? Desplázate sobre la barra de menús. Y con Esc se oculta todo.",
     },
     find: {
-      title: "ENCUENTRA DE UN VISTAZO",
+      title: "ENCUÉNTRALAS DE UN VISTAZO",
       text: "Dale a cada nota su color y su tamaño de letra, como a los pósits de tu escritorio. El proyecto A en verde, los apuntes de clase en azul y lo urgente, ENORME.",
     },
     open: {
-      title: "ABRE CON UN CLIC",
+      title: "ABRE ENLACES CON UN CLIC",
       /** A sample link sits between these two strings. */
       beforeLink:
         "Los enlaces funcionan como en un editor de código. Mantén pulsada la tecla ⌘, pon el puntero sobre",
@@ -241,8 +241,8 @@ export const es: Messages = {
     /** Plain text that the page shows after the form is sent. */
     results: {
       unavailable:
-        "El formulario aún no está disponible. Usa la dirección de correo que aparece arriba.",
-      rejected: "No se ha podido enviar tu mensaje. Vuelve a intentarlo.",
+        "El formulario aún no está disponible. Por favor, usa la dirección de correo que aparece arriba.",
+      rejected: "No se ha podido enviar tu mensaje. Por favor, vuelve a intentarlo.",
       sendingButton: "Enviando…",
       sending: "Enviando tu mensaje…",
       sent: "Mensaje enviado. ¡Gracias! Te responderé por correo electrónico. Tu texto se queda aquí por si quieres guardar una copia.",

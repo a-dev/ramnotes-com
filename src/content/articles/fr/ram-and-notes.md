@@ -1,5 +1,5 @@
 ---
-title: Pourquoi j’ai créé RAMnotes, app de notes rapides sur Mac
+title: Pourquoi j’ai créé RAMnotes, une app de notes rapides sur Mac
 headline: La RAM et les notes, ou pourquoi j’ai créé une app de notes à court terme pour Mac
 description: Pourquoi j’ai créé RAMnotes, une petite app Mac rapide pour les notes à court terme, et comment je l’utilise avec mes projets d’IA.
 updated: 2026-12-23
@@ -13,12 +13,12 @@ Il y a aussi les outils d’équipe, comme Notion et Coda, et les bases de conna
 
 Et puis j’ai pensé à la RAM, la mémoire vive des ordinateurs (random-access memory). C’est une mémoire à court terme, rapide à lire et à écrire. J’ai essayé de tirer une app de cette idée, et ça a donné RAMnotes.
 
-|                       | La RAM de votre Mac                          | RAMnotes                                                               |
-| --------------------- | -------------------------------------------- | ---------------------------------------------------------------------- |
-| Contenu               | Ce dont les programmes ont besoin maintenant | Ce dont vous avez besoin maintenant                                    |
-| Vitesse               | Très rapide à écrire et à lire               | Un raccourci pour afficher ou masquer                                  |
-| Durée de vie          | Jusqu’à l’extinction du Mac                  | Jusqu’à ce que vous en ayez fini avec une note                         |
-| Stockage à long terme | Le disque                                    | Notes d’Apple, Obsidian, ou l’endroit où vous rangez ce qui doit durer |
+|                       | La RAM de votre Mac                          | RAMnotes                                                              |
+| --------------------- | -------------------------------------------- | --------------------------------------------------------------------- |
+| Contenu               | Ce dont les programmes ont besoin maintenant | Ce dont vous avez besoin maintenant                                   |
+| Vitesse               | Très rapide à écrire et à lire               | Un raccourci pour afficher ou masquer                                 |
+| Durée de vie          | Jusqu’à l’extinction du Mac                  | Jusqu’à ce que vous en ayez fini avec une note                        |
+| Stockage à long terme | Le disque                                    | Notes d’Apple, Obsidian ou l’endroit où vous rangez ce qui doit durer |
 
 Plus j’avançais, plus je trouvais d’astuces utiles. Voici mes préférées.
 
@@ -46,7 +46,7 @@ Vous pourriez garder une seule note pour toujours. C’est votre mémoire à cou
 
 Il y a longtemps, on a inventé le pense-bête autocollant : un petit carré de papier de couleur, à coller sur son écran ou sur son bureau. C’est une façon naturelle de se souvenir des choses, et Hollywood a bâti plus d’une intrigue sur un mot de passe griffonné là-dessus. Ce mot de passe est d’ailleurs un cas d’école de mémoire à court terme[^4]. Aujourd’hui, nos téléphones débordent de rappels. Et nos pense-bêtes, où sont-ils passés ?[^5]
 
-Un pense-bête, c’est un moyen rapide de se mettre quelque chose sous le nez, et c’est un objet remarquablement bien conçu. Les couleurs aident à les distinguer, et on sait où est chacun, puisqu’il reste là où on l’a collé.
+Les pense-bêtes sont un moyen rapide de se mettre quelque chose sous les yeux, et ils sont remarquablement bien conçus. Les couleurs aident à les distinguer, et on sait où est chacun, puisqu’il reste là où on l’a collé.
 
 RAMnotes fonctionne de la même façon. Gardez l’arrière-plan par défaut ou prenez l’une des six teintes claires, et vous saurez quelle note est laquelle avant d’en avoir lu un mot. Le projet A peut être en vert, par exemple, et vos notes de cours en bleu.
 
@@ -71,7 +71,7 @@ Au premier lancement, vous choisissez un dossier par défaut, et vous pourrez en
 
 Mais l’endroit où je préfère mettre une note, c’est dans un projet d’IA[^6].
 
-On parle beaucoup de la méthode d’Andrej Karpathy pour gérer ses connaissances personnelles[^7], et d’autres systèmes du même genre où l’IA s’occupe de vos notes. Ça marche bien avec Obsidian et d’autres outils faits pour contenir 10 000 notes et en dessiner un joli graphe.
+On parle beaucoup de la méthode d’Andrej Karpathy pour gérer ses connaissances personnelles[^7], et d’autres systèmes du même genre où l’IA s’occupe de vos notes. Ça marche bien avec Obsidian et d’autres outils faits pour contenir 10 000 notes et en dessiner un joli graphe.
 
 Ce qui m’agace avec tous ces outils, c’est la difficulté à faire une petite chose, comme noter une idée ou mettre un lien de côté.
 
@@ -80,17 +80,17 @@ Avec RAMnotes, ça se passe comme ça :
 <ol data-steps>
 <li>Gardez la note dans le dossier de votre projet.</li>
 <li>Lancez ou planifiez une tâche qui lit la note et ajoute ce qui compte à votre base de connaissances.</li>
-<li>Laissez l’IA mettre la note à jour quand elle a fini : effacer le texte, y déposer un compte rendu, ou ce que vous lui avez demandé.</li>
+<li>Laissez l’IA mettre la note à jour quand elle a fini : effacer le texte, y déposer un compte rendu ou ce que vous lui avez demandé.</li>
 <li>La prochaine fois que vous ouvrez RAMnotes, les changements sont déjà là.</li>
 </ol>
 
-La RAM offre aux programmes de votre ordinateur un stockage rapide, à court terme. RAMnotes fait la même chose pour votre tête. C’est une mémoire tampon pour vos pensées[^8].
+La RAM donne aux programmes de votre ordinateur un stockage rapide, à court terme. RAMnotes fait la même chose pour votre tête. C’est une mémoire tampon pour vos pensées[^8].
 
 Si vous voulez voir ce que vaut RAMnotes à côté d’autres apps, j’ai écrit [Quelle app de notes pour quel usage ? 12 apps Mac comparées](/articles/mac-note-taking-apps).
 
 [^1]: C’est désactivé par défaut. Activez « Lancer à l’ouverture de session » dans les Réglages. Je vous le conseille, ça simplifie la vie.
 
-[^2]: C’est le raccourci par défaut, et vous pouvez le changer dans les Réglages. Pourquoi Contrôle (⌃) et pas Commande (⌘) ? Il y a longtemps, j’ai transformé ma touche Verrouillage majuscule en touche Contrôle, et c’est tellement pratique ! Je ne comprends pas pourquoi ce n’est pas comme ça par défaut. Franchement, qui se sert encore de Verrouillage majuscule ? Ça se change dans Réglages Système. Ne me remerciez pas.
+[^2]: C’est le raccourci par défaut, et vous pouvez le changer dans les Réglages. Pourquoi Contrôle (⌃) et pas Commande (⌘) ? Il y a longtemps, j’ai transformé ma touche Verrouillage majuscule en touche Contrôle, et c’est tellement pratique ! Je ne comprends pas pourquoi ce n’est pas comme ça par défaut. Franchement, qui se sert encore de Verrouillage majuscule ? Ça se change dans Réglages Système. De rien.
 
 [^3]: La barre des menus est la fine bande en haut de l’écran, avec les menus des apps et les commandes. Le geste de défilement est désactivé par défaut. Activez-le dans Réglages → Fenêtres.
 
@@ -102,4 +102,4 @@ Si vous voulez voir ce que vaut RAMnotes à côté d’autres apps, j’ai écri
 
 [^7]: [gist.github.com/karpathy](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
 
-[^8]: J’avais aussi pensé appeler l’app « BufferNotes », de l’anglais buffer, la mémoire tampon. Mais la RAM est chère et précieuse ces temps-ci, alors autant en avoir un peu plus. Et puis, en anglais, ram veut aussi dire bélier : un mouton, mais du genre à foncer dans le tas. 🐏
+[^8]: J’avais aussi pensé à appeler l’app « BufferNotes », de l’anglais buffer, la mémoire tampon. Mais la RAM est chère et précieuse ces temps-ci, alors autant en avoir un peu plus. Et puis, en anglais, ram veut aussi dire bélier : un mouton, mais du genre à foncer dans le tas. 🐏

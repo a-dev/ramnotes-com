@@ -12,7 +12,7 @@ RAMnotes bewahrt Ihre Notizen in einem Ordner auf, den Sie auswählen. Diese Sei
 
 RAMnotes sendet weder Ihre Notizen noch deren Metadaten an einen RAMnotes-Server. Ihre Notizen sind gewöhnliche UTF-8-Dateien mit der Endung `.md` oder `.txt` in dem Ordner, den Sie auswählen. Liegt dieser Ordner in iCloud Drive, bestimmt Apple nach den eigenen Bedingungen über Speicherung und Zugriff. Hintergrundtönungen, Fensterpositionen und andere Einstellungen speichert die App lokal auf Ihrem Mac.
 
-Die App enthält keine Werbung, keine Tracker und keine Analysedienste.
+Die App enthält keine Werbung, Tracker oder Analysedienste.
 
 Die Version von GitHub stellt nur dann eine Verbindung zum Internet her, wenn sie nach Updates sucht oder sie lädt. Die Updates liegen bei GitHub. Die automatische Suche können Sie unter **Einstellungen → Über** ausschalten. Die Version aus dem App Store stellt keine Verbindung zum Internet her.
 
@@ -26,7 +26,7 @@ Cloudflare hostet diese Website und kann technische Informationen zu Anfragen ve
 
 Wenn Sie eine Supportanfrage senden, übermittelt das Formular den Namen und die E-Mail-Adresse, die Sie angeben, das gewählte Thema, gegebenenfalls die Version der App oder von macOS, die Sie eintragen, und Ihre Nachricht an Web3Forms, damit der Betreiber der Website die Anfrage erhalten und beantworten kann. Bitte geben Sie keine Passwörter, Zahlungsdaten oder Inhalte Ihrer Notizen an, es sei denn, sie sind nötig, um das Problem zu erklären.
 
-Web3Forms verarbeitet die Anfrage und kann sie gemäß den Einstellungen des Dienstes aufbewahren. Laut der [Datenschutzrichtlinie von Web3Forms](https://web3forms.com/privacy) werden Einsendungen standardmäßig höchstens drei Jahre aufbewahrt und können je nach Konfiguration des Dienstes auch früher gelöscht werden. In dieser Richtlinie beschreibt Web3Forms auch die Anbieter seiner Infrastruktur.
+Web3Forms verarbeitet die Anfrage und kann sie gemäß den Einstellungen des Dienstes aufbewahren. Laut der [Datenschutzrichtlinie von Web3Forms](https://web3forms.com/privacy) werden übermittelte Anfragen standardmäßig höchstens drei Jahre aufbewahrt und können je nach Konfiguration des Dienstes auch früher gelöscht werden. In dieser Richtlinie beschreibt Web3Forms auch die Anbieter seiner Infrastruktur.
 
 ## Kinder
 

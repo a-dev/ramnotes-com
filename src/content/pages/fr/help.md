@@ -1,6 +1,6 @@
 ---
 title: Aide
-description: Afficher, écrire, retrouver, teinter et ranger vos notes dans RAMnotes, et que faire quand une note ne s’enregistre pas.
+description: Comment afficher, écrire, retrouver, teinter et ranger vos notes dans RAMnotes, et que faire quand une note ne s’enregistre pas.
 updated: 2026-12-23
 ---
 
@@ -45,7 +45,7 @@ Vos notes se masquent après trois minutes passées dans une autre app. Pour cha
 RAMnotes a une icône dans le Dock et une autre dans la barre des menus (version 1.3.0 ou ultérieure).
 
 - Cliquez sur l’icône du Dock pour afficher vos notes.
-- Cliquez sur l’icône de la barre des menus pour ouvrir un menu. Il permet de créer une note, d’afficher vos notes ou la liste des notes, d’ouvrir les Réglages et de quitter RAMnotes.
+- Cliquez sur l’icône de la barre des menus pour ouvrir un menu. Utilisez-le pour créer une note, afficher vos notes ou la liste des notes, ouvrir les Réglages ou quitter RAMnotes.
 
 Pour masquer une icône, ouvrez **Réglages → Général** et décochez **Afficher l’icône dans le Dock** ou **Afficher l’icône dans la barre des menus**. Vous pouvez masquer les deux. Vos raccourcis continuent de fonctionner. Vous pouvez aussi rouvrir RAMnotes pour afficher vos notes.
 
@@ -63,7 +63,7 @@ Faites défiler de nouveau pour masquer vos notes. Le geste fonctionne avec un t
 
 RAMnotes affiche exactement le texte que vous tapez. Dans une note Markdown, vous voyez le `#` devant un titre et les astérisques autour de `**bold**`. Pour voir le texte mis en forme, ouvrez le même fichier dans un lecteur Markdown.
 
-Les commandes d’orthographe, de grammaire et de Services de macOS fonctionnent dans RAMnotes.
+Les commandes d’orthographe, de grammaire et du menu Services de macOS fonctionnent dans RAMnotes.
 
 Chaque note a sa propre taille de texte. Appuyez sur <kbd>⌘+</kbd> pour agrandir le texte et sur <kbd>⌘−</kbd> pour le réduire. Appuyez sur <kbd>⌘0</kbd> pour revenir à la taille par défaut. RAMnotes conserve la taille du texte sur ce Mac et ne modifie pas le fichier.
 
