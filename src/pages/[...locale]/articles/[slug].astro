@@ -16,9 +16,14 @@ export async function getStaticPaths() {
   });
 }
 const { entry } = Astro.props;
+const { slug } = Astro.params;
 const { Content, headings } = await render(entry);
 ---
 
-<ArticlePage {...entry.data} headings={headings.filter((heading) => heading.depth === 2)}>
+<ArticlePage
+  {...entry.data}
+  image={`/og/${slug}.jpg`}
+  headings={headings.filter((heading) => heading.depth === 2)}
+>
   <Content />
 </ArticlePage>

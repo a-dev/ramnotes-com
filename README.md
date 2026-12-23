@@ -81,6 +81,10 @@ Arabic pages are right-to-left. Use logical CSS properties, such as `margin-inli
 
 The privacy page uses `{{publisherName}}` and `{{contactEmail}}`. A remark plugin replaces them with values from `site.config.ts`.
 
+An article has two dates: `published`, which never changes, and `updated`. Change `updated` only when the text changes in a way that matters to readers. The sitemap and the structured data use these dates.
+
+Each article needs a social image at `public/og/<slug>.jpg`, 1200×630. All translations use the same image, so do not put a headline on it. Other pages use `public/og.jpg` and `public/twitter.jpg`.
+
 A page or article with `draft: true` shows a notice, gets `noindex`, and is not in the sitemap. The sitemap also leaves out `/support/thanks` and `/404`.
 
 ## Markdown for AI agents
@@ -120,6 +124,8 @@ Deployment requires the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` GitHu
 Cloudflare Workers Builds can also provide branch previews when connected to the repository. Its build environment supplies `WORKERS_CI_BRANCH`.
 
 `wrangler.jsonc` serves HTML without a trailing slash, uses the custom 404 page, runs the Worker in `worker/` first, and turns on Workers Logs. `public/_headers` sets the security headers and long caching for `/_astro/*`; the build appends the Markdown `Link` headers.
+
+`public/_redirects` has the redirects for old URLs. The dev server ignores this file, so test it with `bun run preview`.
 
 A Cloudflare Redirect Rule sends `www.ramnotes.com` to `ramnotes.com` with a 301 status.
 

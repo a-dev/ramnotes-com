@@ -8,14 +8,32 @@ interface Props {
   headline?: string;
   description: string;
   updated: Date;
+  /** Only articles have it. Help does not. */
+  published?: Date;
+  image?: string;
   draft?: boolean;
   headings: MarkdownHeading[];
 }
-const { title, headline, description, updated, draft, headings } = Astro.props;
+const {
+  title,
+  headline = title,
+  description,
+  updated,
+  published,
+  image,
+  draft,
+  headings,
+} = Astro.props;
 const { t, formatDate } = getI18n(Astro.currentLocale);
 ---
 
-<BaseLayout title={title} description={description} noindex={draft}>
+<BaseLayout
+  title={title}
+  description={description}
+  noindex={draft}
+  image={image}
+  article={published && { headline, published, updated }}
+>
   <div class={styles.layout}>
     <nav aria-labelledby="article-index-title" class={styles.index} data-article-index>
       <p id="article-index-title" class={styles.indexTitle}>
@@ -33,7 +51,7 @@ const { t, formatDate } = getI18n(Astro.currentLocale);
     </nav>
     <article class={styles.article}>
       <header class={styles.header}>
-        <h1 class={styles.title}>{headline ?? title}</h1>
+        <h1 class={styles.title}>{headline}</h1>
         <p class={styles.meta}>
           <time datetime={updated.toISOString().slice(0, 10)}>{formatDate(updated)}</time>
         </p>

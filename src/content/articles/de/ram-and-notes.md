@@ -2,6 +2,7 @@
 title: Warum ich RAMnotes gebaut habe, eine Notiz-App für den Mac
 headline: "RAM und Notizen: Warum ich eine Mac-App für Notizen auf Zeit gebaut habe"
 description: Warum ich RAMnotes gebaut habe, eine kleine, schnelle Mac-App für kurzlebige Notizen, und wie ich sie in meinen KI-Projekten benutze.
+published: 2026-11-11
 updated: 2026-12-23
 ---
 

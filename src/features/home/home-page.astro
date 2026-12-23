@@ -8,12 +8,29 @@ import Faq from "./faq.astro";
 import ArticleCard from "./article-card.astro";
 import { getI18n } from "../../i18n";
 import { localeCodes, locales, localizePath } from "../../i18n/locales";
+import JsonLd from "../../shared/ui/json-ld.astro";
+import { site } from "../../site.config";
 import styles from "./home-page.module.css";
 
 const { locale, t, href } = getI18n(Astro.currentLocale);
 ---
 
 <BaseLayout title={t.home.title} description={t.home.description}>
+  <JsonLd
+    data={{
+      "@type": "SoftwareApplication",
+      name: site.name,
+      description: t.home.description,
+      url: new URL(href("/"), site.url).href,
+      image: new URL("/icon-512.png", site.url).href,
+      operatingSystem: "macOS",
+      applicationCategory: "UtilitiesApplication",
+      downloadUrl: site.releasesUrl,
+      sameAs: site.githubUrl,
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+      author: { "@type": "Person", name: site.publisherName, url: site.publisherUrl },
+    }}
+  />
   <div class:list={[styles.split, styles.section]}>
     <div>
       <section class:list={[styles.hero, styles.section]}>

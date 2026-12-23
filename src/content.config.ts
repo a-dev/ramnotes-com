@@ -31,6 +31,6 @@ const pages = defineCollection({
 });
 const articles = defineCollection({
   loader: glob({ pattern: "*/*.md", base: "./src/content/articles" }),
-  schema,
+  schema: schema.extend({ published: z.coerce.date() }),
 });
 export const collections = { pages, articles };

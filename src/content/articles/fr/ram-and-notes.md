@@ -2,6 +2,7 @@
 title: Pourquoi j’ai créé RAMnotes, une app de notes rapides sur Mac
 headline: La RAM et les notes, ou pourquoi j’ai créé une app de notes à court terme pour Mac
 description: Pourquoi j’ai créé RAMnotes, une petite app Mac rapide pour les notes à court terme, et comment je l’utilise avec mes projets d’IA.
+published: 2026-11-11
 updated: 2026-12-23
 ---
 

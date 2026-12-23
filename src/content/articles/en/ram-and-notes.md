@@ -2,6 +2,7 @@
 title: Why I built RAMnotes, a quick notes app for Mac
 headline: RAM and notes, or why I built a short-term notes app for Mac
 description: Why I built RAMnotes, a small and fast Mac app for short-term notes, and how I use it with my AI projects.
+published: 2026-11-11
 updated: 2026-12-23
 ---
 

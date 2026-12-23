@@ -2,6 +2,7 @@
 title: Mac用のメモアプリ「RAMnotes」を作った理由
 headline: RAMとメモ。Mac用の短期メモアプリを作った理由
 description: 小さくて速い、短期メモのためのMacアプリ「RAMnotes」。作った理由と、AIプロジェクトでの使い方を開発者が書きました。
+published: 2026-11-11
 updated: 2026-12-23
 ---
 

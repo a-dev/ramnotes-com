@@ -135,7 +135,7 @@ function checkContent(locale: Locale, folder: string, file: string) {
   const same = (what: string, read: (text: string) => string[]) =>
     compareSame(where, what, read(source), read(target));
 
-  same("date", (text) => all(text, /^updated: .*$/gm));
+  same("dates", (text) => all(text, /^(?:published|updated): .*$/gm));
   same("headings", headings);
   same("links", (text) => all(text, /\]\(([^)]+)\)/g));
   same("tags", structure);

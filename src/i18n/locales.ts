@@ -1,13 +1,13 @@
-/** Every site language. The key is the URL segment, the content folder, and the `hreflang` value. */
+/** Every site language. The key is the URL segment, the content folder, and the `hreflang` value. `og` is the Open Graph locale. */
 export const locales = {
-  en: { name: "English", lang: "en", dir: "ltr" },
-  es: { name: "Español", lang: "es", dir: "ltr" },
-  ar: { name: "العربية", lang: "ar", dir: "rtl" },
-  pt: { name: "Português", lang: "pt-BR", dir: "ltr" },
-  ja: { name: "日本語", lang: "ja", dir: "ltr" },
-  de: { name: "Deutsch", lang: "de", dir: "ltr" },
-  "zh-hans": { name: "简体中文", lang: "zh-Hans", dir: "ltr" },
-  fr: { name: "Français", lang: "fr", dir: "ltr" },
+  en: { name: "English", lang: "en", og: "en_US", dir: "ltr" },
+  es: { name: "Español", lang: "es", og: "es_ES", dir: "ltr" },
+  ar: { name: "العربية", lang: "ar", og: "ar_AR", dir: "rtl" },
+  pt: { name: "Português", lang: "pt-BR", og: "pt_BR", dir: "ltr" },
+  ja: { name: "日本語", lang: "ja", og: "ja_JP", dir: "ltr" },
+  de: { name: "Deutsch", lang: "de", og: "de_DE", dir: "ltr" },
+  "zh-hans": { name: "简体中文", lang: "zh-Hans", og: "zh_CN", dir: "ltr" },
+  fr: { name: "Français", lang: "fr", og: "fr_FR", dir: "ltr" },
 } as const;
 
 export type Locale = keyof typeof locales;

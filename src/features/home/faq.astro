@@ -1,12 +1,12 @@
 ---
 import { getI18n } from "../../i18n";
+import JsonLd from "../../shared/ui/json-ld.astro";
 import styles from "./faq.module.css";
 
 const { t, html } = getI18n(Astro.currentLocale);
 const faqs = t.faq.items.map(({ question, answer }) => ({ question, answer: html(answer) }));
 
 const faqData = {
-  "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: faqs.map(({ question, answer }) => ({
     "@type": "Question",
@@ -15,8 +15,6 @@ const faqData = {
     acceptedAnswer: { "@type": "Answer", text: answer.replaceAll(/<\/?kbd>/g, "") },
   })),
 };
-
-const faqJson = JSON.stringify(faqData).replaceAll("<", "\\u003c");
 ---
 
 <div class={styles.list}>
@@ -28,4 +26,4 @@ const faqJson = JSON.stringify(faqData).replaceAll("<", "\\u003c");
   ))}
 </div>
 <p class={styles.more} set:html={html(t.faq.more)} />
-<script is:inline type="application/ld+json" set:html={faqJson} />
+<JsonLd data={faqData} />

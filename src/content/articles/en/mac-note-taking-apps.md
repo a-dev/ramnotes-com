@@ -2,6 +2,7 @@
 title: "Quick notes apps for Mac: 12 picks compared"
 headline: "Which notes app for which job? 12 Mac apps compared"
 description: Compare RAMnotes, Apple Notes, Stickies, Obsidian, Notion, and seven more Mac notes apps by price, storage, sync, and what each one does best.
+published: 2026-11-19
 updated: 2026-12-23
 ---
 

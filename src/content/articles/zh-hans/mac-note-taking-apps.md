@@ -2,6 +2,7 @@
 title: "Mac笔记软件推荐：12款快速笔记应用对比"
 headline: "什么场景用哪款笔记应用？12款Mac应用对比"
 description: 对比RAMnotes、备忘录、便笺、Obsidian、Notion等12款Mac笔记应用的价格、存储位置和同步方式，看看每款最擅长什么。
+published: 2026-11-19
 updated: 2026-12-23
 ---
 

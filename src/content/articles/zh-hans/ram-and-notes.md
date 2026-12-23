@@ -2,6 +2,7 @@
 title: 我为什么做RAMnotes：一款Mac快速笔记应用
 headline: 内存与笔记：我为什么给Mac做了一款短期笔记应用
 description: 我为什么做RAMnotes这款小巧、快速的Mac短期笔记应用，又怎么把它用在自己的AI项目里。
+published: 2026-11-11
 updated: 2026-12-23
 ---
 

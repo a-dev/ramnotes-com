@@ -2,6 +2,7 @@
 title: "Notes rapides sur Mac : 12 apps comparées"
 headline: "Quelle app de notes pour quel usage ? 12 apps Mac comparées"
 description: "RAMnotes, Notes d’Apple, Aide-mémoire, Obsidian, Notion et sept autres apps de notes pour Mac : prix, stockage, synchronisation et point fort de chacune."
+published: 2026-11-19
 updated: 2026-12-23
 ---
 

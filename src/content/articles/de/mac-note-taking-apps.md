@@ -2,6 +2,7 @@
 title: "Notiz-Apps für den Mac: 12 Apps im Vergleich"
 headline: "Welche Notiz-App wofür? 12 Mac-Apps im Vergleich"
 description: "RAMnotes, Apple Notizen, Notizzettel, Obsidian, Notion und sieben weitere Notiz-Apps für den Mac im Vergleich: Preis, Speicherort, Sync und Stärken."
+published: 2026-11-19
 updated: 2026-12-23
 ---
 

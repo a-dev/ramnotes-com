@@ -15,12 +15,20 @@ import { rehypeExternalLinks } from "./src/lib/rehype-external-links.ts";
 import { rehypeLocalizeLinks } from "./src/lib/rehype-localize-links.ts";
 import markdownPages from "./scripts/markdown-pages.mjs";
 
+/** @param {string} url The Markdown source of a page, or "" for a page without one. */
+function readContent(url) {
+  const { locale, path } = parsePath(new URL(url).pathname);
+  const [, page, article] = path.split("/");
+  const source = article ? `${page}/${locale}/${article}.md` : `pages/${locale}/${page}.md`;
+  const file = new URL(`./src/content/${source}`, import.meta.url);
+  return existsSync(file) ? readFileSync(file, "utf8") : "";
+}
+
 export default defineConfig({
   site: site.url,
   trailingSlash: "never",
   build: { format: "file" },
   i18n: { defaultLocale, locales: localeCodes, routing: { prefixDefaultLocale: false } },
-  redirects: { "/article": "/articles/ram-and-notes" },
   markdown: {
     processor: unified({
       remarkPlugins: [
@@ -72,13 +80,13 @@ export default defineConfig({
         locales: Object.fromEntries(localeCodes.map((locale) => [locale, locale])),
       },
       filter: (url) => {
-        const { locale, path } = parsePath(new URL(url).pathname);
-        if (["/support/thanks", "/404"].includes(path)) return false;
-        const [, page, article] = path.split("/");
-        const source = article ? `${page}/${locale}/${article}.md` : `pages/${locale}/${page}.md`;
-        const file = new URL(`./src/content/${source}`, import.meta.url);
-        const content = existsSync(file) ? readFileSync(file, "utf8") : "";
-        return !/^draft:\s*true\s*$/m.test(content);
+        if (["/support/thanks", "/404"].includes(parsePath(new URL(url).pathname).path))
+          return false;
+        return !/^draft:\s*true\s*$/m.test(readContent(url));
+      },
+      serialize: (item) => {
+        const lastmod = /^updated:\s*(\S+)\s*$/m.exec(readContent(item.url))?.[1];
+        return lastmod ? { ...item, lastmod } : item;
       },
     }),
     markdownPages({ name: site.name, description: site.summary }),

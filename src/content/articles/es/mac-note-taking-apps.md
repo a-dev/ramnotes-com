@@ -2,6 +2,7 @@
 title: "12 apps de notas rápidas para Mac: comparativa"
 headline: "¿Qué app de notas para cada cosa? Comparativa de 12 apps para Mac"
 description: "RAMnotes, Notas de Apple, Notas Adhesivas, Obsidian, Notion y otras siete apps de notas para Mac: precio, almacenamiento, sincronización y puntos fuertes."
+published: 2026-11-19
 updated: 2026-12-23
 ---
 

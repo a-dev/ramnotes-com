@@ -5,6 +5,7 @@ export const site = {
     "RAMnotes is an open-source macOS app for short-term notes. One shortcut shows or hides all your notes, and each note is a Markdown or text file in a folder you choose.",
   contactEmail: "support@ramnotes.com",
   publisherName: "a-dev",
+  publisherUrl: "https://github.com/a-dev",
   appStoreUrl: "",
   githubRepo: "a-dev/ramnotes",
   githubUrl: "https://github.com/a-dev/ramnotes",

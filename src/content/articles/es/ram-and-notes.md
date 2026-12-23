@@ -2,6 +2,7 @@
 title: Por qué hice RAMnotes, una app de notas rápidas para Mac
 headline: RAM y notas, o por qué hice una app de notas a corto plazo para Mac
 description: Por qué hice RAMnotes, una app para Mac pequeña y rápida para notas a corto plazo, y cómo la uso con mis proyectos de IA.
+published: 2026-11-11
 updated: 2026-12-23
 ---
 

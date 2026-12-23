@@ -2,6 +2,7 @@
 title: Macのメモアプリ12選を比較。すばやく書けるのは？
 headline: どの用途にどのメモアプリ？ Mac用12本を比較
 description: RAMnotes、Appleの「メモ」、スティッキーズ、Obsidian、Notionなど、Macで使えるメモアプリ12本を、価格、保存場所、同期、得意な用途で比較します。
+published: 2026-11-19
 updated: 2026-12-23
 ---
 
