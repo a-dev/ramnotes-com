@@ -30,7 +30,7 @@ export const notes = [
   },
   {
     id: "bookkeeping",
-    text: "The tedious part of maintaining a knowledge base is not the reading or the thinking — it's the bookkeeping.",
+    text: "The tedious part of maintaining a knowledge base is the bookkeeping, not the reading or the thinking.",
     when: "Yesterday at 11:18 AM",
     updated: 1,
     created: 3,

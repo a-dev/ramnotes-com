@@ -4,7 +4,7 @@ description: How to show, write, find, tint, and keep your notes in RAMnotes, an
 updated: 2026-12-23
 ---
 
-RAMnotes keeps short notes as Markdown (`.md`) or text (`.txt`) files in a folder that you choose. Press one shortcut to show your notes. Press it again to hide them.
+RAMnotes keeps short notes as Markdown (`.md`) or text (`.txt`) files in a folder you choose. Press one shortcut to show your notes. Press it again to hide them.
 
 ## Get started
 
@@ -28,7 +28,7 @@ To see all commands, press <kbd>⇧⌘?</kbd> in any RAMnotes window.
 
 Press <kbd>⌃\\</kbd> (Control and Backslash) in any app to show your open notes. Press it again to hide them. A hidden note stays open, and its file does not change.
 
-When your notes appear, you can type immediately in the note that you used last. If no notes are open, RAMnotes shows the note list.
+When your notes appear, you can type immediately in the note you used last. If no notes are open, RAMnotes shows the note list.
 
 To show your notes and the note list together, press <kbd>⌃⌘\\</kbd>.
 
@@ -61,7 +61,7 @@ Scroll again to hide your notes. The gesture works with a trackpad or a mouse wi
 
 ## Write a note
 
-RAMnotes shows the exact text that you type. In a Markdown note, you see the `#` before a heading and the asterisks around `**bold**`. To see the formatted text, open the same file in a Markdown viewer.
+RAMnotes shows the exact text you type. In a Markdown note, you see the `#` before a heading and the asterisks around `**bold**`. To see the formatted text, open the same file in a Markdown viewer.
 
 The macOS spelling, grammar, and Services commands work in RAMnotes.
 
@@ -76,7 +76,7 @@ RAMnotes finds web links and mail links in your text. To open a link:
 
 You can also put the cursor on a link and press <kbd>⌥⌘Return</kbd>.
 
-When you paste or drop formatted text, RAMnotes keeps the words and the links, but not the formatting. For example, a link on the words “release notes” becomes `[release notes](https://example.com)`. This is the same in Markdown notes and text notes.
+When you paste or drop formatted text, RAMnotes keeps the words and links, not the formatting. For example, a link on the words "release notes" becomes `[release notes](https://example.com)`. This works the same in Markdown and text notes.
 
 RAMnotes reads your clipboard only when you paste.
 
@@ -94,10 +94,10 @@ Press <kbd>⌘W</kbd> or click the close button. RAMnotes saves your last edits 
 How the search works:
 
 - RAMnotes searches filenames and note text.
-- Capital letters and small letters give the same results.
+- Uppercase and lowercase letters match the same notes.
 - If you type two or more words, RAMnotes finds only the notes that contain all of them.
-- Each result shows a short part of the matching text.
-- The notes that you edited most recently are first. If the search field is empty, the list shows all notes.
+- Each result shows a snippet of the matching text.
+- The most recently edited notes appear first. If the search field is empty, the list shows all notes.
 
 To search in the open note, press <kbd>⌘F</kbd>.
 
@@ -122,7 +122,7 @@ To use a different folder:
 3. To move your notes, keep **Move existing notes to the new location** selected. To leave them in the old folder, clear it.
 4. If macOS asks, give RAMnotes access to the folder.
 
-RAMnotes does not move the notes that you added from other folders.
+RAMnotes does not move notes you added from other folders.
 
 RAMnotes reads the `.md` and `.txt` files directly in the default folder. It does not read subfolders. A note file can be 20 MB at most.
 
@@ -169,7 +169,7 @@ To save a copy of a note from another folder, click the folder name below the no
 
 ### Use another Mac
 
-On the new Mac, choose your existing notes folder in the welcome window. The permission to use a folder applies to one Mac only. For this reason, you must choose the folder on each Mac.
+On the new Mac, choose your existing notes folder in the welcome window. Folder permissions apply to one Mac only, so you need to choose the folder on each Mac.
 
 ## Delete a note
 
@@ -180,7 +180,7 @@ To get the note back, open the Trash in Finder. Control-click the file and choos
 
 ## If a note does not save
 
-If RAMnotes cannot save a note, the note window shows a warning. **Do not close the window.** Then do one of these steps:
+If RAMnotes cannot save a note, the note window shows a warning. **Do not close the window.** Try one of these:
 
 - Click **Export** to save the text to a different file.
 - Use one of the other buttons in the warning, for example **Save a Copy…**, **Locate File…**, or **Restore File Access…**. RAMnotes shows only the buttons that can help with this note.
@@ -191,7 +191,7 @@ If some unsaved text no longer belongs to a note, the bottom of the note list sh
 
 ### When the file changes outside RAMnotes
 
-Another app can change or delete a file while your edits are not saved. If this occurs, RAMnotes keeps your text as a separate recovery note. To open the two notes, use **Open Original** and **Open Recovery** in the note window. Read both notes before you delete one of them.
+Another app can change or delete a file while your edits are unsaved. If that happens, RAMnotes saves your text as a separate recovery note. To open both notes, use **Open Original** and **Open Recovery** in the note window. Read both before you delete one.
 
 If iCloud Drive or a disk is not available, wait until it is available. Then open the note again.
 

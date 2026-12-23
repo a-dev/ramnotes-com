@@ -5,7 +5,7 @@ description: Compare RAMnotes, Apple Notes, Stickies, Obsidian, Notion, and seve
 updated: 2026-12-23
 ---
 
-Most notes apps would like to be the only one you ever need. In practice, many of us end up with two. One is a notebook for the things we want to keep, and the other is a quick spot for the thought that only has to survive until lunch. Apple Notes is a lovely notebook if you use a Mac and an iPhone. For the quick spot, even the Stickies app that came with your Mac can do the job.
+Most notes apps want to be the only one you ever need. In practice, many of us end up with two: a notebook for things worth keeping, and a quick spot for a thought that only needs to survive until lunch. Apple Notes is a great notebook on Mac and iPhone. For the quick spot, even the built-in Stickies app can do the job.
 
 I built RAMnotes for that quick spot, so I have a favorite on this list, and I'll try to be fair about it. Below are eleven other apps I'd happily recommend to a friend, with what each one is good at and what it does that RAMnotes never will.
 
@@ -18,7 +18,7 @@ If you want a notebook that follows you to your iPhone, start with Apple Notes. 
 
 ## Pick by the job
 
-Do you already know what you need? Pick a card, and it takes you to the longer description below.
+Already know what you need? Pick a card to jump to its details.
 
 <div data-cards>
 <a data-card data-tone="blue" href="#ramnotes"><span>A few notes one shortcut away, saved as text files</span> <strong>RAMnotes</strong></a>
@@ -37,7 +37,7 @@ Do you already know what you need? Pick a card, and it takes you to the longer d
 
 ## The apps at a glance
 
-Prices are in US dollars and change from time to time, so take a quick look at the developer's site before you buy. The storage column shows where you normally work with a note, even if the app can export a copy.
+Prices are in US dollars and can change, so check the developer's site before buying. The storage column shows where your notes actually live, even if the app can export a copy.
 
 | App                             | Good for                              | Where notes live                             | Mac price                           |
 | ------------------------------- | ------------------------------------- | -------------------------------------------- | ----------------------------------- |
@@ -54,7 +54,7 @@ Prices are in US dollars and change from time to time, so take a quick look at t
 | [Simplenote](#simplenote)       | Plain text across operating systems   | Notes synced through your account            | Free                                |
 | [FSNotes](#fsnotes)             | A searchable folder of Markdown files | Local files with optional folder sync        | Open source, paid App Store release |
 
-A quick note has to be easy to reach, so the second table shows how you get to a note and what you can do with the text afterward. "Not sure" means I couldn't confirm the detail from the developer.
+A quick note has to be easy to reach. This table shows how you open a note and what you can do with the text afterward. "Not sure" means I couldn't confirm it from the developer.
 
 | App           | Shortcut from any app | Stays above other windows          | Files you can open elsewhere | Account         |
 | ------------- | --------------------- | ---------------------------------- | ---------------------------- | --------------- |
@@ -75,9 +75,9 @@ A quick note has to be easy to reach, so the second table shows how you get to a
 
 ### RAMnotes
 
-Press Control + Backslash in any app and your notes appear, with the note you used last ready for typing. Press the same shortcut again, or <kbd>Esc</kbd>, and they politely step out of the way. Each note can have its own tint and text size, so the green one for Project A and the big one for today's call are easy to tell apart. If you'd like your notes to stay above other windows, turn on Keep note windows on top in the settings.
+Press Control + Backslash in any app and your notes appear, with the note you used last ready for typing. Press the same shortcut again, or <kbd>Esc</kbd>, and they get out of the way. Each note can have its own tint and text size, so the green one for Project A and the big one for today's call are easy to tell apart. If you'd like your notes to stay above other windows, turn on Keep note windows on top in Settings.
 
-Each note is a file, and you choose where it lives. Your release tasks can sit in the project folder while your shopping list stays in iCloud Drive, and any text editor or script with access to the folder can read and change the same file. New notes use Markdown by default. If you prefer `.txt`, choose it in Settings. You can open existing files in either format. RAMnotes works offline, needs no account, and runs on Apple Silicon Macs with macOS 27 or later.
+Each note is a file, and you choose where it lives. Your release tasks can sit in the project folder while your shopping list stays in iCloud Drive, and any text editor or script with access to the folder can read and edit the same file. New notes use Markdown by default (you can switch to `.txt` in Settings), and you can open existing files in either format. RAMnotes works offline, needs no account, and runs on Apple Silicon Macs with macOS 27 or later.
 
 <dl data-facts>
 <dt>Price</dt><dd>Free on GitHub, with a paid App Store version coming soon if you'd like to support development</dd>
@@ -88,9 +88,9 @@ Each note is a file, and you choose where it lives. Your release tasks can sit i
 
 ### Apple Notes
 
-Apple Notes is the notebook already waiting on your Mac, iPhone, and iPad. A recipe note can hold a photo, a checklist of ingredients, and a link to the page where you found it. With iCloud turned on, you can tick things off at the store or share the list with whoever is doing the shopping.
+Apple Notes is already waiting on your Mac, iPhone, and iPad. A recipe note can hold a photo, a checklist of ingredients, and a link to where you found it. With iCloud on, you can tick things off at the store or share the list with whoever is shopping.
 
-For quick capture, press Globe-Q and a Quick Note opens over whatever you're doing. All of those notes land in one Quick Notes folder, which feels tidy at first and gets crowded after a few busy weeks. RAMnotes is the better fit when a note belongs in a particular folder, right next to the project it's about.
+For quick capture, press Globe-Q to open a Quick Note over whatever you're doing. They all land in one Quick Notes folder, which feels tidy at first and gets crowded after a few busy weeks. RAMnotes is a better fit when a note belongs in a specific folder, right next to the project it's about.
 
 <dl data-facts>
 <dt>Price</dt><dd>Included with macOS</dd>
@@ -101,9 +101,9 @@ For quick capture, press Globe-Q and a Quick Note opens over whatever you're doi
 
 ### Stickies
 
-Stickies has been on the Mac since 1994, and it still lives in your Applications folder. Type a reminder, choose Float on Top from the Window menu, and the note stays visible while you work in another app. Colors and translucency help it stay readable without covering much of your screen.
+Stickies has been on the Mac since 1994, and it's still in your Applications folder. Type a reminder, choose Float on Top from the Window menu, and it stays visible while you work in another app. Colors and translucency keep it readable without covering much of your screen.
 
-For a phone number you need until the end of a call, Stickies may be all you need. RAMnotes keeps the sticky-note spirit and adds one shortcut that shows or hides every note at once. It also has a searchable note list, and each note is a separate text file.
+For a phone number you need until the end of a call, Stickies may be all you need. RAMnotes keeps that sticky-note feel and adds one shortcut to show or hide every note at once, a searchable note list, and a separate text file for each note.
 
 <dl data-facts>
 <dt>Price</dt><dd>Included with macOS</dd>
@@ -114,9 +114,9 @@ For a phone number you need until the end of a call, Stickies may be all you nee
 
 ### Raycast Notes
 
-If you already open apps with Raycast, give Raycast Notes a hotkey and you'll get a floating editor right above whatever you're working on. You can write Markdown, keep a checklist, and jump between notes without leaving the keyboard. Your notes stay together inside the launcher.
+If you already use Raycast, give Raycast Notes a hotkey for a floating editor right above whatever you're working on. You can write Markdown, keep a checklist, and jump between notes without leaving the keyboard. Your notes stay inside the launcher.
 
-Raycast is an easy choice if you like formatting and already have the launcher installed. RAMnotes makes more sense when a colleague or a script needs the file in a particular folder.
+Raycast is an easy pick if you like formatting and already have it installed. RAMnotes makes more sense when a teammate or a script needs the file in a specific folder.
 
 <dl data-facts>
 <dt>Price</dt><dd>Free tier, with paid Raycast plans</dd>
@@ -129,9 +129,9 @@ Raycast is an easy choice if you like formatting and already have the launcher i
 
 ### Tot
 
-Tot gives you seven colored dots, each with room for text, and nothing more. When all seven are full, you have to decide which one to clear, which is a gentle nudge if your scratchpads tend to turn into attics. The dots sync through iCloud, so a packing list you start on the Mac is waiting on your iPhone at the airport.
+Tot gives you seven colored dots, each with room for text, and nothing more. When all seven fill up, you have to clear one, which is a nice nudge if your scratchpads tend to turn into attics. The dots sync through iCloud, so a packing list you start on your Mac is waiting on your iPhone at the airport.
 
-Tot and RAMnotes are both made for a few short-lived notes. Tot keeps the whole set in one window and has an iPhone app. RAMnotes has no seven-note limit and lets you spread notes across separate windows.
+Tot and RAMnotes are both built for short-lived notes. Tot keeps all seven in one window and has an iPhone app. RAMnotes has no limit and lets you spread notes across separate windows.
 
 <dl data-facts>
 <dt>Price</dt><dd>Free to download, $19.99 for the full Mac app</dd>
@@ -142,9 +142,9 @@ Tot and RAMnotes are both made for a few short-lived notes. Tot keeps the whole 
 
 ### Antinote
 
-Antinote is especially good at scratch work with numbers. Press Option-A and type a calculation or a unit conversion, and the result stays right next to the figures, so later you can still see how you arrived at the total. You can pin a note to keep it, or let it expire on its own.
+Antinote is great for scratch work with numbers. Press Option-A and type a calculation or unit conversion; the result stays right next to the figures so you can still see how you got the total. You can pin a note to keep it, or let it expire on its own.
 
-Antinote stores its notes in a local database and can export them as text. If you often reach for a calculator halfway through a note, it's a delightful little tool. RAMnotes has the advantage when you want the text file in your folder from the first keystroke.
+Antinote stores notes in a local database and exports them as text. If you often reach for a calculator mid-note, it's a great little tool. RAMnotes has the edge when you want a text file in your folder from the first keystroke.
 
 <dl data-facts>
 <dt>Price</dt><dd>$5 once</dd>
@@ -155,9 +155,9 @@ Antinote stores its notes in a local database and can export them as text. If yo
 
 ### Drafts
 
-Drafts opens to a blank page, ready for text, on your iPhone or your Mac. The best part comes after you've typed. An action can turn a draft into an email or send it to another app, so you skip the usual round of copying and pasting.
+Drafts opens to a blank page on your iPhone or Mac, ready for text. The best part comes after you type: actions can turn a draft into an email or send it to another app, skipping the usual copy-and-paste routine.
 
-That makes Drafts a lovely inbox for text that belongs somewhere else. RAMnotes suits text you want to keep in view while you work, such as questions for a call or the commands you're about to run.
+That makes Drafts a great inbox for text headed somewhere else. RAMnotes suits text you want in view while you work, like questions for a call or commands you're about to run.
 
 <dl data-facts>
 <dt>Price</dt><dd>Free tier, optional Drafts Pro</dd>
@@ -170,9 +170,9 @@ That makes Drafts a lovely inbox for text that belongs somewhere else. RAMnotes 
 
 ### Bear
 
-Bear is a Markdown writing app for Apple devices, and it's a pleasant place to spend an afternoon. You can start with a paragraph and organize it later with nested tags, so a draft about growing herbs can sit under both gardening and cooking and you'll find it either way. Bear Pro adds iCloud sync across your devices.
+Bear is a Markdown writing app for Apple devices, and a pleasant place to spend an afternoon. You can start with a paragraph and organize it later with nested tags, so a draft about growing herbs can sit under both gardening and cooking. Bear Pro adds iCloud sync across your devices.
 
-Bear is a good home for notes you come back to over several sittings, or for browsing your writing by subject. For a few lines that only need to last until lunch, a floating RAMnotes window is probably quicker.
+Bear fits notes you return to over several sittings, or writing you browse by topic. For a few lines that only need to last until lunch, a floating RAMnotes window is quicker.
 
 <dl data-facts>
 <dt>Price</dt><dd>Free tier, Bear Pro for sync</dd>
@@ -183,9 +183,9 @@ Bear is a good home for notes you come back to over several sittings, or for bro
 
 ### Obsidian
 
-Obsidian keeps Markdown files in a folder it calls a vault. Link a meeting note to a decision, and months later you can follow that link to see what the team agreed on. Because the files are ordinary Markdown, you can also open them in any text editor.
+Obsidian keeps Markdown files in a folder it calls a vault. Link a meeting note to a decision, and months later you can follow that link to see what the team agreed on. Because the files are plain Markdown, any text editor can open them too.
 
-Obsidian and RAMnotes both leave you with the original files. Obsidian is the place for a large library where the links between notes are worth keeping, and RAMnotes is for a few independent notes, each in the folder where you'll use it. Plenty of people use both: they write in RAMnotes during the day and let a script or an AI task move what matters into the vault later.
+Obsidian and RAMnotes both leave you with real files. Obsidian is built for a large library where links between notes matter; RAMnotes is for a handful of independent notes, each sitting in the folder where you use it. Plenty of people use both, writing in RAMnotes during the day and letting a script or AI task move what matters into the vault later.
 
 <dl data-facts>
 <dt>Price</dt><dd>Free, with an optional paid Sync service</dd>
@@ -196,9 +196,9 @@ Obsidian and RAMnotes both leave you with the original files. Obsidian is the pl
 
 ### Notion
 
-Notion puts documents, databases, and wikis into one shared workspace. A project decision can live on the same page as the specification, where a teammate can find it, ask a question, or fix the wording.
+Notion puts docs, databases, and wikis in one shared workspace. A project decision can live on the same page as the spec, where a teammate can find it, ask a question, or fix the wording.
 
-Notion needs an account and keeps your pages on its servers, which is exactly what a team wants. For your own rough notes during a meeting, RAMnotes lets you write locally first and decide afterward which details deserve a place on the project page.
+Notion needs an account and stores pages on its servers, which is what a team wants. For rough meeting notes, RAMnotes lets you write locally first and move only what matters to the shared page.
 
 <dl data-facts>
 <dt>Price</dt><dd>Free plan, with paid plans for teams that need more</dd>
@@ -211,9 +211,9 @@ Notion needs an account and keeps your pages on its servers, which is exactly wh
 
 ### Simplenote
 
-Simplenote suits the list you write on a Mac and read on an Android phone or a Windows laptop. Sign in to the same account and the text syncs everywhere, including a web app. Tags help you find an older note without remembering its title.
+Simplenote is made for a list you write on a Mac and read on an Android phone or Windows laptop. Sign in to the same account and your text syncs everywhere, including the web. Tags help you find older notes without remembering their titles.
 
-Simplenote is the one to pick when reaching your notes from different operating systems matters most. RAMnotes is a Mac app, and you decide which files, if any, go into a synced folder.
+Pick Simplenote when reaching your notes across different operating systems matters most. RAMnotes is Mac-only, and you choose which files, if any, go into a synced folder.
 
 <dl data-facts>
 <dt>Price</dt><dd>Free</dd>
@@ -224,9 +224,9 @@ Simplenote is the one to pick when reaching your notes from different operating 
 
 ### FSNotes
 
-FSNotes is an open-source notes manager that works directly with Markdown and plain-text files. You can browse a folder of notes, search the text, and edit offline. Keep the folder in iCloud Drive and it shows up on your iPhone as well.
+FSNotes is an open-source notes manager built on Markdown and plain-text files. You can browse a folder of notes, search the text, and edit offline. Put the folder in iCloud Drive and it shows up on your iPhone too.
 
-FSNotes and RAMnotes both suit people who want to keep their own files, but you work with them differently. FSNotes gives you a library to browse in one main window, while RAMnotes gives you small windows you can arrange around the work in front of you.
+FSNotes and RAMnotes both let you keep your own files, just with different layouts. FSNotes gives you a library to browse in one main window; RAMnotes gives you small windows you can arrange around your work.
 
 <dl data-facts>
 <dt>Price</dt><dd>Open source, with a paid App Store release</dd>
@@ -252,7 +252,7 @@ I made RAMnotes, so here's my honest list of what it's good at and what it can't
 
 </div>
 <div data-note data-tone="red">
-<p data-label>When another app will serve you better</p>
+<p data-label>When another app is a better fit</p>
 
 - There's no iPhone or iPad app, though you can open the text files in the Files app.
 - The editor shows Markdown punctuation as you type. For a formatted preview, inline images, or clickable checkboxes, open the file in a Markdown editor.
@@ -314,7 +314,7 @@ Yes. Save a note in iCloud Drive, then open its text file in the Files app on yo
 <details data-faq>
 <summary>Is RAMnotes free?</summary>
 
-Yes. The Mac app is open source under the MIT license, and the [GitHub release](https://github.com/a-dev/ramnotes/releases) is free. A paid App Store version is coming soon. It will be the same app, so buying it is simply a way to say thanks. It runs on Apple Silicon Macs with macOS 27 or later.
+Yes. The Mac app is open source under the MIT license, and the [GitHub release](https://github.com/a-dev/ramnotes/releases) is free. A paid App Store version is coming soon. It's the same app, just a way to say thanks. It runs on Apple Silicon Macs with macOS 27 or later.
 
 </details>
 

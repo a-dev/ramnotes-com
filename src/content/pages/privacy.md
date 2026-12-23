@@ -10,9 +10,9 @@ RAMnotes keeps your notes in a folder you choose. This page describes the macOS 
 
 ## Information in the RAMnotes app
 
-RAMnotes does not send your note text or note metadata to RAMnotes servers. Your notes are ordinary UTF-8 `.md` or `.txt` files in the folder you choose. If that folder is in iCloud Drive, Apple controls its storage and access under Apple's terms. The app stores background tints, window positions, and other preferences locally on your Mac.
+RAMnotes does not send your notes or their metadata to any RAMnotes server. Your notes are ordinary UTF-8 `.md` or `.txt` files in the folder you choose. If that folder is in iCloud Drive, Apple controls its storage and access under Apple's terms. The app stores background tints, window positions, and other preferences locally on your Mac.
 
-The app has no advertising tracker and no analytics service.
+The app has no ads, trackers, or analytics.
 
 The version from GitHub connects to the internet only to check for updates and download them. GitHub hosts the updates. You can turn off automatic checks in **Settings → About**. The App Store version does not connect to the internet.
 

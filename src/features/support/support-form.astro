@@ -175,7 +175,7 @@ const configured = Boolean(site.web3FormsAccessKey);
           result.textContent =
             "Message sent. Thank you! I'll reply by email. Your text stays here in case you want a copy.";
         } else {
-          result.textContent = `Your message could not be sent, but your text is still here. Please try again or email ${site.contactEmail}.`;
+          result.textContent = `Couldn't send your message, but your text is still here. Try again or email ${site.contactEmail}.`;
         }
       } catch {
         result.textContent = `I couldn't confirm delivery, but your text is still here. Check your connection and try again, or email ${site.contactEmail}.`;
