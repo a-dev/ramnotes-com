@@ -1,0 +1,16 @@
+---
+import { getI18n, localePaths } from "@/i18n";
+import BaseLayout from "@/layouts/base-layout.astro";
+import NoteCard from "@/shared/ui/note-card.astro";
+
+export const getStaticPaths = localePaths;
+
+const { t, href } = getI18n(Astro.currentLocale);
+---
+
+<BaseLayout title={t.thanks.title} noindex>
+  <NoteCard tone="green" headingLevel={1} title={t.thanks.heading}>
+    <p>{t.thanks.text}</p>
+    <a href={href("/")}>{t.thanks.back}</a>
+  </NoteCard>
+</BaseLayout>

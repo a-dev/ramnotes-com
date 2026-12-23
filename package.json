@@ -5,8 +5,10 @@
   "scripts": {
     "astro": "astro",
     "build": "astro build",
-    "check": "bun run lint && bun run lint:css && bun run format:check && bun run check:astro && bun scripts/check-contrast.ts",
-    "check:astro": "astro sync && bunx --package=typescript@6.0.3 --package=@astrojs/check@0.9.12 astro-check --root .",
+    "check": "bun run lint && bun run lint:css && bun run format:check && bun run check:astro && bun run check:i18n && bun scripts/check-contrast.ts",
+    "check:astro": "bun run css:generate && astro sync && bunx --package=typescript@6.0.3 --package=@astrojs/check@0.9.12 astro-check --root .",
+    "check:i18n": "bun scripts/check-translations.ts",
+    "css:generate": "vite-css-modules --config vite.config.css-types.mjs",
     "deploy": "SITE_ENV=production astro build && wrangler deploy",
     "dev": "astro dev",
     "format": "oxfmt",

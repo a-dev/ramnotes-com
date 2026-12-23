@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-const pages = [
+import { localeCodes, localizePath } from "../../src/i18n/locales";
+
+const englishPages = [
   ["/", "/index.md"],
   ["/help", "/help.md"],
   ["/privacy", "/privacy.md"],
@@ -8,6 +10,13 @@ const pages = [
   ["/articles/ram-and-notes", "/articles/ram-and-notes.md"],
   ["/articles/mac-note-taking-apps", "/articles/mac-note-taking-apps.md"],
 ] as const;
+const pages = localeCodes.flatMap((locale) =>
+  englishPages.map(([path, markdown]) =>
+    locale === "en"
+      ? [path, markdown]
+      : [localizePath(locale, path), `${localizePath(locale, path)}.md`],
+  ),
+);
 
 for (const [path, markdown] of pages) {
   test(`${markdown} is Markdown that links back to ${path}`, async ({ request }) => {

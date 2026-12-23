@@ -2,8 +2,11 @@
 // into projects beside the checker scripts, so it must import nothing outside
 // this directory and node built-ins.
 
+import { realpathSync } from "node:fs";
 import { access, lstat, readdir, readFile, realpath } from "node:fs/promises";
 import path from "node:path";
+import process from "node:process";
+import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
 
 export const SKIPPED_DIRECTORIES = new Set([
@@ -13,6 +16,8 @@ export const SKIPPED_DIRECTORIES = new Set([
   "build",
   "coverage",
   "test-results",
+  ".nuxt",
+  ".output",
 ]);
 
 const LIB_ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -29,6 +34,53 @@ async function loadProfileSchema() {
 }
 
 const DEFAULT_PROFILE_SCHEMA = await loadProfileSchema();
+
+export function isEntryPoint(moduleUrl) {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(fileURLToPath(moduleUrl)) === realpathSync(process.argv[1]);
+  } catch {
+    return false;
+  }
+}
+
+export const COMMON_CLI_OPTIONS = {
+  root: { default: () => process.cwd() },
+  profile: { key: "profilePath", default: ".agents/css-modules.json" },
+  format: { default: "human" },
+  help: { type: "boolean", short: "h", default: false },
+};
+
+function camelCase(flag) {
+  return flag.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+}
+
+export function parseCliArgs(argv, options, { positionals = false } = {}) {
+  const parsed = parseArgs({
+    args: argv,
+    allowPositionals: positionals,
+    strict: true,
+    options: Object.fromEntries(
+      Object.entries(options).map(([flag, option]) => [
+        flag,
+        {
+          type: option.type ?? "string",
+          ...(option.short ? { short: option.short } : {}),
+          ...(option.multiple ? { multiple: true } : {}),
+        },
+      ]),
+    ),
+  });
+  const result = {};
+  for (const [flag, option] of Object.entries(options)) {
+    const fallback = typeof option.default === "function" ? option.default() : option.default;
+    result[option.key ?? camelCase(flag)] = parsed.values[flag] ?? fallback;
+  }
+  if ("format" in options && !["human", "json"].includes(result.format)) {
+    throw new Error("--format must be human or json");
+  }
+  return positionals ? { ...result, positionals: parsed.positionals } : result;
+}
 
 export async function exists(filePath) {
   try {
@@ -54,7 +106,7 @@ export function resolveInside(root, relativePath) {
   return resolved;
 }
 
-function isContained(root, candidate) {
+export function isContained(root, candidate) {
   const relative = path.relative(root, candidate);
   return (
     relative === "" ||
@@ -140,7 +192,7 @@ export async function preflightWriteSet(root, entries) {
   return { canonicalRoot, errors };
 }
 
-export async function walk(directory, predicate, output = []) {
+export async function walk(directory, predicate, descend = () => true, output = []) {
   if (!(await exists(directory))) return output;
   const entries = (await readdir(directory, { withFileTypes: true })).sort((left, right) =>
     left.name.localeCompare(right.name),
@@ -148,10 +200,18 @@ export async function walk(directory, predicate, output = []) {
   for (const entry of entries) {
     if (SKIPPED_DIRECTORIES.has(entry.name)) continue;
     const entryPath = path.join(directory, entry.name);
-    if (entry.isDirectory()) await walk(entryPath, predicate, output);
-    else if (predicate(entryPath)) output.push(entryPath);
+    if (entry.isDirectory()) {
+      if (descend(entryPath)) await walk(entryPath, predicate, descend, output);
+    } else if (predicate(entryPath)) output.push(entryPath);
   }
   return output;
+}
+
+export function isSkillDirectory(directory) {
+  return (
+    path.basename(directory) === "skills" &&
+    [".agents", ".claude", ".codex", ".github"].includes(path.basename(path.dirname(directory)))
+  );
 }
 
 export function escapeRegExp(value) {

@@ -1,11 +1,14 @@
 import { wireCallouts } from "../../shared/lib/callouts";
-import { wireRadioMenu } from "../../shared/lib/menu";
+import { menuLeft, wireRadioMenu } from "../../shared/lib/menu";
 
 type Row = HTMLLIElement;
 const COMPARE: Record<string, (a: Row, b: Row) => number> = {
   updated: (a, b) => Number(a.dataset.updated) - Number(b.dataset.updated),
   created: (a, b) => Number(a.dataset.created) - Number(b.dataset.created),
-  text: (a, b) => (a.textContent ?? "").trim().localeCompare((b.textContent ?? "").trim()),
+  text: (a, b) =>
+    (a.textContent ?? "")
+      .trim()
+      .localeCompare((b.textContent ?? "").trim(), document.documentElement.lang),
 };
 const BEND = 0.5;
 
@@ -30,7 +33,9 @@ for (const list of document.querySelectorAll<HTMLElement>("[data-note-list]")) {
   const placeContextMenu = () => {
     const box = list.getBoundingClientRect();
     const at = menuRow.getBoundingClientRect();
-    contextMenu.style.setProperty("--_menu-x", `${at.left + at.width * 0.42 - box.left}px`);
+    const inset = at.width * 0.42;
+    const start = { left: at.left + inset, right: at.right - inset };
+    contextMenu.style.setProperty("--_menu-x", `${menuLeft(start, contextMenu) - box.left}px`);
     contextMenu.style.setProperty("--_menu-y", `${at.top + at.height * 0.62 - box.top}px`);
   };
 
@@ -103,7 +108,8 @@ for (const list of document.querySelectorAll<HTMLElement>("[data-note-list]")) {
     place: () => {
       const box = list.getBoundingClientRect();
       const at = trigger.getBoundingClientRect();
-      return { x: at.left - 6 - box.left, y: at.bottom + 6 - box.top };
+      const start = { left: at.left - 6, right: at.right + 6 };
+      return { x: menuLeft(start, menu) - box.left, y: at.bottom + 6 - box.top };
     },
     onSelect: (item) => {
       sortName.textContent = item.textContent?.trim() ?? "";

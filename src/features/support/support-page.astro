@@ -1,19 +1,16 @@
 ---
+import { getI18n } from "../../i18n";
 import BaseLayout from "../../layouts/base-layout.astro";
 import SupportForm from "./support-form.astro";
 import styles from "./support-page.module.css";
+
+const { t, html } = getI18n(Astro.currentLocale);
 ---
 
-<BaseLayout
-  title="Support"
-  description="Ask a question about RAMnotes, report a bug, or suggest a feature."
->
+<BaseLayout title={t.support.title} description={t.support.description}>
   <div class={styles.support}>
-    <h1>Get in touch</h1>
-    <p>
-      Got a question, a bug, or an idea? I'd like to hear it. For a quick answer, try the{" "}
-      <a href="/#faq">FAQ</a> or <a href="/help">the full manual</a> first.
-    </p>
+    <h1>{t.support.heading}</h1>
+    <p set:html={html(t.support.intro)} />
     <section id="contact" class={styles.section}>
       <SupportForm />
     </section>

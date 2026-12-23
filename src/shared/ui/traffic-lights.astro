@@ -3,7 +3,7 @@ import styles from "./traffic-lights.module.css";
 ---
 
 <span aria-hidden="true" class={styles.lights}>
-  <span />
-  <span />
-  <span />
+  <span class:list={[styles.light, styles.close]} />
+  <span class:list={[styles.light, styles.minimize]} />
+  <span class:list={[styles.light, styles.zoom]} />
 </span>

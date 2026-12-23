@@ -14,7 +14,7 @@ async function enableForm(page: Page, { markConfigured }: { markConfigured: bool
 
 const outcomes = {
   success: /Message sent/,
-  error: /could not be sent/,
+  error: /Couldn't send your message/,
   offline: /confirm delivery/,
   honeypot: /could not be sent/,
 } as const;

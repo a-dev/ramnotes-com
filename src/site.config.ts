@@ -1,7 +1,6 @@
 export const site = {
   name: "RAMnotes",
   url: "https://ramnotes.com",
-  tagline: "A little space for what’s on your mind.",
   summary:
     "RAMnotes is an open-source macOS app for short-term notes. One shortcut shows or hides all your notes, and each note is a Markdown or text file in a folder you choose.",
   contactEmail: "support@ramnotes.com",
@@ -15,6 +14,4 @@ export const site = {
   web3FormsUrl: "https://api.web3forms.com/submit",
   analyticsToken: "d2bc5b791a7f4cf3b8b6736545976161",
   analyticsScriptUrl: "https://static.cloudflareinsights.com/beacon.min.js",
-  minimumMacOS: "macOS 27",
-  architecture: "Apple Silicon",
 } as const;

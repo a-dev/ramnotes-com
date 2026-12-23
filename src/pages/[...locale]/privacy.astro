@@ -1,0 +1,16 @@
+---
+import { getEntry, render } from "astro:content";
+import { getI18n, localePaths } from "@/i18n";
+import ProseLayout from "@/layouts/prose-layout.astro";
+
+export const getStaticPaths = localePaths;
+
+const { locale } = getI18n(Astro.currentLocale);
+const entry = await getEntry("pages", `${locale}/privacy`);
+if (!entry) throw new Error(`Missing privacy content for ${locale}`);
+const { Content } = await render(entry);
+---
+
+<ProseLayout {...entry.data}>
+  <Content />
+</ProseLayout>

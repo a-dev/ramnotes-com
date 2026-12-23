@@ -1,11 +1,4 @@
-export const tones = [
-  { id: "none", name: "No color" },
-  { id: "gray", name: "Gray" },
-  { id: "blue", name: "Blue" },
-  { id: "green", name: "Green" },
-  { id: "yellow", name: "Yellow" },
-  { id: "red", name: "Red" },
-  { id: "purple", name: "Purple" },
-] as const;
+/** Note tints in the order of the app menu. */
+export const tones = ["none", "gray", "blue", "green", "yellow", "red", "purple"] as const;
 
-export type Tone = (typeof tones)[number]["id"];
+export type Tone = (typeof tones)[number];

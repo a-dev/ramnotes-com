@@ -21,6 +21,13 @@
     line-height: 1;
     text-wrap: balance;
   }
+  .headline:is(:lang(ar), :lang(ja), :lang(zh)) {
+    line-height: 1.25;
+  }
+  .headline:lang(ja) {
+    font-size: clamp(min(3.2rem, 14vw), 5vw, 4.7rem);
+    word-break: keep-all;
+  }
 
   .lead {
     margin-bottom: var(--space-xl);
@@ -60,6 +67,9 @@
   }
   .language:not(:last-child)::after {
     content: ",\00a0";
+  }
+  .language-list:lang(ar) > .language:not(:last-child)::after {
+    content: "،\00a0";
   }
   .hero-article {
     margin-top: var(--space-xxl);
@@ -109,6 +119,9 @@
     font-weight: 900;
     color: var(--color-tone-blue);
     text-align: center;
+  }
+  .subheader:not(:lang(en)) {
+    font-size: min(4rem, 15.5vw);
   }
   @media (width > 1024px) {
     .split {

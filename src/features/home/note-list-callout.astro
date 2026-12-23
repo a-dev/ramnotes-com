@@ -1,14 +1,15 @@
 ---
+import { getI18n } from "../../i18n";
 import type { CalloutAnchor } from "./note-list-data";
 import type { Tone } from "../../shared/tones";
 import styles from "./note-list.module.css";
 
 interface Props {
   anchor: CalloutAnchor;
-  label: string;
   all: boolean;
 }
-const { anchor, label, all } = Astro.props;
+const { anchor, all } = Astro.props;
+const { t } = getI18n(Astro.currentLocale);
 const keyTones: readonly Tone[] = ["green", "yellow", "blue"];
 ---
 
@@ -25,7 +26,7 @@ const keyTones: readonly Tone[] = ["green", "yellow", "blue"];
         ))}
       </>
     )}
-    {anchor === "move" && <span class={styles.chip}>Move To…</span>}
+    {anchor === "move" && <span class={styles.chip}>{t.list.menu.move}</span>}
     {anchor.endsWith("folder") && (
       <svg
         class:list={[styles.icon, anchor === "custom-folder" && styles.blue]}
@@ -37,5 +38,5 @@ const keyTones: readonly Tone[] = ["green", "yellow", "blue"];
       </svg>
     )}
   </span>
-  {label}
+  {t.list.callouts[anchor]}
 </li>

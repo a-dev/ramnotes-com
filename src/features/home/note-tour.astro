@@ -1,4 +1,5 @@
 ---
+import { getI18n } from "../../i18n";
 import ArrowHead from "../../shared/ui/arrow-head.astro";
 import Icon from "../../shared/ui/icon.astro";
 import NoteCapsule from "../../shared/ui/note-capsule.astro";
@@ -6,27 +7,37 @@ import NoteWindow from "../../shared/ui/note-window.astro";
 import styles from "./note-tour.module.css";
 
 import { tones, sizes, START_TONE, callouts } from "./note-tour-data";
+
+const { t } = getI18n(Astro.currentLocale);
+
+const CALLOUT_CLASS = {
+  tint: styles.tint,
+  size: styles.size,
+  list: styles.list,
+  new: styles.new,
+  trash: styles.trash,
+} satisfies Record<(typeof callouts)[number]["anchor"], string>;
 ---
 
 <figure data-note-tour data-sizes={sizes.join(" ")} class={styles.tour}>
   <ul class={styles.labels}>
     {callouts.map((c) => (
-      <li data-callout={c.anchor} class:list={[styles.label, styles[c.anchor]]}>
+      <li data-callout={c.anchor} class:list={[styles.label, CALLOUT_CLASS[c.anchor]]}>
         {c.tryIt && (
           <span data-markdown-skip class={styles.badge}>
-            Try it
+            {t.tour.tryIt}
           </span>
         )}
         {c.keys.length > 0 && (
           <span class={styles.keys}>
             {c.keys.map((k) => (
               <>
-                <kbd>{k}</kbd>{" "}
+                <kbd class={styles.key}>{k}</kbd>{" "}
               </>
             ))}
           </span>
         )}{" "}
-        <span>{c.label}</span>
+        <span>{t.tour.callouts[c.anchor]}</span>
       </li>
     ))}
   </ul>
@@ -39,7 +50,7 @@ import { tones, sizes, START_TONE, callouts } from "./note-tour-data";
 
   <NoteWindow
     data-tour-note
-    title="A RAM upgrade for your brain"
+    title={t.tour.title}
     class={styles.note}
     titleClass={styles.title}
     bodyClass={styles.text}
@@ -51,7 +62,7 @@ import { tones, sizes, START_TONE, callouts } from "./note-tour-data";
         type="button"
         data-tint
         data-anchor="tint"
-        aria-label="Background tint"
+        aria-label={t.tour.tint}
         aria-haspopup="menu"
         aria-expanded="false"
         aria-controls="note-tour-menu"
@@ -63,7 +74,7 @@ import { tones, sizes, START_TONE, callouts } from "./note-tour-data";
         <button
           type="button"
           data-size="-1"
-          aria-label="Decrease font size"
+          aria-label={t.tour.decrease}
           class:list={[styles.button, styles.smaller]}
         >
           A
@@ -71,7 +82,7 @@ import { tones, sizes, START_TONE, callouts } from "./note-tour-data";
         <button
           type="button"
           data-size="1"
-          aria-label="Increase font size"
+          aria-label={t.tour.increase}
           class:list={[styles.button, styles.larger]}
         >
           A
@@ -87,19 +98,13 @@ import { tones, sizes, START_TONE, callouts } from "./note-tour-data";
         <Icon name="trash" />
       </NoteCapsule>
     </Fragment>
-    <p>FAST TO WRITE</p>
-    <p>
-      Press ⌃\ and you're back in the note you used last, so just start typing. If you like gestures
-      more than shortcuts, you can scroll over the menu bar instead. Press Esc to hide everything.
-    </p>
-    <p>EASY TO FIND</p>
-    <p>
-      Give each note its own color and text size, like sticky notes on your desk. Project A is
-      green, study notes are blue, and the urgent one is HUGE.
-    </p>
-    <p>QUICK TO OPEN</p>
-    <p>
-      Links work the way they do in a code editor. Hold ⌘ and point at a link, such as{" "}
+    <p class={styles.paragraph}>{t.tour.write.title}</p>
+    <p class={styles.paragraph}>{t.tour.write.text}</p>
+    <p class={styles.paragraph}>{t.tour.find.title}</p>
+    <p class={styles.paragraph}>{t.tour.find.text}</p>
+    <p class={styles.paragraph}>{t.tour.open.title}</p>
+    <p class={styles.paragraph}>
+      {t.tour.open.beforeLink}{" "}
       <a
         data-link
         href="https://www.google.com/"
@@ -109,25 +114,25 @@ import { tones, sizes, START_TONE, callouts } from "./note-tour-data";
       >
         https://www.google.com/
       </a>
-      , then click to open it.
+      {t.tour.open.afterLink}
     </p>
   </NoteWindow>
 
-  <div id="note-tour-menu" role="menu" aria-label="Background tint" hidden class={styles.menu}>
+  <div id="note-tour-menu" role="menu" aria-label={t.tour.tint} hidden class={styles.menu}>
     {tones.map((tone) => (
       <button
         type="button"
         role="menuitemradio"
-        aria-checked={tone.id === START_TONE ? "true" : "false"}
-        data-tone={tone.id}
+        aria-checked={tone === START_TONE ? "true" : "false"}
+        data-tone={tone}
         class={styles.item}
       >
         <span aria-hidden="true" class={styles.check}>
           ✓
         </span>
-        {tone.id === "none" ? (
+        {tone === "none" ? (
           <span aria-hidden="true" class:list={[styles.dot, styles.empty]}>
-            <svg viewBox="0 0 12 12" width="12" height="12">
+            <svg viewBox="0 0 12 12" width="12" height="12" class={styles.slash}>
               <circle cx="6" cy="6" r="4.4" />
               <path d="M10.5 1.5 1.5 10.5" />
             </svg>
@@ -136,10 +141,10 @@ import { tones, sizes, START_TONE, callouts } from "./note-tour-data";
           <span
             aria-hidden="true"
             class={styles.dot}
-            style={{ "--_dot": `var(--color-tone-${tone.id})` }}
+            style={{ "--_dot": `var(--color-tone-${tone})` }}
           />
         )}
-        {tone.name}
+        {t.tones[tone]}
       </button>
     ))}
   </div>

@@ -7,9 +7,21 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
-import { exists, matchesGlob, readJson, resolveInside, validateProfile, walk } from "./lib.mjs";
+import {
+  COMMON_CLI_OPTIONS,
+  exists,
+  isEntryPoint,
+  isSkillDirectory,
+  matchesGlob,
+  parseCliArgs,
+  readJson,
+  resolveInside,
+  validateProfile,
+  walk,
+} from "./lib.mjs";
+import { APP_CONFIG_NAMES } from "./adapters.mjs";
 
 export const COMPACT_FORMAT = "css-modules-compact";
 export const COMPACT_SCHEMA_VERSION = 1;
@@ -214,14 +226,11 @@ function explicitDrift(input, discoveredFacts, profile) {
     }
   };
 
+  const discoveredRoot = discoveredFacts.appRoot;
+  if (discoveredRoot?.status !== "ambiguous" || !discoveredRoot.values.includes(input.appRoot)) {
+    compare("appRoot", input.appRoot, discoveredRoot);
+  }
   if (isCompactInput(input)) {
-    compare(
-      "appRoot",
-      input.appRoot,
-      discoveredFacts.appRoot,
-      profile.appRoot,
-      discoveredFacts.appRoot,
-    );
     compare(
       "styles.root",
       input.styles?.root,
@@ -251,7 +260,6 @@ function explicitDrift(input, discoveredFacts, profile) {
       discoveredFacts.layers?.order,
     );
   } else {
-    compare("appRoot", input.appRoot, discoveredFacts.appRoot);
     compare("stylesRoot", input.stylesRoot, discoveredFacts.stylesRoot);
     compare("alias", input.alias, discoveredFacts.alias);
     compare("helpers", input.helpers, discoveredFacts.helpers);
@@ -291,6 +299,7 @@ function resolveLegacy(input, discoveredFacts, provenance) {
     "profileSchemaVersion",
     "adapter",
     "appRoot",
+    "sourceRoots",
     "stylesRoot",
     "globalStylesheet",
     "alias",
@@ -398,6 +407,7 @@ function resolveCompact(input, discoveredFacts, provenance) {
     profileSchemaVersion: preset.profileSchemaVersion,
     adapter: clone(preset.adapter),
     appRoot,
+    ...(input.sourceRoots ? { sourceRoots: clone(input.sourceRoots) } : {}),
     stylesRoot,
     globalStylesheet,
     alias: { bare: aliasBare, subpath: aliasSubpath },
@@ -413,6 +423,7 @@ function resolveCompact(input, discoveredFacts, provenance) {
     ...(input.extensions ? { extensions: clone(input.extensions) } : {}),
     lintEngine: resolveLintEngine(input, discoveredFacts, provenance),
   };
+  if (input.sourceRoots) setProvenance(provenance, "sourceRoots", "explicit");
   setProvenance(provenance, "methodologyVersion", "preset");
   setProvenance(provenance, "profileSchemaVersion", "preset");
   setProvenance(provenance, "adapter", "preset");
@@ -550,6 +561,19 @@ async function discoverLintEngine(root, packageJson) {
   return singleEngine(Object.keys(LINT_CONFIG_FILES).filter((engine) => engine in dependencies));
 }
 
+export async function discoverAppRoots(resolvedRoot) {
+  const configs = await walk(
+    resolvedRoot,
+    (filePath) => APP_CONFIG_NAMES.has(path.basename(filePath)),
+    (directory) => !isSkillDirectory(directory),
+  );
+  return [
+    ...new Set(
+      configs.map((filePath) => path.relative(resolvedRoot, path.dirname(filePath)) || "."),
+    ),
+  ].sort();
+}
+
 export async function discoverProjectFacts(root) {
   const resolvedRoot = path.resolve(root);
   const packagePath = path.join(resolvedRoot, "package.json");
@@ -580,20 +604,7 @@ export async function discoverProjectFacts(root) {
       packageManager = resolvedManagers[0].manager;
     }
   }
-  const viteNames = new Set([
-    "vite.config.ts",
-    "vite.config.mts",
-    "vite.config.js",
-    "vite.config.mjs",
-    "vite.config.cjs",
-    "vite.config.cts",
-  ]);
-  const configs = await walk(resolvedRoot, (filePath) => viteNames.has(path.basename(filePath)));
-  const appRoots = [
-    ...new Set(
-      configs.map((filePath) => path.relative(resolvedRoot, path.dirname(filePath)) || "."),
-    ),
-  ].sort();
+  const appRoots = await discoverAppRoots(resolvedRoot);
   const aliases = Object.keys(packageImports ?? {}).filter((key) => key.startsWith("#"));
   const bareAlias = aliases.find((key) => !key.endsWith("/*"));
   const subpathAlias = aliases.find((key) => key.endsWith("/*"));
@@ -641,7 +652,22 @@ function differsFrom(value, expected) {
   return value !== undefined && !same(value, expected);
 }
 
-export function compactFromLegacy(legacy, { preset = "vite-react@1" } = {}) {
+// The preset whose adapter name and major version match the legacy profile.
+function presetNameFor(adapter) {
+  const major = adapter?.version?.split(".")[0];
+  return (
+    Object.keys(PRESETS).find((name) => {
+      const candidate = PRESETS[name].adapter;
+      return (
+        candidate !== undefined &&
+        candidate.name === adapter?.name &&
+        candidate.version.split(".")[0] === major
+      );
+    }) ?? "vite-react@1"
+  );
+}
+
+export function compactFromLegacy(legacy, { preset = presetNameFor(legacy.adapter) } = {}) {
   const presetData = PRESETS[preset];
   if (!presetData) throw new Error(`Unknown CSS Modules preset ${preset}`);
   if (legacy.methodologyVersion !== presetData.methodologyVersion) {
@@ -703,7 +729,8 @@ export function compactFromLegacy(legacy, { preset = "vite-react@1" } = {}) {
           ? "error"
           : "off",
   };
-  if (legacy.appRoot !== ".") candidate.appRoot = legacy.appRoot;
+  candidate.appRoot = legacy.appRoot;
+  if (legacy.sourceRoots) candidate.sourceRoots = clone(legacy.sourceRoots);
   if (differsFrom(legacy.helpers, presetData.helpers)) candidate.helpers = clone(legacy.helpers);
   if (
     legacy.sharedApi.modules.length ||
@@ -756,7 +783,7 @@ function diffValues(left, right, field = "", output = []) {
 
 export function planLegacyToCompact(
   legacy,
-  { discoveredFacts = {}, preset = "vite-react@1" } = {},
+  { discoveredFacts = {}, preset = presetNameFor(legacy.adapter) } = {},
 ) {
   const errors = [];
   let candidate;
@@ -840,17 +867,7 @@ export function formatResolvedContract(contract) {
 }
 
 function parseArgs(argv) {
-  const options = { root: process.cwd(), profilePath: ".agents/css-modules.json", format: "human" };
-  for (let index = 0; index < argv.length; index += 1) {
-    const argument = argv[index];
-    if (argument === "--root") options.root = argv[++index];
-    else if (argument === "--profile") options.profilePath = argv[++index];
-    else if (argument === "--format") options.format = argv[++index];
-    else if (argument === "--help" || argument === "-h") options.help = true;
-    else throw new Error(`Unknown argument: ${argument}`);
-  }
-  if (!["human", "json"].includes(options.format)) throw new Error("format must be human or json");
-  return options;
+  return parseCliArgs(argv, COMMON_CLI_OPTIONS);
 }
 
 function usage() {
@@ -883,6 +900,6 @@ async function main() {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+if (isEntryPoint(import.meta.url)) {
   await main();
 }

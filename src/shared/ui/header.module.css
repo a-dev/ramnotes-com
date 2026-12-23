@@ -31,6 +31,9 @@
       transform: scale(var(--_logo-scale, 1));
       width: 27rem;
     }
+    .root[data-home] .logo:dir(rtl) {
+      transform-origin: top right;
+    }
     @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
       .root[data-home] .logo {
         animation-name: shrink;

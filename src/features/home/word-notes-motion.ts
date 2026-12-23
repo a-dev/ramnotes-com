@@ -1,5 +1,3 @@
-import { words } from "./word-notes-words";
-
 export const LINES = 5;
 const PAUSE_MS = 800;
 
@@ -31,13 +29,20 @@ type Point = { x: number; y: number };
 type Path = (t: number) => Point;
 
 const random = () => Math.random();
-const randomWord = () => words[Math.floor(random() * words.length)];
+const pickWord = (words: readonly string[]) => words[Math.floor(random() * words.length)];
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const easeInQuad = (t: number) => t * t;
 
 const shiftEase = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-const translate = ({ x, y }: Point) => `translate(${x}px, ${y}px)`;
+
+/** All `x` values count from the inline start, so the motion mirrors in right-to-left pages. */
+const isRtl = () => document.documentElement.dir === "rtl";
+const translate = ({ x, y }: Point) => `translate(${isRtl() ? -x : x}px, ${y}px)`;
+const inlineOffset = (word: HTMLElement) =>
+  isRtl() && word.offsetParent
+    ? word.offsetParent.clientWidth - word.offsetLeft - word.offsetWidth
+    : word.offsetLeft;
 
 function wordsIn(text: HTMLElement): HTMLElement[] {
   return [...text.children].filter(
@@ -57,10 +62,10 @@ function overflowing(text: HTMLElement): HTMLElement[] {
   return wordsIn(text).filter((word) => word.offsetTop >= limit);
 }
 
-function fill(text: HTMLElement) {
+function fill(text: HTMLElement, words: readonly string[]) {
   text.replaceChildren();
   for (let guard = 0; guard < words.length; guard += 1) {
-    const word = createWord(randomWord());
+    const word = createWord(pickWord(words));
     text.append(word);
     if (overflowing(text).length > 0) {
       word.remove();
@@ -131,7 +136,7 @@ function shiftNote(
     const old = oldPositions.get(word);
     if (!old) return [];
     const from = { x: old.x - textOrigin.x, y: old.y - textOrigin.y };
-    const to = { x: word.offsetLeft, y: word.offsetTop };
+    const to = { x: inlineOffset(word), y: word.offsetTop };
     return [{ word, from, to, wrapped: Math.abs(from.y - to.y) > 1 }];
   });
   const outByLine = new Map<number, number>();
@@ -159,14 +164,20 @@ function shiftNote(
   return clones;
 }
 
-async function wordNotes(column: HTMLElement, first: HTMLElement, second: HTMLElement) {
+async function wordNotes(
+  column: HTMLElement,
+  first: HTMLElement,
+  second: HTMLElement,
+  words: readonly string[],
+) {
   const animations: Animation[] = [];
   const flyers: HTMLElement[] = [];
   const hidden: HTMLElement[] = [];
   const origin = column.getBoundingClientRect();
   const position = (element: Element): Point => {
     const rect = element.getBoundingClientRect();
-    return { x: rect.left - origin.left, y: rect.top - origin.top };
+    const x = isRtl() ? origin.right - rect.right : rect.left - origin.left;
+    return { x, y: rect.top - origin.top };
   };
   const hide = (word: HTMLElement) => {
     word.style.visibility = "hidden";
@@ -201,7 +212,7 @@ async function wordNotes(column: HTMLElement, first: HTMLElement, second: HTMLEl
   const before = new Map<HTMLElement, Point>();
   for (const word of [...wordsIn(first), ...wordsIn(second)]) before.set(word, position(word));
 
-  const incoming = createWord(randomWord());
+  const incoming = createWord(pickWord(words));
   first.prepend(incoming);
   const moved = overflowing(first);
   second.prepend(...moved);
@@ -224,7 +235,7 @@ async function wordNotes(column: HTMLElement, first: HTMLElement, second: HTMLEl
   const secondGap = Number.parseFloat(getComputedStyle(second).columnGap) || 0;
   const handoffDistance = Math.max(
     ENTRY_PX,
-    ...moved.map((word) => word.offsetLeft + word.offsetWidth + secondGap),
+    ...moved.map((word) => inlineOffset(word) + word.offsetWidth + secondGap),
   );
   for (const word of moved) {
     const from = before.get(word) ?? position(word);
@@ -273,6 +284,7 @@ export function startWordNotes() {
   const texts = column ? [...column.querySelectorAll<HTMLElement>("[data-note-text]")] : [];
   const [first, second] = texts;
   if (!column || !first || !second) return;
+  const words = (column.dataset.wordNotes ?? "").split(" ");
 
   const desktop = matchMedia(DESKTOP_QUERY);
   const motion = matchMedia(MOTION_QUERY);
@@ -280,8 +292,8 @@ export function startWordNotes() {
   const fillOnce = () => {
     if (filled || !desktop.matches) return;
     filled = true;
-    fill(first);
-    fill(second);
+    fill(first, words);
+    fill(second, words);
   };
   fillOnce();
   desktop.addEventListener("change", fillOnce);
@@ -307,7 +319,7 @@ export function startWordNotes() {
       await sleep(PAUSE_MS);
       await whenActive();
       fillOnce();
-      await wordNotes(column, first, second);
+      await wordNotes(column, first, second, words);
     }
   };
   void loop();

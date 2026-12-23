@@ -13,6 +13,7 @@
   --color-action-text: light-dark(var(--color-blue-700), var(--color-blue-300));
   --color-focus-ring: var(--color-action);
   --color-menu-selection: var(--color-blue-menu);
+  --color-menu-selection-text: var(--color-white);
   --color-menu-bg: light-dark(
     color-mix(in srgb, var(--color-white) 80%, transparent),
     color-mix(in srgb, var(--color-gray-700) 80%, transparent)
@@ -21,6 +22,26 @@
     color-mix(in srgb, var(--color-black) 15%, transparent),
     color-mix(in srgb, var(--color-white) 20%, transparent)
   );
+  --color-control-bg: light-dark(
+    color-mix(in srgb, var(--color-white) 50%, transparent),
+    color-mix(in srgb, var(--color-white) 6%, transparent)
+  );
+  --color-control-border: light-dark(
+    color-mix(in srgb, var(--color-black) 10%, transparent),
+    color-mix(in srgb, var(--color-white) 15%, transparent)
+  );
+  --color-control-shadow: color-mix(in srgb, var(--color-black) 6%, transparent);
+  --color-toolbar-bg: light-dark(
+    color-mix(in srgb, var(--color-gray-50) 55%, transparent),
+    color-mix(in srgb, var(--color-white) 6%, transparent)
+  );
+  --color-backdrop: color-mix(in srgb, var(--color-black) 35%, transparent);
+  --color-window-bg: light-dark(var(--color-white), var(--color-black));
+  --color-window-close: var(--color-red-window);
+  --color-window-minimize: var(--color-yellow-window);
+  --color-window-zoom: var(--color-green-window);
+  --color-window-button-border: color-mix(in srgb, var(--color-black) 12%, transparent);
+  --color-on-tone: var(--color-white);
   --color-tone-gray: light-dark(var(--color-gray-light), var(--color-gray-dark));
   --color-tone-blue: light-dark(var(--color-blue-light), var(--color-blue-dark));
   --color-tone-green: light-dark(var(--color-green-light), var(--color-green-dark));

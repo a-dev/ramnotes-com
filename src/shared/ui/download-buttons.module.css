@@ -31,21 +31,18 @@
 
     font-size: var(--fs-m);
     font-weight: 600;
-    color: var(--color-action);
+    color: var(--color-action-text);
     text-decoration: none;
 
     background-color: var(--color-panel-bg);
 
-    transition:
-      border-color 0.2s,
-      color 0.2s;
+    transition: border-color 0.2s;
 
     text-box: trim-both ex alphabetic;
   }
 
   .github:hover {
     border-color: var(--color-action-text);
-    color: var(--color-action-text);
   }
 
   .github-mark {

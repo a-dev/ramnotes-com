@@ -36,12 +36,13 @@
   }
   .honeypot {
     position: absolute;
-    left: -10000px;
 
     overflow: hidden;
 
     width: 1px;
     height: 1px;
+
+    clip-path: inset(50%);
   }
   .button {
     justify-self: start;

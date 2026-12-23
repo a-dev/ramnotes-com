@@ -1,7 +1,9 @@
 ---
 import styles from "./icon.module.css";
 
-type Shape = { d: string } | { cx: number; cy: number; r: number; kind?: "dot" | "solid" };
+type Kind = "dot" | "solid";
+type Shape = { d: string } | { cx: number; cy: number; r: number; kind?: Kind };
+const KIND_CLASS = { dot: styles.dot, solid: styles.solid } satisfies Record<Kind, string>;
 const shapes = {
   tint: [
     {
@@ -31,6 +33,7 @@ const shapes = {
     { cx: 11, cy: 8, r: 0.7, kind: "solid" },
   ],
   search: [{ cx: 6.8, cy: 6.8, r: 4.6 }, { d: "m10.2 10.2 4 4" }],
+  globe: [{ cx: 8, cy: 8, r: 6.5 }, { d: "M1.5 8h13M8 1.5c4 4 4 9 0 13M8 1.5c-4 4-4 9 0 13" }],
   compose: [{ d: "M13 8.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4.5M7 9l6.5-6.5" }],
 } satisfies Record<string, Shape[]>;
 
@@ -62,7 +65,7 @@ const list: readonly Shape[] = shapes[name];
         cx={shape.cx}
         cy={shape.cy}
         r={shape.r}
-        class:list={[shape.kind && styles[shape.kind]]}
+        class={shape.kind && KIND_CLASS[shape.kind]}
       />
     ),
   )}

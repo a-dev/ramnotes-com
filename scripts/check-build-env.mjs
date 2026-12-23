@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
 const articleIsDraft = /^draft:\s*true\s*$/m.test(
-  readFileSync("src/content/articles/ram-and-notes.md", "utf8"),
+  readFileSync("src/content/articles/en/ram-and-notes.md", "utf8"),
 );
 
 for (const [name, settings, production] of [
