@@ -153,6 +153,11 @@
   .prose :global(li::marker) {
     color: var(--color-text-secondary);
   }
+  .prose :global(img[data-window]) {
+    display: block;
+    margin-block: var(--space-m);
+    filter: drop-shadow(0 0 1px var(--color-shadow)) drop-shadow(var(--shadow-popup));
+  }
   .prose :global(table) {
     overflow-x: auto;
     display: block;

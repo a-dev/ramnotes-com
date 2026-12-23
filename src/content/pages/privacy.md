@@ -1,10 +1,10 @@
 ---
 title: Privacy
-description: How RAMnotes handles notes, optional tips, and information sent through this website.
-updated: 2026-12-01
+description: How RAMnotes handles notes and information sent through this website.
+updated: 2026-12-23
 ---
 
-**Effective date: October 22, 2026**
+**Effective date: December 23, 2026**
 
 RAMnotes is designed to keep your notes in a folder you choose. This page describes the macOS app and the RAMnotes website. **Publisher: {{publisherName}}.** For privacy questions, contact [{{contactEmail}}](mailto:{{contactEmail}}).
 
@@ -12,7 +12,9 @@ RAMnotes is designed to keep your notes in a folder you choose. This page descri
 
 RAMnotes does not send your note text or note metadata to RAMnotes servers. Notes are ordinary UTF-8 `.md` or `.txt` files in your selected folder, including a folder in iCloud Drive if you choose one. Apple controls iCloud Drive storage and access under Apple's terms. Background tints, window positions, and other app preferences are stored locally on your Mac.
 
-The app does not include an advertising tracker or analytics service. Optional tips are available only in the App Store build. Apple processes those in-app purchases; RAMnotes does not receive your payment card or billing details.
+The app does not include an advertising tracker or analytics service.
+
+The version from GitHub connects to the internet only to check for updates and download them. GitHub hosts the updates. You can turn off automatic checks in **Settings → About**. The App Store version does not connect to the internet.
 
 If you download RAMnotes from GitHub or Homebrew, those services process information under their own privacy policies.
 

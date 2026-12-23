@@ -1,21 +1,28 @@
 ---
 title: Help
 description: How to show, write, find, tint, and keep your notes in RAMnotes, and what to do when a note does not save.
-updated: 2026-12-01
+updated: 2026-12-23
 ---
 
 RAMnotes keeps short notes as Markdown (`.md`) or text (`.txt`) files in a folder you choose. Press one shortcut to show your notes. Press it again to hide them.
 
 ## Get started
 
-1. Open RAMnotes. The note list opens.
-2. Press <kbd>⌘N</kbd> to make a new note. Each note opens in its own window.
-3. Type. RAMnotes saves your text automatically.
-4. Press <kbd>Esc</kbd> to hide your notes.
+1. Open RAMnotes. The first time, a welcome window asks you to choose a folder for your notes.
+2. Click **Choose Notes Folder…** and select a folder. To create one, click **New Folder**. Then the note list opens.
+
+   <picture>
+     <source srcset="/images/welcome-dark.webp" media="(prefers-color-scheme: dark)">
+     <img data-window src="/images/welcome-light.webp" width="480" height="350" alt="The Welcome to RAMnotes window. It asks you to choose a new or existing folder for your notes and has two buttons, Quit RAMnotes and Choose Notes Folder.">
+   </picture>
+
+3. Press <kbd>⌘N</kbd> to make a new note. Each note opens in its own window.
+4. Type. RAMnotes saves your text automatically.
+5. Press <kbd>Esc</kbd> to hide your notes.
 
 RAMnotes uses Markdown for new notes by default as of version 1.2.0. Both formats use UTF-8. A blank note stays in the folder until you delete it.
 
-RAMnotes has no Dock icon and no menu bar icon. To see all menus and commands, press <kbd>⇧⌘?</kbd> in any RAMnotes window.
+To see all menus and commands, press <kbd>⇧⌘?</kbd> in any RAMnotes window.
 
 ## Show and hide your notes
 
@@ -30,6 +37,12 @@ Press <kbd>⌘L</kbd> inside RAMnotes to open or focus the note list. Press it a
 By default, your notes hide after you spend three minutes in another app. Change **Hide notes after inactivity** in **Settings → Windows**, or choose **Never** to keep them visible.
 
 You can also hide your notes with <kbd>Esc</kbd>. If a menu or a dialog is open, the first <kbd>Esc</kbd> closes it.
+
+### Dock and menu bar icons
+
+As of version 1.3.0, RAMnotes has an icon in the Dock and an icon in the menu bar. Click the Dock icon to show your notes. Click the menu bar icon to make a new note, show your notes or the note list, open Settings, or quit RAMnotes.
+
+To hide an icon, open **Settings → General** and clear **Show icon in Dock** or **Show icon in menu bar**. You can hide both. Your shortcuts still work, and you can also open RAMnotes again to show your notes.
 
 ### Scroll over the menu bar
 
@@ -48,7 +61,9 @@ Each note has its own text size. Press <kbd>⌘+</kbd> to make the text larger a
 
 ### Links
 
-RAMnotes finds web links in your text. To open a link in your browser, hold <kbd>⌘</kbd> and click the link. You can also put the cursor on a link and press <kbd>⌥⌘Return</kbd>.
+RAMnotes finds web and mail links in your text. Hold <kbd>⌘</kbd> and move the pointer over a link to underline it. Then click to open it. You can also put the cursor on a link and press <kbd>⌥⌘Return</kbd>.
+
+When you paste or drop formatted text, RAMnotes removes the formatting but keeps the links. For example, a link on the words “release notes” becomes `[release notes](https://example.com)`. This works in both Markdown and text notes.
 
 RAMnotes reads your clipboard only when you paste.
 
@@ -87,7 +102,7 @@ If your default folder contains notes in the other format, RAMnotes offers to ch
 
 ### The default folder
 
-RAMnotes keeps new notes in the default folder. At first, this folder is in the RAMnotes Application Support data on your Mac.
+RAMnotes keeps new notes in the default folder. You choose this folder when you first open RAMnotes. To open it in Finder, choose **File → Show Notes Folder in Finder**.
 
 To use a different folder:
 
@@ -98,7 +113,7 @@ To use a different folder:
 
 The move option does not move notes that you added from other folders.
 
-RAMnotes reads `.md` and `.txt` files directly in the folder. It does not look in subfolders.
+RAMnotes reads `.md` and `.txt` files directly in the folder. It does not look in subfolders. A note file can be 20 MB at most.
 
 ### Sync with iCloud Drive or another cloud service
 
@@ -121,7 +136,7 @@ You can also move or rename a note file in Finder. RAMnotes updates the list whe
 
 ### Use another Mac
 
-On a new Mac, choose your notes folder again in Settings. macOS gives folder access to one Mac at a time, so the access does not move with the app.
+On a new Mac, choose your existing notes folder in the welcome window. macOS gives folder access to one Mac at a time, so the access does not move with the app.
 
 ## Delete a note
 
@@ -138,6 +153,8 @@ If RAMnotes cannot save a note, the note window shows an error. Do not close the
 
 When it can, RAMnotes also keeps a recovery copy of your text. Close the window only after the error is gone or after you export the text.
 
+If RAMnotes has unsaved text that no longer belongs to a note, the bottom of the note list shows it. Click the line to open the text. Then export it or discard it.
+
 ### When the file changes outside RAMnotes
 
 A file can change or disappear while you have unsaved edits. For example, another app can edit it. In this case, RAMnotes keeps your text as a separate recovery note. The note window shows links to the original file and to the recovery copy.
@@ -148,10 +165,11 @@ If iCloud Drive or a disk is not available for a short time, wait until it comes
 
 Press <kbd>⌘,</kbd> to open Settings.
 
-- **General.** Choose the folder and file format for new notes. Turn on **Launch at login** to start RAMnotes when you log in.
+- **General.** Choose the folder and file format for new notes. Show or hide the Dock and menu bar icons. Turn on **Launch at login** to start RAMnotes when you log in.
 - **Windows.** Choose when notes hide, set global shortcuts and menu bar gestures, or turn on **Keep note windows on top**.
 - **Appearance.** Choose the font family, weight, size, and line spacing. Choose a System, Light, or Dark color theme.
 - **Shortcuts.** Change keyboard shortcuts for commands inside RAMnotes.
+- **About.** See the version. If you installed RAMnotes from GitHub, you can also check for updates here.
 
 With **Launch at login** on, RAMnotes starts in the background and opens no windows. Use your shortcut to show the notes you left open.
 
@@ -171,8 +189,8 @@ Change the two global shortcuts in **Settings → Windows**. For other commands 
 | Search all notes                     | <kbd>⇧⌘F</kbd>                   |        |
 | Search inside the note               | <kbd>⌘F</kbd>                    |        |
 | Open the link at the cursor          | <kbd>⌥⌘Return</kbd>              |        |
-| Make text larger or smaller          | <kbd>⌘+</kbd> / <kbd>⌘−</kbd>    |        |
-| Reset text size                      | <kbd>⌘0</kbd>                    |        |
+| Make text larger or smaller          | <kbd>⌘+</kbd> / <kbd>⌘−</kbd>    | Yes    |
+| Reset text size                      | <kbd>⌘0</kbd>                    | Yes    |
 | Hide notes or close a menu           | <kbd>Esc</kbd>                   |        |
 | Close the window                     | <kbd>⌘W</kbd>                    |        |
 | Next or previous window              | <kbd>⌘\`</kbd> / <kbd>⇧⌘\`</kbd> |        |
@@ -180,10 +198,16 @@ Change the two global shortcuts in **Settings → Windows**. For other commands 
 | Open Settings                        | <kbd>⌘,</kbd>                    |        |
 | Quit RAMnotes                        | <kbd>⌘Q</kbd>                    |        |
 
+On German and similar keyboard layouts, the default shortcut for the next note is <kbd>⇧⌘Ü</kbd>.
+
 Undo, redo, cut, copy, paste, and select all use the usual macOS shortcuts.
 
 If one of your other shortcuts already uses <kbd>⌥⌘Return</kbd>, the open-link shortcut does not work.
 
 ## Update RAMnotes
 
-If you installed RAMnotes from GitHub, choose **RAMnotes → Check for Updates…**.
+If you installed RAMnotes from GitHub, choose **RAMnotes → Check for Updates…**. To turn automatic checks on or off, use **Automatically check for updates** in **Settings → About**.
+
+### Update from 1.2.0 or earlier
+
+If you never chose a default folder, RAMnotes asks you to choose one when you first open version 1.3.0. Then it moves your notes there from its original built-in folder. If you already chose a folder, nothing changes.

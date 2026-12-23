@@ -2,7 +2,7 @@
 title: "Quick notes apps for Mac: 12 picks compared"
 headline: "Which notes app for which job? 12 Mac apps compared"
 description: Compare RAMnotes, Apple Notes, Stickies, Obsidian, Notion, and seven more Mac notes apps by price, storage, sync, and what each one does best.
-updated: 2026-12-01
+updated: 2026-12-23
 ---
 
 Most notes apps would like to be the only one you ever need. In practice, many of us end up with two: a notebook for the things we want to keep, and a quick spot for the thought that only has to survive until lunch. Apple Notes is a lovely notebook if you use a Mac and an iPhone. For the quick spot, even the Stickies app that came with your Mac can do the job.
@@ -248,7 +248,7 @@ Since I made RAMnotes, here is my honest list of both sides.
 - Each note has its own tint and text size, so green can mean Project A and big can mean "today".
 - Each note is a `.md` or `.txt` file in any folder you like, including iCloud Drive, Dropbox, or a project folder.
 - Scripts and AI tools can read and edit a note in a project folder, and you'll see their changes the next time you open it.
-- It needs no account and no network access, and the whole app is smaller than 4 MB.
+- It works offline and needs no account, and the whole app is smaller than 10 MB.
 
 </div>
 <div data-note data-tone="red">

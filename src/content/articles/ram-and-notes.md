@@ -2,7 +2,7 @@
 title: Why I built RAMnotes, a quick notes app for Mac
 headline: RAM and notes, or why I built a short-term notes app for Mac
 description: Why I built RAMnotes, a small and fast Mac app for short-term notes.
-updated: 2026-12-01
+updated: 2026-12-23
 ---
 
 Everything started with a few ideas I wanted to save for later. And... classic! While I was deciding which app to use, I forgot what I wanted to remember. Those ideas are gone, but now we have RAMnotes, and I think that's an even better idea.
@@ -24,7 +24,7 @@ The more I worked on the app, the more interesting and useful things I found for
 
 ## Blazingly fast
 
-RAMnotes is written in Swift, the main language for Mac apps, and it uses no extra frameworks or libraries. The app is smaller than 4 MB, and most of that is the icons. It has almost no effect on your computer's performance, because it's just plain text.
+RAMnotes is written in Swift, the main language for Mac apps, and it uses no extra frameworks or libraries. The app is smaller than 10 MB. It has almost no effect on your computer's performance, because it's just plain text.
 
 RAMnotes can start when your computer starts,[^1] but it stays hidden until you need it. When you want it, press <kbd>⌃\\</kbd> (Control + Backslash),[^2] and your notes appear. Or one note, whatever you want. Press <kbd>Esc</kbd> or the same shortcut again to hide RAMnotes. Don't like shortcuts? No problem: scroll in the menu bar.[^3] Scroll once to show your notes, and scroll again to hide them. It's hard to think of anything simpler.
 
@@ -67,7 +67,7 @@ If you prefer `.txt` for new notes, choose Text in Settings → General.
 
 What's unusual for a notes app is that RAMnotes lets you keep notes in different places.
 
-First, choose the default folder in the settings. If you want your notes backed up and synced, choose iCloud Drive, Dropbox, Google Drive, or another cloud service. It's up to you.
+First, choose the default folder. RAMnotes asks for it when you open the app for the first time, and you can change it later in the settings. If you want your notes backed up and synced, choose iCloud Drive, Dropbox, Google Drive, or another cloud service. It's up to you.
 
 But what I enjoy most is keeping notes inside my AI projects.[^6]
 
