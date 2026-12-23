@@ -61,7 +61,7 @@ export const ja: Messages = {
     headline: "いま使う\u200bメモの\u200bための、\u200b小さな\u200bMacアプリ。",
     lead: "ショートカット1つでメモが現れ、もう一度押すと隠れます。メモには1つずつ好きな色を付けられます。保存形式はMarkdownかプレーンテキストで、フォルダはどこでもかまいません。",
     requirements: "Appleシリコン · macOS 27以降",
-    languages: "対応言語",
+    languages: "対応言語：",
     readArticle: "記事を読む",
     aboutArticle: {
       title: "RAMとメモ",

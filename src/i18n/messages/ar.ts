@@ -58,7 +58,7 @@ export const ar: Messages = {
     headline: "تطبيق Mac صغير للملاحظات التي تحتاج إليها الآن.",
     lead: "اختصار واحد يُظهر ملاحظاتك، والاختصار نفسه يخفيها. اختر لكل ملاحظة لونها، واحفظها في ملف Markdown أو ملف نصي عادي في أي مجلد.",
     requirements: "شريحة Apple\u200f · macOS 27 أو أحدث",
-    languages: "يتحدث RAMnotes",
+    languages: "يتحدث RAMnotes:",
     readArticle: "اقرأ المقال",
     aboutArticle: {
       title: "ذاكرة RAM والملاحظات",

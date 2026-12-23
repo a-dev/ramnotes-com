@@ -63,7 +63,7 @@ export const de: Messages = {
     headline: "Eine kleine Mac\u2011App für Notizen, die Sie jetzt brauchen.",
     lead: "Ein Kurzbefehl, und Ihre Notizen sind da. Noch einmal, und sie sind wieder weg. Jede bekommt ihre eigene Farbe und liegt als einfache Markdown- oder Textdatei in einem Ordner Ihrer Wahl.",
     requirements: "Apple-Chip · macOS 27 oder neuer",
-    languages: "RAMnotes spricht",
+    languages: "RAMnotes spricht:",
     readArticle: "Artikel lesen",
     aboutArticle: {
       title: "RAM und Notizen",

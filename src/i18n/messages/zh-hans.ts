@@ -56,7 +56,7 @@ export const zhHans: Messages = {
     headline: "眼下要用的笔记，交给这款小巧的Mac应用。",
     lead: "按一下快捷键，笔记就出现；再按一下，就收起来。每条笔记都能有自己的颜色，存成普通的Markdown或文本文件，放在哪个文件夹都行。",
     requirements: "Apple芯片 · macOS 27或更高版本",
-    languages: "RAMnotes会说这些语言",
+    languages: "RAMnotes会说这些语言：",
     readArticle: "阅读文章",
     aboutArticle: {
       title: "内存与笔记",

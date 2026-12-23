@@ -63,7 +63,7 @@ export const en = {
     headline: "A tiny Mac app for the notes you need right now.",
     lead: "Press one shortcut and your notes appear. Press it again and they hide. Give each note its own color and keep it as a plain Markdown or text file in any folder.",
     requirements: "Apple Silicon · macOS 27+",
-    languages: "RAMnotes speaks",
+    languages: "RAMnotes speaks:",
     readArticle: "Read the article",
     aboutArticle: {
       title: "RAM and notes",

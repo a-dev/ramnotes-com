@@ -7,10 +7,10 @@ import NoteList from "./note-list.astro";
 import Faq from "./faq.astro";
 import ArticleCard from "./article-card.astro";
 import { getI18n } from "../../i18n";
-import { locales } from "../../i18n/locales";
+import { localeCodes, locales, localizePath } from "../../i18n/locales";
 import styles from "./home-page.module.css";
 
-const { t, href } = getI18n(Astro.currentLocale);
+const { locale, t, href } = getI18n(Astro.currentLocale);
 ---
 
 <BaseLayout title={t.home.title} description={t.home.description}>
@@ -24,13 +24,19 @@ const { t, href } = getI18n(Astro.currentLocale);
           <DownloadButtons />
           <p class={styles.requirements}>{t.home.requirements}</p>
           <div class={styles.languages}>
-            <p class={styles.eyebrow} id="languages-label">
-              {t.home.languages}
-            </p>
+            <span id="languages-label">{t.home.languages}</span>{" "}
             <ul class={styles.languageList} aria-labelledby="languages-label">
-              {Object.values(locales).map(({ name, lang, dir }) => (
-                <li class={styles.language} lang={lang}>
-                  <bdi dir={dir}>{name}</bdi>
+              {localeCodes.map((code) => (
+                <li class={styles.language}>
+                  <a
+                    href={localizePath(code, "/")}
+                    hreflang={code}
+                    lang={locales[code].lang}
+                    aria-current={code === locale ? "page" : undefined}
+                    class={styles.languageLink}
+                  >
+                    <bdi dir={locales[code].dir}>{locales[code].name}</bdi>
+                  </a>
                 </li>
               ))}
             </ul>

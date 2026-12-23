@@ -65,7 +65,7 @@ export const es: Messages = {
     headline: "Las notas que necesitas ya, en una app diminuta para Mac.",
     lead: "Pulsa un atajo y aparecen tus notas. Púlsalo otra vez y se ocultan. Dale a cada nota su propio color y guárdala como un simple archivo Markdown o de texto en la carpeta que quieras.",
     requirements: "Chip de Apple · macOS 27+",
-    languages: "RAMnotes habla",
+    languages: "RAMnotes habla:",
     readArticle: "Leer el artículo",
     aboutArticle: {
       title: "RAM y notas",

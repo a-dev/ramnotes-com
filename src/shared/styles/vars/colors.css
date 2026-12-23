@@ -36,6 +36,8 @@
     color-mix(in srgb, var(--color-white) 6%, transparent)
   );
   --color-backdrop: color-mix(in srgb, var(--color-black) 35%, transparent);
+  --color-current-bg: color-mix(in srgb, var(--color-purple-light) 85%, var(--color-black));
+  --color-current-text: var(--color-white);
   --color-window-bg: light-dark(var(--color-white), var(--color-black));
   --color-window-close: var(--color-red-window);
   --color-window-minimize: var(--color-yellow-window);

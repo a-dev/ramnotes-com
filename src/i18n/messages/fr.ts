@@ -63,7 +63,7 @@ export const fr: Messages = {
     headline: "Une toute petite app Mac pour vos notes du moment.",
     lead: "Appuyez sur un raccourci et vos notes apparaissent. Appuyez de nouveau et elles se masquent. Donnez à chaque note sa couleur et gardez-la en simple fichier Markdown ou texte, dans le dossier de votre choix.",
     requirements: "Puce Apple · macOS 27+",
-    languages: "RAMnotes parle",
+    languages: "RAMnotes parle\u00a0:",
     readArticle: "Lire l’article",
     aboutArticle: {
       title: "La RAM et les notes",

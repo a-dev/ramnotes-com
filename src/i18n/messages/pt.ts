@@ -61,7 +61,7 @@ export const pt: Messages = {
     headline: "Um app minúsculo de Mac para as notas de agora.",
     lead: "Pressione um atalho e suas notas aparecem. Pressione de novo para ocultá-las. Cada nota pode ter sua própria cor e fica em um arquivo comum, Markdown ou texto, em qualquer pasta.",
     requirements: "Apple Silicon · macOS 27+",
-    languages: "O RAMnotes fala",
+    languages: "O RAMnotes fala:",
     readArticle: "Ler o artigo",
     aboutArticle: {
       title: "RAM e notas",

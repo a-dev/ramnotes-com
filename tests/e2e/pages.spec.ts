@@ -132,7 +132,9 @@ for (const locale of translations) {
     test("keep page links in the same language", async ({ page, request }) => {
       for (const path of [...paths, "/articles/mac-note-taking-apps"]) {
         await page.goto(localizePath(locale, path));
-        const links = page.locator("main a[href^='/'], footer nav:first-of-type a[href^='/']");
+        const links = page.locator(
+          "main a[href^='/']:not([hreflang]), footer nav:first-of-type a[href^='/']",
+        );
         for (const href of await links.evaluateAll((all) =>
           all.map((link) => link.getAttribute("href") ?? ""),
         )) {
@@ -198,4 +200,20 @@ test("language menu opens the same page in another language", async ({ page }) =
   await page.getByRole("link", { name: "English", exact: true }).click();
   await expect(page).toHaveURL(/\/help$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("home page links every language and marks the current one", async ({ page }) => {
+  for (const current of localeCodes) {
+    await page.goto(localizePath(current, "/"));
+    const links = page.locator("main a[hreflang]");
+    await expect(links).toHaveText(localeCodes.map((code) => locales[code].name));
+    for (const code of localeCodes)
+      await expect(page.locator(`main a[hreflang="${code}"]`)).toHaveAttribute(
+        "href",
+        localizePath(code, "/"),
+      );
+    await expect(page.locator("main a[hreflang][aria-current='page']")).toHaveText(
+      locales[current].name,
+    );
+  }
 });

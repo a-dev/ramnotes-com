@@ -50,26 +50,37 @@
     color: var(--color-text-secondary);
   }
   .languages {
-    margin-top: var(--space-xl);
+    margin-top: var(--space-m);
+    font-size: var(--fs-s);
+    line-height: 1.8;
+    color: var(--color-text-secondary);
   }
   .language-list {
-    display: flex;
-    flex-wrap: wrap;
-
+    display: inline;
     margin: 0;
     padding: 0;
-
-    font-size: var(--fs-xxl);
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--color-text-primary);
     list-style: none;
   }
+  .language {
+    display: inline;
+  }
   .language:not(:last-child)::after {
-    content: ",\00a0";
+    content: ", ";
   }
   .language-list:lang(ar) > .language:not(:last-child)::after {
-    content: "،\00a0";
+    content: "، ";
+  }
+  .language-link {
+    white-space: nowrap;
+  }
+  .language-link[aria-current="page"] {
+    padding: 0.1em 0.45em;
+    border-radius: var(--space-xxs);
+
+    color: var(--color-current-text);
+    text-decoration: none;
+
+    background: var(--color-current-bg);
   }
   .hero-article {
     margin-top: var(--space-xxl);
